@@ -2522,6 +2522,8 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     function tampilkanToastPoin(pesan) {
         mainkanSfxNotifPoin();
         tampilkanToast(pesan);
+        // Notif tambah/kurang poin muncul dari atas, notif lain tetap di tengah
+        if (/Poin/.test(pesan)) document.querySelector('.papan-toast')?.classList.add('papan-toast-poin');
     }
     // Dipanggil dari kuis kilat & misi di halaman materi (lihat bagian
     // "Progres Belajar" di akhir file) supaya belajar menambah Poin Sehat.
