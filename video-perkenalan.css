@@ -1,0 +1,9 @@
+/* ===== Video Perkenalan di Dashboard ===== */
+.dash-video-block { margin: 0 auto 32px; text-align: center; }
+.dash-video-block .materi-section-title { margin-bottom: 6px; }
+.dash-video-frame { position: relative; width: 100%; max-width: 340px; aspect-ratio: 9 / 16; margin: 16px auto 0; border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: var(--shadow-md); }
+.dash-video-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.dash-video-play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; padding: 0; border: 0; border-radius: 50%; background: var(--color-accent); color: #fff; font-size: 28px; cursor: pointer; box-shadow: var(--shadow-lg); touch-action: manipulation; }
+.dash-video-play, .dash-video-play:hover, .dash-video-play:focus, .dash-video-play:active { transform: none !important; transition: none !important; animation: none !important; }
+.dash-video-play.hidden { display: none; }
+.dash-video-error { padding: 12px; color: var(--color-danger); }
