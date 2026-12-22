@@ -796,6 +796,11 @@ formDataDiri.addEventListener('submit', function (e) {
         tampilkanError(errorDataDiri, 'Yuk, isi usiamu dengan angka yang wajar.');
         return;
     }
+    const isiBulan = document.getElementById('usiaBulan').value;
+    if (isiBulan !== '' && !(Number.isInteger(Number(isiBulan)) && Number(isiBulan) >= 0 && Number(isiBulan) <= 11)) {
+        tampilkanError(errorDataDiri, 'Bulan diisi angka 0 sampai 11, atau dikosongkan.');
+        return;
+    }
     errorDataDiri.classList.add('hidden');
     pindahStep(3);
 });
@@ -840,33 +845,91 @@ btnHitungKebutuhan.addEventListener('click', () => {
     // IMT (Indeks Massa Tubuh) — rumus WHO: berat badan (kg) / [tinggi badan (m)]^2
     const tinggiMeter = tinggiBadan / 100;
     const imt = beratBadan / (tinggiMeter * tinggiMeter);
-    const kategoriImt = tentukanKategoriImt(imt);
+    const kategoriImt = usia < 19
+        ? tentukanImtRemaja(imt, kalkulatorGender, usia, parseFloat(document.getElementById('usiaBulan').value))
+        : tentukanKategoriImt(imt);
+    const catatanGula = document.getElementById('catatanUsiaGula');
+    if (catatanGula) {
+        catatanGula.textContent = usia < 19
+            ? 'Makin sedikit gula tambahan, makin baik.'
+            : 'Makin sedikit gula tambahan, makin baik.';
+    }
     // Kebutuhan karbohidrat — AMDR WHO / AKG Kemenkes RI: 45–65% dari energi harian, 1 gram karbohidrat = 4 kkal
     const karboMin = Math.round((tdeeTersimpan * 0.45) / 4);
     const karboMax = Math.round((tdeeTersimpan * 0.65) / 4);
     hasilTdee.textContent = `${tdeeTersimpan.toLocaleString('id-ID')} kkal/hari`;
     gulaWho.textContent = `${batasGulaWho.toLocaleString('id-ID')} gram/hari`;
     gulaWhoSendok.textContent = `≈ ${formatSendok(sendokWho)} sendok teh`;
-    gulaTarget.textContent = `< ${batasGulaTarget.toLocaleString('id-ID')} gram/hari`;
-    gulaTargetSendok.textContent = `(≈ ${formatSendok(sendokTarget)} sendok teh)`;
+    const teksSendok = g => `≈ ${formatSendok(g / 12.5)} sendok makan / ${formatSendok(g / 4)} sendok teh`;
+    const batasTampil = Math.min(gramWho, 50);
+    document.getElementById('gulaBatas').textContent = `${Math.round(batasTampil)} gram`;
+    document.getElementById('gulaBatasSendok').textContent = teksSendok(batasTampil);
+    document.getElementById('gulaBatasCatatan').textContent = gramWho > 50
+        ? `Hitungan 10% energimu ${batasGulaWho} g, tapi jangan lewat 50 g.`
+        : 'Jangan lewat dari ini.';
+    const targetTampil = Math.min(gramTarget, 50);
+    gulaTarget.textContent = `${Math.round(targetTampil)} gram`;
+    gulaTargetSendok.textContent = teksSendok(targetTampil);
     hasilImt.textContent = imt.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     hasilImtKategori.textContent = kategoriImt.label;
     hasilImtKategori.className = `hasil-card-kategori ${kategoriImt.kelas}`;
+    // Pesan singkat sesuai kategori (kategori lain, mis. usia < 5, dikosongkan)
+    const pesanImt = {
+        'kategori-normal': '🌟 Hebat! Pertahankan makan seimbang dan tetap aktif, ya.',
+        'kategori-kurus': '💪 Tenang, ini perkiraan awal. Semangat jaga makan teratur, dan yuk ngobrol dengan petugas UKS atau tenaga kesehatan.',
+        'kategori-berlebih': '💪 Tenang, kamu tetap berharga. Mulai dari langkah kecil: aktif bergerak, dan yuk ngobrol dengan petugas UKS atau tenaga kesehatan.',
+        'kategori-obesitas': '🤗 Tenang, kamu tidak sendiri dan bisa mulai pelan-pelan. Yuk ngobrol dengan petugas UKS atau tenaga kesehatan.'
+    };
+    document.getElementById('hasilImtPesan').textContent = pesanImt[kategoriImt.kelas] || '';
     // Standar WHO: remaja = usia 10–19 tahun. Untuk rentang ini, tampilkan
     // kartu referensi IMT/U (bukan kategori IMT dewasa) sebagai konteks tambahan.
     if (hasilImtRemajaBox) {
-        hasilImtRemajaBox.classList.toggle('hidden', !(usia >= 10 && usia <= 19));
+        hasilImtRemajaBox.classList.toggle('hidden', !(usia >= 5 && usia < 19));
     }
     hasilKarbo.textContent = `${karboMin.toLocaleString('id-ID')}–${karboMax.toLocaleString('id-ID')} gram/hari`;
     // Konversi ke porsi nasi berdasarkan Daftar Bahan Makanan Penukar (DBMP): 1 porsi nasi (100 g) ≈ 40 gram karbohidrat
     const porsiNasiMin = karboMin / 40;
     const porsiNasiMax = karboMax / 40;
-    karboPorsiNasi.textContent = `≈ ${formatSendok(porsiNasiMin)}–${formatSendok(porsiNasiMax)} porsi nasi (100 g) per hari`;
+    karboPorsiNasi.textContent = `${formatSendok(porsiNasiMin)}–${formatSendok(porsiNasiMax)} porsi nasi`;
     const skalaMaksimal = 80;
     const persenBar = Math.min(100, Math.max(4, (batasGulaWho / skalaMaksimal) * 100));
     gulaBarFill.style.width = `${persenBar}%`;
     pindahStep(4);
 });
+// ===== IMT menurut Umur (IMT/U), usia 5-18 tahun =====
+// Tabel L, M, S dari WHO Growth Reference 2007 (WorldHealthOrganization/anthroplus,
+// bfawho2007.txt), usia 60-228 bulan. Ambang z-score mengikuti Permenkes No. 2 Tahun 2020.
+const LMS_IMT_U = {
+    'Laki-laki': [[-0.7151,15.2679,0.08366],[-0.7387,15.2641,0.0839],[-0.7621,15.2616,0.08414],[-0.7856,15.2604,0.08439],[-0.8089,15.2605,0.08464],[-0.8322,15.2619,0.0849],[-0.8554,15.2645,0.08516],[-0.8785,15.2684,0.08543],[-0.9015,15.2737,0.0857],[-0.9243,15.2801,0.08597],[-0.9471,15.2877,0.08625],[-0.9697,15.2965,0.08653],[-0.9921,15.3062,0.08682],[-1.0144,15.3169,0.08711],[-1.0365,15.3285,0.08741],[-1.0584,15.3408,0.08771],[-1.0801,15.354,0.08802],[-1.1017,15.3679,0.08833],[-1.123,15.3825,0.08865],[-1.1441,15.3978,0.08898],[-1.1649,15.4137,0.08931],[-1.1856,15.4302,0.08964],[-1.206,15.4473,0.08998],[-1.2261,15.465,0.09033],[-1.246,15.4832,0.09068],[-1.2656,15.5019,0.09103],[-1.2849,15.521,0.09139],[-1.304,15.5407,0.09176],[-1.3228,15.5608,0.09213],[-1.3414,15.5814,0.09251],[-1.3596,15.6023,0.09289],[-1.3776,15.6237,0.09327],[-1.3953,15.6455,0.09366],[-1.4126,15.6677,0.09406],[-1.4297,15.6903,0.09445],[-1.4464,15.7133,0.09486],[-1.4629,15.7368,0.09526],[-1.479,15.7606,0.09567],[-1.4947,15.7848,0.09609],[-1.5101,15.8094,0.09651],[-1.5252,15.8344,0.09693],[-1.5399,15.8597,0.09735],[-1.5542,15.8855,0.09778],[-1.5681,15.9116,0.09821],[-1.5817,15.9381,0.09864],[-1.5948,15.9651,0.09907],[-1.6076,15.9925,0.09951],[-1.6199,16.0205,0.09994],[-1.6318,16.049,0.10038],[-1.6433,16.0781,0.10082],[-1.6544,16.1078,0.10126],[-1.6651,16.1381,0.1017],[-1.6753,16.1692,0.10214],[-1.6851,16.2009,0.10259],[-1.6944,16.2333,0.10303],[-1.7032,16.2665,0.10347],[-1.7116,16.3004,0.10391],[-1.7196,16.3351,0.10435],[-1.7271,16.3704,0.10478],[-1.7341,16.4065,0.10522],[-1.7407,16.4433,0.10566],[-1.7468,16.4807,0.10609],[-1.7525,16.5189,0.10652],[-1.7578,16.5578,0.10695],[-1.7626,16.5974,0.10738],[-1.767,16.6376,0.1078],[-1.771,16.6786,0.10823],[-1.7745,16.7203,0.10865],[-1.7777,16.7628,0.10906],[-1.7804,16.8059,0.10948],[-1.7828,16.8497,0.10989],[-1.7847,16.8941,0.1103],[-1.7862,16.9392,0.1107],[-1.7873,16.985,0.1111],[-1.7881,17.0314,0.1115],[-1.7884,17.0784,0.11189],[-1.7884,17.1262,0.11228],[-1.788,17.1746,0.11266],[-1.7873,17.2236,0.11304],[-1.7861,17.2734,0.11342],[-1.7846,17.324,0.11379],[-1.7828,17.3752,0.11415],[-1.7806,17.4272,0.11451],[-1.778,17.4799,0.11487],[-1.7751,17.5334,0.11522],[-1.7719,17.5877,0.11556],[-1.7684,17.6427,0.1159],[-1.7645,17.6985,0.11623],[-1.7604,17.7551,0.11656],[-1.7559,17.8124,0.11688],[-1.7511,17.8704,0.1172],[-1.7461,17.9292,0.11751],[-1.7408,17.9887,0.11781],[-1.7352,18.0488,0.11811],[-1.7293,18.1096,0.11841],[-1.7232,18.171,0.11869],[-1.7168,18.233,0.11898],[-1.7102,18.2955,0.11925],[-1.7033,18.3586,0.11952],[-1.6962,18.4221,0.11979],[-1.6888,18.486,0.12005],[-1.6811,18.5502,0.1203],[-1.6732,18.6148,0.12055],[-1.6651,18.6795,0.12079],[-1.6568,18.7445,0.12102],[-1.6482,18.8095,0.12125],[-1.6394,18.8746,0.12148],[-1.6304,18.9398,0.1217],[-1.6211,19.005,0.12191],[-1.6116,19.0701,0.12212],[-1.602,19.1351,0.12233],[-1.5921,19.2,0.12253],[-1.5821,19.2648,0.12272],[-1.5719,19.3294,0.12291],[-1.5615,19.3937,0.1231],[-1.551,19.4578,0.12328],[-1.5403,19.5217,0.12346],[-1.5294,19.5853,0.12363],[-1.5185,19.6486,0.1238],[-1.5074,19.7117,0.12396],[-1.4961,19.7744,0.12412],[-1.4848,19.8367,0.12428],[-1.4733,19.8987,0.12443],[-1.4617,19.9603,0.12458],[-1.45,20.0215,0.12473],[-1.4382,20.0823,0.12487],[-1.4263,20.1427,0.12501],[-1.4143,20.2026,0.12514],[-1.4022,20.2621,0.12528],[-1.39,20.3211,0.12541],[-1.3777,20.3796,0.12554],[-1.3653,20.4376,0.12567],[-1.3529,20.4951,0.12579],[-1.3403,20.5521,0.12591],[-1.3277,20.6085,0.12603],[-1.3149,20.6644,0.12615],[-1.3021,20.7197,0.12627],[-1.2892,20.7745,0.12638],[-1.2762,20.8287,0.1265],[-1.2631,20.8824,0.12661],[-1.2499,20.9355,0.12672],[-1.2366,20.9881,0.12683],[-1.2233,21.04,0.12694],[-1.2098,21.0914,0.12704],[-1.1962,21.1423,0.12715],[-1.1826,21.1925,0.12726],[-1.1688,21.2423,0.12736],[-1.155,21.2914,0.12746],[-1.141,21.34,0.12756],[-1.127,21.388,0.12767],[-1.1129,21.4354,0.12777],[-1.0986,21.4822,0.12787],[-1.0843,21.5285,0.12797],[-1.0699,21.5742,0.12807],[-1.0553,21.6193,0.12816],[-1.0407,21.6638,0.12826],[-1.026,21.7077,0.12836],[-1.0112,21.751,0.12845],[-0.9962,21.7937,0.12855],[-0.9812,21.8358,0.12864],[-0.9661,21.8773,0.12874],[-0.9509,21.9182,0.12883],[-0.9356,21.9585,0.12893],[-0.9202,21.9982,0.12902],[-0.9048,22.0374,0.12911],[-0.8892,22.076,0.1292],[-0.8735,22.114,0.1293],[-0.8578,22.1514,0.12939],[-0.8419,22.1883,0.12948]],
+    'Perempuan': [[-0.8702,15.2453,0.09646],[-0.8886,15.2441,0.09692],[-0.9068,15.2434,0.09738],[-0.9248,15.2433,0.09783],[-0.9427,15.2438,0.09829],[-0.9605,15.2448,0.09875],[-0.978,15.2464,0.0992],[-0.9954,15.2487,0.09966],[-1.0126,15.2516,0.10012],[-1.0296,15.2551,0.10058],[-1.0464,15.2592,0.10104],[-1.063,15.2641,0.10149],[-1.0794,15.2697,0.10195],[-1.0956,15.276,0.10241],[-1.1115,15.2831,0.10287],[-1.1272,15.2911,0.10333],[-1.1427,15.2998,0.10379],[-1.1579,15.3095,0.10425],[-1.1728,15.32,0.10471],[-1.1875,15.3314,0.10517],[-1.2019,15.3439,0.10562],[-1.216,15.3572,0.10608],[-1.2298,15.3717,0.10654],[-1.2433,15.3871,0.107],[-1.2565,15.4036,0.10746],[-1.2693,15.4211,0.10792],[-1.2819,15.4397,0.10837],[-1.2941,15.4593,0.10883],[-1.306,15.4798,0.10929],[-1.3175,15.5014,0.10974],[-1.3287,15.524,0.1102],[-1.3395,15.5476,0.11065],[-1.3499,15.5723,0.1111],[-1.36,15.5979,0.11156],[-1.3697,15.6246,0.11201],[-1.379,15.6523,0.11246],[-1.388,15.681,0.11291],[-1.3966,15.7107,0.11335],[-1.4047,15.7415,0.1138],[-1.4125,15.7732,0.11424],[-1.4199,15.8058,0.11469],[-1.427,15.8394,0.11513],[-1.4336,15.8738,0.11557],[-1.4398,15.909,0.11601],[-1.4456,15.9451,0.11644],[-1.4511,15.9818,0.11688],[-1.4561,16.0194,0.11731],[-1.4607,16.0575,0.11774],[-1.465,16.0964,0.11816],[-1.4688,16.1358,0.11859],[-1.4723,16.1759,0.11901],[-1.4753,16.2166,0.11943],[-1.478,16.258,0.11985],[-1.4803,16.2999,0.12026],[-1.4823,16.3425,0.12067],[-1.4838,16.3858,0.12108],[-1.485,16.4298,0.12148],[-1.4859,16.4746,0.12188],[-1.4864,16.52,0.12228],[-1.4866,16.5663,0.12268],[-1.4864,16.6133,0.12307],[-1.4859,16.6612,0.12346],[-1.4851,16.71,0.12384],[-1.4839,16.7595,0.12422],[-1.4825,16.81,0.1246],[-1.4807,16.8614,0.12497],[-1.4787,16.9136,0.12534],[-1.4763,16.9667,0.12571],[-1.4737,17.0208,0.12607],[-1.4708,17.0757,0.12643],[-1.4677,17.1316,0.12678],[-1.4642,17.1883,0.12713],[-1.4606,17.2459,0.12748],[-1.4567,17.3044,0.12782],[-1.4526,17.3637,0.12816],[-1.4482,17.4238,0.12849],[-1.4436,17.4847,0.12882],[-1.4389,17.5464,0.12914],[-1.4339,17.6088,0.12946],[-1.4288,17.6719,0.12978],[-1.4235,17.7357,0.13009],[-1.418,17.8001,0.1304],[-1.4123,17.8651,0.1307],[-1.4065,17.9306,0.13099],[-1.4006,17.9966,0.13129],[-1.3945,18.063,0.13158],[-1.3883,18.1297,0.13186],[-1.3819,18.1967,0.13214],[-1.3755,18.2639,0.13241],[-1.3689,18.3312,0.13268],[-1.3621,18.3986,0.13295],[-1.3553,18.466,0.13321],[-1.3483,18.5333,0.13347],[-1.3413,18.6006,0.13372],[-1.3341,18.6677,0.13397],[-1.3269,18.7346,0.13421],[-1.3195,18.8012,0.13445],[-1.3121,18.8675,0.13469],[-1.3046,18.9335,0.13492],[-1.297,18.9991,0.13514],[-1.2894,19.0642,0.13537],[-1.2816,19.1289,0.13559],[-1.2739,19.1931,0.1358],[-1.2661,19.2567,0.13601],[-1.2583,19.3197,0.13622],[-1.2504,19.382,0.13642],[-1.2425,19.4437,0.13662],[-1.2345,19.5045,0.13681],[-1.2266,19.5647,0.137],[-1.2186,19.624,0.13719],[-1.2107,19.6824,0.13738],[-1.2027,19.74,0.13756],[-1.1947,19.7966,0.13774],[-1.1867,19.8523,0.13791],[-1.1788,19.907,0.13808],[-1.1708,19.9607,0.13825],[-1.1629,20.0133,0.13841],[-1.1549,20.0648,0.13858],[-1.147,20.1152,0.13873],[-1.139,20.1644,0.13889],[-1.1311,20.2125,0.13904],[-1.1232,20.2595,0.1392],[-1.1153,20.3053,0.13934],[-1.1074,20.3499,0.13949],[-1.0996,20.3934,0.13963],[-1.0917,20.4357,0.13977],[-1.0838,20.4769,0.13991],[-1.076,20.517,0.14005],[-1.0681,20.556,0.14018],[-1.0603,20.5938,0.14031],[-1.0525,20.6306,0.14044],[-1.0447,20.6663,0.14057],[-1.0368,20.7008,0.1407],[-1.029,20.7344,0.14082],[-1.0212,20.7668,0.14094],[-1.0134,20.7982,0.14106],[-1.0055,20.8286,0.14118],[-0.9977,20.858,0.1413],[-0.9898,20.8863,0.14142],[-0.9819,20.9137,0.14153],[-0.974,20.9401,0.14164],[-0.9661,20.9656,0.14176],[-0.9582,20.9901,0.14187],[-0.9503,21.0138,0.14198],[-0.9423,21.0367,0.14208],[-0.9344,21.0587,0.14219],[-0.9264,21.0801,0.1423],[-0.9184,21.1007,0.1424],[-0.9104,21.1206,0.1425],[-0.9024,21.1399,0.14261],[-0.8944,21.1586,0.14271],[-0.8863,21.1768,0.14281],[-0.8783,21.1944,0.14291],[-0.8703,21.2116,0.14301],[-0.8623,21.2282,0.14311],[-0.8542,21.2444,0.1432],[-0.8462,21.2603,0.1433],[-0.8382,21.2757,0.1434],[-0.8301,21.2908,0.14349],[-0.8221,21.3055,0.14359],[-0.814,21.32,0.14368],[-0.806,21.3341,0.14377],[-0.798,21.348,0.14386],[-0.7899,21.3617,0.14396],[-0.7819,21.3752,0.14405],[-0.7738,21.3884,0.14414],[-0.7658,21.4014,0.14423],[-0.7577,21.4143,0.14432],[-0.7496,21.4269,0.14441]]
+};
+function hitungZImtU(imt, gender, usiaBulan) {
+    const [l, m, s] = LMS_IMT_U[gender][usiaBulan - 60];
+    return (Math.pow(imt / m, l) - 1) / (l * s);
+}
+function kategoriImtU(z) {
+    if (z < -3) return { label: 'Gizi Buruk', kelas: 'kategori-kurus' };
+    if (z < -2) return { label: 'Gizi Kurang', kelas: 'kategori-kurus' };
+    if (z <= 1) return { label: 'Gizi Baik (Normal)', kelas: 'kategori-normal' };
+    if (z <= 2) return { label: 'Gizi Lebih', kelas: 'kategori-berlebih' };
+    return { label: 'Obesitas', kelas: 'kategori-obesitas' };
+}
+// bulan boleh kosong (NaN): dipakai tengah tahun, dan diberi tahu kalau
+// hasilnya bisa berbeda tergantung bulan lahir.
+function tentukanImtRemaja(imt, gender, tahun, bulan) {
+    if (tahun < 5) return { label: 'IMT/U di sini untuk usia 5–18 tahun', kelas: 'kategori-remaja' };
+    const dasar = Math.floor(tahun) * 12;
+    const adaBulan = Number.isInteger(bulan) && bulan >= 0 && bulan <= 11;
+    const z = hitungZImtU(imt, gender, dasar + (adaBulan ? bulan : 6));
+    const hasil = kategoriImtU(z);
+    const raguUmur = !adaBulan &&
+        kategoriImtU(hitungZImtU(imt, gender, dasar)).label !== kategoriImtU(hitungZImtU(imt, gender, dasar + 11)).label;
+    const angkaZ = z.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return {
+        label: `Perkiraan: ${hasil.label} (${angkaZ} SD)` + (raguUmur ? '. Isi bulan umur agar lebih tepat' : ''),
+        kelas: hasil.kelas
+    };
+}
 function tentukanKategoriImt(imt) {
     if (imt < 18.5) return { label: 'Berat Badan Kurang', kelas: 'kategori-kurus' };
     if (imt < 25) return { label: 'Berat Badan Normal', kelas: 'kategori-normal' };
@@ -908,7 +971,7 @@ function resetKalkulator() {
     gulaTargetSendok.textContent = '(≈ 0 sendok teh)';
     gulaBarFill.style.width = '0%';
     karboPorsiNasi.textContent = '≈ 0–0 porsi nasi (100 g) per hari';
-    penjelasanGula.classList.add('hidden');
+    if (penjelasanGula) penjelasanGula.classList.add('hidden');
     pindahStep(1);
 }
 document.querySelectorAll('.tips-card').forEach(card => {
@@ -1764,7 +1827,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Apa itu Diabetes Melitus Tipe 2 (DMT2)?', opsi: ['Kondisi kadar gula darah tinggi terus-menerus (hiperglikemia)', 'Penyakit menular lewat udara', 'Kekurangan cairan tubuh kronis'], benar: 0, penjelasan: 'DMT2 adalah kondisi ketika kadar gula (glukosa) di dalam darah lebih tinggi dari batas normal dan berlangsung terus-menerus, disebut hiperglikemia.' },
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Dari mana asal glukosa yang beredar di dalam darah?', opsi: ['Dari makanan dan minuman berkarbohidrat/manis', 'Diproduksi otot saat berolahraga', 'Dihasilkan oleh sel darah putih'], benar: 0, penjelasan: 'Glukosa berasal dari makanan dan minuman berkarbohidrat/manis yang kita konsumsi sehari-hari.' },
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Apa fungsi hormon insulin dalam tubuh?', opsi: ['Membantu mengantarkan glukosa dari darah masuk ke sel tubuh', 'Menghancurkan sel-sel yang sudah rusak', 'Mengatur detak jantung'], benar: 0, penjelasan: 'Insulin dihasilkan oleh pankreas dan bertugas mengantarkan glukosa dari darah masuk ke dalam sel, supaya bisa diubah menjadi energi.' },
-        { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Insulin sering diibaratkan seperti kunci yang membuka pintu sel. Nah, sel tubuh sendiri diibaratkan sebagai apa?', opsi: ['Gembok', 'Kunci', 'Jendela'], benar: 0, penjelasan: 'Insulin diibaratkan sebagai kunci, sedangkan sel tubuh diibaratkan sebagai gembok tempat glukosa masuk.' },
+        { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Insulin sering diibaratkan seperti kunci yang membuka pintu sel. Nah, sel tubuh sendiri diibaratkan sebagai apa?', opsi: ['Pintu', 'Kunci', 'Jendela'], benar: 0, penjelasan: 'Insulin diibaratkan sebagai kunci, sedangkan sel tubuh diibaratkan sebagai pintu tempat glukosa masuk.' },
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Apa yang dimaksud dengan "resistensi insulin"?', opsi: ['Sel tubuh menjadi kurang peka terhadap insulin, sehingga glukosa sulit masuk ke sel', 'Tubuh berhenti memproduksi insulin sejak lahir', 'Insulin berubah menjadi racun bagi sel tubuh'], benar: 0, penjelasan: 'Pada DMT2, sel-sel tubuh menjadi kurang peka terhadap insulin. Kondisi ini disebut resistensi insulin. Akibatnya, glukosa tetap menumpuk di darah walau insulin sudah "mengetuk pintu".' },
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Benarkah DMT2 bisa "sembuh total" seperti flu atau demam?', opsi: ['Tidak, DMT2 bersifat kronis dan umumnya perlu dikendalikan terus-menerus', 'Ya, cukup istirahat beberapa hari saja', 'Ya, asal minum obat satu kali'], benar: 0, penjelasan: 'DMT2 termasuk penyakit kronis (berlangsung lama) yang umumnya tidak sembuh total, tapi bisa dikendalikan dan risikonya bisa dicegah atau diperlambat.' },
         { topik: 'Kenali Diabetes Melitus Tipe 2', pertanyaan: 'Jika dibiarkan, DMT2 berisiko memicu gangguan pada organ apa saja?', opsi: ['Mata, ginjal, jantung, dan saraf', 'Rambut, kuku, dan kulit', 'Tulang rawan telinga'], benar: 0, penjelasan: 'DMT2 yang dibiarkan bisa memicu gangguan pada mata, ginjal, jantung, dan saraf.' },
@@ -1850,10 +1913,10 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Cek Label Sebelum Membeli', pertanyaan: 'Apa manfaat kebiasaan membaca label kemasan?', opsi: ['Membantu membuat pilihan makanan dan minuman yang lebih sadar', 'Membuat belanja menjadi lebih mahal', 'Membuat kita tidak bisa memilih makanan'], benar: 0, penjelasan: 'Kebiasaan membaca label membantu kamu membuat pilihan makanan dan minuman yang lebih sadar.' },
         // ===== Tips Sehat Materi 3: Batasi Makanan dan Minuman Tinggi Gula =====
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kenapa teh manis, soda, dan boba perlu dikurangi frekuensinya?', opsi: ['Karena termasuk penyumbang gula terbesar dalam keseharian remaja', 'Karena harganya mahal', 'Karena tidak enak diminum'], benar: 0, penjelasan: 'Teh manis, minuman bersoda, dan boba termasuk penyumbang gula terbesar dalam keseharian remaja.' },
-        { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kira kira berapa kandungan gula dalam satu kaleng minuman bersoda?', opsi: ['Di atas 39 gram', 'Kurang dari 1 gram', 'Sekitar 100 gram'], benar: 0, penjelasan: 'Satu kaleng minuman bersoda bisa mengandung gula di atas 39 gram, hampir menyentuh batas anjuran gula harian.' },
+        { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kira kira berapa kandungan gula dalam satu kaleng kola (355 ml)?', opsi: ['Sekitar 39 gram', 'Kurang dari 1 gram', 'Sekitar 100 gram'], benar: 0, penjelasan: 'Satu kaleng kola (355 ml) mengandung sekitar 39 gram gula, hampir menyentuh batas anjuran gula harian.' },
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kue dan roti manis sering dianggap camilan yang aman, padahal?', opsi: ['Adonannya biasanya sudah mengandung gula tambahan yang cukup banyak', 'Kue dan roti manis tidak mengandung gula sama sekali', 'Kue dan roti manis lebih sehat dari buah'], benar: 0, penjelasan: 'Adonan kue dan roti manis biasanya sudah mengandung gula tambahan yang cukup banyak, apalagi kalau ada topping.' },
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kenapa permen dan cokelat perlu dibatasi meski ukurannya kecil?', opsi: ['Karena komponen utamanya hampir seluruhnya gula', 'Karena mengandung banyak vitamin', 'Karena mengandung banyak serat'], benar: 0, penjelasan: 'Permen dan cokelat berukuran kecil, tapi komponen utamanya hampir seluruhnya gula tanpa banyak zat gizi lain.' },
-        { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kira kira berapa kandungan gula dalam satu buah es krim cone?', opsi: ['Sekitar 22 gram', 'Sekitar 1 gram', 'Sekitar 100 gram'], benar: 0, penjelasan: 'Satu buah es krim cone bisa mengandung sekitar 22 gram gula.' },
+        { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kira kira berapa kandungan gula dalam satu buah es krim cone?', opsi: ['Sekitar 20 gram', 'Sekitar 1 gram', 'Sekitar 100 gram'], benar: 0, penjelasan: 'Satu buah es krim cone bisa mengandung sekitar 20 gram gula.' },
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Apa yang sebaiknya kamu lakukan terhadap makanan dan minuman manis seperti teh, soda, kue, dan permen?', opsi: ['Boleh dinikmati sesekali, tapi jangan jadi kebiasaan setiap hari', 'Harus dihindari sepenuhnya seumur hidup', 'Boleh dikonsumsi sebanyak apapun setiap hari'], benar: 0, penjelasan: 'Makanan dan minuman manis boleh dinikmati sesekali, asal tidak dijadikan kebiasaan yang dikonsumsi setiap hari.' },
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Selain gula dari makanan kemasan, gula apa lagi yang perlu diperhatikan?', opsi: ['Gula yang ditambahkan sendiri, misalnya ke teh atau kopi', 'Gula yang ada di dalam air putih', 'Gula yang ada di udara'], benar: 0, penjelasan: 'Gula yang kita tambahkan sendiri ke teh, kopi, atau susu buatan sendiri juga termasuk gula tambahan.' },
         { topik: 'Batasi Makanan dan Minuman Tinggi Gula', pertanyaan: 'Kira kira berapa kandungan gula dalam satu sendok teh gula pasir?', opsi: ['Sekitar 4 gram', 'Sekitar 40 gram', 'Sekitar 1 gram saja'], benar: 0, penjelasan: 'Satu sendok teh gula pasir mengandung kira kira 4 gram gula.' },
@@ -1962,7 +2025,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     const FAKTA_KOTAK_INFO = [
         // ===== Materi 1: Kenali Diabetes Melitus Tipe 2 (DMT2) =====
         { ikon: '🩺', teks: 'DMT2 dulu identik dengan usia dewasa, tapi kini kasusnya juga meningkat 2–3 kali lipat pada remaja dibanding sekitar 30 tahun lalu.' },
-        { ikon: '🔑', teks: 'Insulin diibaratkan seperti kunci yang membuka "pintu" sel supaya glukosa bisa masuk. Pada DMT2, gemboknya jadi seret alias sel jadi kurang peka pada insulin.' },
+        { ikon: '🔑', teks: 'Insulin diibaratkan seperti kunci yang membuka "pintu" sel supaya glukosa bisa masuk. Pada DMT2, pintunya jadi seret alias sel jadi kurang peka pada insulin.' },
         { ikon: '⏳', teks: 'DMT2 bersifat kronis alias jangka panjang, tapi kabar baiknya risikonya bisa dikendalikan dan dicegah lebih awal lewat pola makan dan aktivitas fisik.' },
         // ===== Materi 2: Kenali Gejala dan Bahaya Diabetes =====
         { ikon: '🔤', teks: 'Istilah 3P (Poliuria, Polidipsia, Polifagia) adalah gejala klasik DMT2: sering buang air kecil, sering haus, dan sering lapar berlebihan.' },
@@ -1994,8 +2057,8 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '📦', teks: 'Gula per sajian bukan berarti gula dari seluruh kemasan, karena satu kemasan bisa berisi beberapa sajian.' },
         // ===== Tips Sehat Materi 3: Batasi Makanan dan Minuman Tinggi Gula =====
         { ikon: '🧋', teks: 'Satu porsi milk tea dengan topping boba bisa mengandung sekitar 38 gram gula.' },
-        { ikon: '🥤', teks: 'Satu kaleng minuman bersoda bisa mengandung gula di atas 39 gram, hampir mendekati batas anjuran gula harian.' },
-        { ikon: '🍨', teks: 'Satu buah es krim cone bisa mengandung sekitar 22 gram gula.' },
+        { ikon: '🥤', teks: 'Satu kaleng kola (355 ml) mengandung sekitar 39 gram gula, hampir mendekati batas anjuran gula harian.' },
+        { ikon: '🍨', teks: 'Satu buah es krim cone bisa mengandung sekitar 20 gram gula.' },
         // ===== Tips Sehat Materi 4: Pilih Camilan dan Bekal yang Lebih Sehat =====
         { ikon: '🍌', teks: 'Buah seperti pisang atau apel bisa langsung dimasukkan ke tas tanpa perlu diolah dulu, cocok jadi camilan praktis.' },
         { ikon: '🍱', teks: 'Anak yang lebih sering membawa bekal dari rumah cenderung lebih jarang jajan sembarangan di sekolah.' },
@@ -3138,7 +3201,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '🩺', teks: 'DMT2 adalah kondisi ketika kadar gula darah tinggi terus-menerus, atau disebut hiperglikemia.' },
         { ikon: '🍚', teks: 'Glukosa dalam darah berasal dari makanan dan minuman berkarbohidrat atau manis yang kamu konsumsi sehari-hari.' },
         { ikon: '🔑', teks: 'Insulin bertugas mengantarkan glukosa dari darah masuk ke dalam sel supaya bisa diubah menjadi energi.' },
-        { ikon: '🔒', teks: 'Insulin diibaratkan seperti kunci, sedangkan sel tubuh diibaratkan sebagai gembok tempat glukosa masuk.' },
+        { ikon: '🔒', teks: 'Insulin diibaratkan seperti kunci, sedangkan sel tubuh diibaratkan sebagai pintu tempat glukosa masuk.' },
         { ikon: '⚡', teks: 'Pada DMT2, sel tubuh menjadi kurang peka terhadap insulin. Kondisi ini disebut resistensi insulin.' },
         { ikon: '⏳', teks: 'DMT2 termasuk penyakit kronis yang umumnya tidak sembuh total, tapi risikonya bisa dikendalikan dan dicegah.' },
         { ikon: '👁️', teks: 'DMT2 yang dibiarkan bisa memicu gangguan pada mata, ginjal, jantung, dan saraf.' },
@@ -3220,15 +3283,15 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '⚖️', teks: 'Kalau takaran saji dua produk berbeda, samakan dulu ukurannya sebelum membandingkan gulanya.' },
         { ikon: '🍵', teks: 'Satu botol teh manis kemasan bisa mengandung sekitar 20 sampai 29 gram gula, tergantung mereknya.' },
         { ikon: '🧃', teks: 'Jus buah kemasan tetap bisa memiliki kandungan gula tambahan yang cukup tinggi, meski mengandung vitamin C.' },
-        { ikon: '🥛', teks: 'Susu kental manis yang ditambahkan ke minuman sachet mengandung sekitar 14 sampai 16 gram gula per takaran saji 30 gram.' },
+        { ikon: '🥛', teks: 'Susu kental manis yang ditambahkan ke minuman sachet mengandung sekitar 15 sampai 16 gram gula per takaran saji 30 gram.' },
         { ikon: '📝', teks: 'Kebiasaan membaca label membantu kamu membuat pilihan makanan dan minuman yang lebih sadar.' },
         // ===== Tips Sehat Materi 3: Batasi Makanan dan Minuman Tinggi Gula =====
-        { ikon: '🥤', teks: 'Satu kaleng minuman bersoda bisa mengandung gula di atas 39 gram, hampir menyentuh batas anjuran gula harian.' },
+        { ikon: '🥤', teks: 'Satu kaleng kola (355 ml) mengandung sekitar 39 gram gula, hampir menyentuh batas anjuran gula harian.' },
         { ikon: '🧋', teks: 'Satu porsi milk tea dengan topping boba bisa mengandung sekitar 38 gram gula.' },
-        { ikon: '🥐', teks: 'Satu potong roti manis dengan topping bisa mengandung sekitar 12 sampai 13 gram gula.' },
-        { ikon: '🍩', teks: 'Dua buah donat cokelat bisa mengandung sekitar 24 gram gula, hampir separuh dari batas anjuran gula harian.' },
+        { ikon: '🥐', teks: 'Satu buah roti manis bisa mengandung sekitar 12 sampai 16 gram gula.' },
+        { ikon: '🍩', teks: 'Dua buah donat cokelat bisa mengandung sekitar 40 gram gula, sudah mendekati batas maksimal 50 gram sehari.' },
         { ikon: '🍬', teks: 'Permen dan cokelat berukuran kecil, tapi komponen utamanya hampir seluruhnya gula tanpa banyak zat gizi lain.' },
-        { ikon: '🍨', teks: 'Satu buah es krim cone bisa mengandung sekitar 22 gram gula.' },
+        { ikon: '🍨', teks: 'Satu buah es krim cone bisa mengandung sekitar 20 gram gula.' },
         { ikon: '😊', teks: 'Teh manis, soda, boba, kue, permen, cokelat, dan es krim boleh dinikmati sesekali, asal tidak jadi kebiasaan setiap hari.' },
         { ikon: '🥄', teks: 'Satu sendok teh gula pasir mengandung sekitar 4 gram gula.' },
         { ikon: '❤️', teks: 'American Heart Association menganjurkan gula tambahan kurang dari 25 gram per hari untuk usia 2 sampai 18 tahun.' },
@@ -3594,7 +3657,7 @@ window.addEventListener('popstate', () => {
         ['materiGulaKesehatan', 'btnChallengeMateriKesehatan'], ['materiBatasGulaLabel', 'btnChallengeMateriGula'],
         ['materiAktivitasFisikDMT2', 'btnChallengeAktivitasFisik'], ['materiKebiasaanRemaja', 'btnChallengeMateriRemaja']
     ];
-    const POIN_BENAR_PERTAMA = 20, POIN_BENAR_ULANG = 10, POIN_BONUS_KELOMPOK = 30, POIN_MISI = 10;
+    const POIN_BENAR_PERTAMA = 10, POIN_BENAR_ULANG = 5, POIN_BONUS_KELOMPOK = 20, POIN_MISI = 10;
 
     function kunci(email) {
         const e = email || ((typeof emailAktif !== 'undefined' && emailAktif) ? emailAktif : 'tamu');
@@ -3755,6 +3818,13 @@ window.addEventListener('popstate', () => {
         }
     }
     function renderProgres(d) {
+        // Kotak "📚 Belajar" di baris skor game
+        const semuaIds = KELOMPOK.materi.ids.concat(KELOMPOK.tips.ids);
+        const beres = semuaIds.filter(id => selesai(d, id)).length;
+        const nilaiGame = document.getElementById('gameBelajarNilai');
+        const isiGame = document.getElementById('gameBelajarFill');
+        if (nilaiGame) nilaiGame.textContent = `${beres}/${semuaIds.length}`;
+        if (isiGame) isiGame.style.width = `${Math.round(beres / semuaIds.length * 100)}%`;
         document.querySelectorAll('.progres-belajar').forEach(box => {
             const k = box.dataset.kelompok;
             const ids = k === 'semua' ? KELOMPOK.materi.ids.concat(KELOMPOK.tips.ids) : (KELOMPOK[k] || { ids: [] }).ids;
@@ -3801,4 +3871,40 @@ window.addEventListener('popstate', () => {
         });
     });
     segarkan();
+})();
+
+// ===== Tombol 🎨: ganti motif kotak papan (sudut -> cincin -> polos), diingat di perangkat ini =====
+(function () {
+    const tombol = document.getElementById('btnMotifPapan');
+    const papan = tombol && tombol.closest('.papan-container');
+    if (!papan) return;
+    const KUNCI = 'sobatSehatMotifPapan';
+    const URUTAN = ['sudut', 'cincin', 'polos', 'gelembung', 'lengkung', 'garis', 'konfeti', 'bukit', 'megamendung', 'parang'];
+    try {
+        const tersimpan = localStorage.getItem(KUNCI);
+        if (URUTAN.indexOf(tersimpan) !== -1) papan.dataset.motif = tersimpan;
+    } catch (e) { /* penyimpanan dimatikan: pakai motif awal */ }
+    tombol.addEventListener('click', () => {
+        papan.dataset.motif = URUTAN[(URUTAN.indexOf(papan.dataset.motif) + 1) % URUTAN.length];
+        try { localStorage.setItem(KUNCI, papan.dataset.motif); } catch (e) { /* abaikan */ }
+    });
+})();
+
+// ===== Tombol 🌌: ganti latar tengah papan (polos -> jalur -> rasi -> bulu -> evolusi -> daun -> detak -> lembut -> kawung -> megamendung -> parang), diingat di perangkat ini =====
+(function () {
+    const tombol = document.getElementById('btnLatarPapan');
+    const papan = tombol && tombol.closest('.papan-container');
+    if (!papan) return;
+    const KUNCI = 'sobatSehatLatarPapan';
+    const urutan = ['polos', 'jalur', 'rasi', 'bulu', 'evolusi', 'daun', 'detak', 'lembut', 'kawung', 'megamendung', 'parang'];
+    let latar = 'polos';
+    try {
+        const tersimpan = localStorage.getItem(KUNCI);
+        if (urutan.indexOf(tersimpan) !== -1) latar = tersimpan;
+    } catch (e) { /* penyimpanan dimatikan: pakai polos */ }
+    papan.dataset.latar = latar;
+    tombol.addEventListener('click', function () {
+        papan.dataset.latar = urutan[(urutan.indexOf(papan.dataset.latar) + 1) % urutan.length];
+        try { localStorage.setItem(KUNCI, papan.dataset.latar); } catch (e) { /* abaikan */ }
+    });
 })();
