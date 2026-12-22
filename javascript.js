@@ -1813,7 +1813,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Aktivitas Fisik untuk Mencegah DMT2', pertanyaan: 'Sebutkan salah satu contoh aktivitas fisik yang bisa dilakukan tanpa harus olahraga formal.', opsi: ['Naik tangga daripada naik lift atau eskalator', 'Duduk diam seharian di kamar', 'Tidur siang lebih lama dari biasanya'], benar: 0, penjelasan: 'Aktivitas fisik tidak harus olahraga formal. Memilih naik tangga daripada lift atau eskalator, atau membantu menyapu rumah, juga termasuk aktivitas fisik.' },
         { topik: 'Aktivitas Fisik untuk Mencegah DMT2', pertanyaan: 'Apa yang dimaksud dengan perilaku sedentari?', opsi: ['Kebiasaan duduk atau berbaring lama dengan sedikit gerakan', 'Kebiasaan berolahraga setiap hari', 'Kebiasaan berjalan kaki ke sekolah'], benar: 0, penjelasan: 'Perilaku sedentari adalah kebiasaan duduk atau berbaring dalam waktu lama dengan sedikit gerakan, misalnya duduk berjam-jam sambil bermain gawai atau menonton.' },
         { topik: 'Aktivitas Fisik untuk Mencegah DMT2', pertanyaan: 'Kenapa perilaku sedentari yang terus-menerus perlu dikurangi?', opsi: ['Karena berhubungan dengan meningkatnya risiko kelebihan berat badan dan DMT2', 'Karena bisa membuat tubuh terlalu banyak berkeringat', 'Karena bisa mempercepat pertumbuhan tinggi badan'], benar: 0, penjelasan: 'Perilaku sedentari yang berlangsung terus-menerus berhubungan dengan meningkatnya risiko kelebihan berat badan dan DMT2 di kemudian hari.' },
-        { topik: 'Aktivitas Fisik untuk Mencegah DMT2', pertanyaan: 'Apa yang sebaiknya kamu lakukan kalau sudah duduk terlalu lama selama 1 sampai 2 jam?', opsi: ['Berdiri, meregangkan badan, atau berjalan sebentar', 'Tetap duduk supaya tidak lelah', 'Menambah waktu duduk menjadi lebih lama lagi'], benar: 0, penjelasan: 'Coba selingi waktu duduk lama dengan berdiri, meregangkan badan, atau berjalan sebentar setiap 1 sampai 2 jam sekali.' },
+        { topik: 'Aktivitas Fisik untuk Mencegah DMT2', pertanyaan: 'Apa yang sebaiknya kamu lakukan kalau sudah duduk terlalu lama selama hampir 2 jam?', opsi: ['Berdiri, meregangkan badan, atau berjalan sebentar', 'Tetap duduk supaya tidak lelah', 'Menambah waktu duduk menjadi lebih lama lagi'], benar: 0, penjelasan: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         // ===== Materi 6: Membangun Kebiasaan Hidup Sehat Sejak Remaja =====
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa pencegahan DMT2 lebih berkaitan dengan kebiasaan daripada usaha sekali coba?', opsi: ['Karena DMT2 berkembang perlahan dan dipengaruhi kebiasaan yang berulang setiap hari', 'Karena DMT2 langsung muncul dalam semalam', 'Karena kebiasaan sesekali sudah cukup untuk mencegah DMT2'], benar: 0, penjelasan: 'DMT2 berkembang perlahan dan sangat dipengaruhi oleh kebiasaan yang dilakukan berulang kali setiap hari, sehingga pencegahannya juga perlu dilakukan lewat kebiasaan yang konsisten.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Apa langkah paling dasar untuk mulai membangun kebiasaan hidup sehat?', opsi: ['Lebih sadar terhadap apa yang dimakan dan diminum setiap hari', 'Langsung mengubah semua kebiasaan sekaligus', 'Menunggu sampai badan terasa tidak sehat'], benar: 0, penjelasan: 'Langkah paling dasar dari kebiasaan sehat adalah mulai lebih sadar terhadap makanan dan minuman sehari-hari, dimulai dari pilihan-pilihan kecil yang dilakukan secara konsisten.' },
@@ -1821,7 +1821,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Apa manfaat membiasakan minum air putih sebagai minuman utama?', opsi: ['Membantu mengurangi asupan gula harian dari minuman manis', 'Membuat tubuh menjadi lebih cepat lapar', 'Membuat rasa haus jadi lebih sering muncul'], benar: 0, penjelasan: 'Minuman manis termasuk salah satu penyumbang gula tersembunyi terbesar dalam keseharian remaja, jadi membiasakan minum air putih membantu mengurangi asupan gula harian.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Sebutkan salah satu contoh camilan yang lebih sehat untuk remaja.', opsi: ['Buah potong, kacang-kacangan, atau yogurt tawar', 'Camilan kemasan tinggi gula setiap hari', 'Permen dan cokelat sebagai camilan utama'], benar: 0, penjelasan: 'Camilan yang lebih sehat contohnya buah potong, kacang-kacangan, atau yogurt tawar, dan sebaiknya kurangi camilan kemasan yang tinggi gula, garam, atau lemak berlebihan.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Berapa lama aktivitas fisik yang sebaiknya dijadikan bagian rutinitas harian?', opsi: ['Minimal 60 menit per hari', 'Minimal 5 menit per minggu', 'Tidak perlu dijadwalkan sama sekali'], benar: 0, penjelasan: 'Aktivitas fisik membantu sel-sel tubuh lebih peka terhadap insulin, jadi sebaiknya dijadikan bagian rutinitas minimal 60 menit per hari, bukan sekadar kalau sempat.' },
-        { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa penting mengurangi waktu duduk terlalu lama dan waktu layar?', opsi: ['Supaya tubuh tetap aktif bergerak dan tidak terus-menerus ngemil tanpa sadar', 'Supaya mata menjadi lebih cepat lelah', 'Supaya waktu belajar jadi lebih singkat'], benar: 0, penjelasan: 'Duduk terlalu lama dan waktu layar berlebihan, apalagi sambil ngemil terus-menerus tanpa disadari, sebaiknya dikurangi dengan menyelingi berdiri atau jalan sebentar tiap 1 sampai 2 jam.' },
+        { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa penting mengurangi waktu duduk terlalu lama dan waktu layar?', opsi: ['Supaya tubuh tetap aktif bergerak dan tidak terus-menerus ngemil tanpa sadar', 'Supaya mata menjadi lebih cepat lelah', 'Supaya waktu belajar jadi lebih singkat'], benar: 0, penjelasan: 'Duduk terlalu lama dan waktu layar berlebihan, apalagi sambil ngemil terus-menerus tanpa disadari, sebaiknya dikurangi dengan menyelingi berdiri atau jalan sebentar dan tidak duduk lebih dari 2 jam sekaligus.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa kita perlu tetap kritis terhadap tren makanan/minuman manis yang viral di media sosial?', opsi: ['Karena konten di media sosial dirancang terlihat menarik, bukan berarti otomatis sehat', 'Karena semua makanan yang viral pasti sehat', 'Karena media sosial selalu memberi informasi gizi yang lengkap'], benar: 0, penjelasan: 'Konten di media sosial dirancang supaya terlihat menarik, bukan berarti otomatis sehat, jadi penting untuk cek dulu kandungan gizinya sebelum ikut tren yang viral.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa kebiasaan hidup sehat pada materi ini digambarkan seperti jaring laba-laba?', opsi: ['Karena satu kebiasaan bisa memperkuat kebiasaan lainnya, dan sebaliknya', 'Karena kebiasaan-kebiasaan itu tidak saling berhubungan', 'Karena jaring laba-laba tidak ada hubungannya dengan kesehatan'], benar: 0, penjelasan: 'Kebiasaan-kebiasaan sehat ini saling berkaitan seperti jaring laba-laba. Makin banyak kebiasaan yang saling terhubung, makin kuat menahan risiko DMT2.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Apa yang lebih penting dalam membangun kebiasaan hidup sehat, kesempurnaan atau konsistensi?', opsi: ['Konsistensi dalam jangka panjang', 'Kesempurnaan sejak hari pertama', 'Melakukannya secara ekstrem dalam waktu singkat'], benar: 0, penjelasan: 'Kebiasaan sehat itu bukan soal sempurna atau ekstrem, tapi soal konsisten dijalani dalam jangka panjang, dimulai dari perubahan kecil yang bisa bertahan lama.' },
@@ -1885,7 +1885,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Berapa batas waktu layar untuk hiburan yang dianjurkan WHO bagi anak dan remaja?', opsi: ['Tidak lebih dari 2 jam per hari', 'Tidak lebih dari 10 jam per hari', 'Tidak ada batasnya sama sekali'], benar: 0, penjelasan: 'WHO menganjurkan waktu layar untuk hiburan tidak lebih dari 2 jam per hari bagi anak dan remaja, di luar kebutuhan belajar.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Apa yang bisa terjadi kalau waktu duduk dan waktu layar harianmu semakin lama?', opsi: ['Sel sel tubuh berisiko lebih sulit merespons insulin', 'Tubuh jadi otomatis lebih sehat', 'Kebutuhan gula tubuh jadi berkurang'], benar: 0, penjelasan: 'Semakin lama waktu duduk dan waktu layar harianmu, semakin besar juga kemungkinan sel sel tubuh mengalami resistensi insulin.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Selain berkaitan dengan gula darah, apa dampak lain waktu layar berlebihan?', opsi: ['Bisa mengganggu pola tidur', 'Membuat penglihatan menjadi lebih tajam', 'Membuat waktu belajar jadi lebih panjang'], benar: 0, penjelasan: 'Paparan cahaya layar yang terlalu lama bisa mengganggu hormon pengatur tidur, sehingga kualitas tidur ikut menurun.' },
-        { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Apa yang sebaiknya dilakukan setiap sekitar 30 menit sekali kalau sedang duduk lama?', opsi: ['Berdiri atau bergerak sebentar', 'Menambah waktu duduk menjadi lebih lama', 'Menutup mata sambil tetap duduk'], benar: 0, penjelasan: 'Para ahli kesehatan menyarankan untuk berdiri atau bergerak sebentar setiap sekitar 30 menit sekali kalau sedang duduk lama.' },
+        { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Apa yang sebaiknya dilakukan supaya tidak duduk lebih dari 2 jam sekaligus?', opsi: ['Berdiri atau bergerak sebentar', 'Menambah waktu duduk menjadi lebih lama', 'Menutup mata sambil tetap duduk'], benar: 0, penjelasan: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Sebutkan salah satu cara sederhana mengurangi kebiasaan main HP berlebihan.', opsi: ['Matikan notifikasi aplikasi yang tidak penting', 'Menambah jumlah aplikasi yang terpasang', 'Menyalakan semua notifikasi supaya lebih ramai'], benar: 0, penjelasan: 'Mematikan notifikasi aplikasi yang tidak penting membantu supaya kamu tidak terus tergoda membuka HP setiap beberapa menit.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Selain main HP, kegiatan apa lagi yang termasuk kategori waktu layar?', opsi: ['Menonton TV', 'Membaca buku cetak', 'Berjalan kaki di taman'], benar: 0, penjelasan: 'WHO menyebut menonton televisi sebagai salah satu contoh utama perilaku sedentari yang perlu dibatasi.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Bagaimana cara mengisi waktu luang dengan lebih sehat selain duduk main HP?', opsi: ['Ganti dengan bersepeda santai, jalan jalan, atau olahraga ringan', 'Menambah durasi main HP di waktu luang', 'Tidur seharian penuh saat waktu luang'], benar: 0, penjelasan: 'Waktu luang sebenarnya kesempatan bagus untuk menambah aktivitas fisik harianmu, misalnya bersepeda santai atau olahraga ringan.' },
@@ -1969,7 +1969,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         // ===== Materi 5: Aktivitas Fisik untuk Mencegah DMT2 =====
         { ikon: '🏃', teks: 'Aktivitas fisik adalah semua gerakan tubuh yang memakai energi, bukan cuma olahraga di lapangan.' },
         { ikon: '⏱️', teks: 'WHO menganjurkan remaja bergerak aktif minimal 60 menit setiap hari dengan intensitas sedang hingga berat.' },
-        { ikon: '🪑', teks: 'Duduk terlalu lama tanpa gerakan disebut perilaku sedentari. Sebaiknya diselingi berdiri atau jalan setiap 1 sampai 2 jam.' },
+        { ikon: '🪑', teks: 'Duduk terlalu lama tanpa gerakan disebut perilaku sedentari. Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         // ===== Materi 6: Membangun Kebiasaan Hidup Sehat Sejak Remaja =====
         { ikon: '🧩', teks: 'Materi 1 sampai 5 itu seperti potongan puzzle. Materi 6 ini menyatukan semuanya jadi satu kebiasaan hidup sehat yang utuh.' },
         { ikon: '🕸️', teks: 'Kebiasaan sehat itu saling berkaitan seperti jaring laba-laba. Makin banyak yang terhubung, makin kuat menahan risiko DMT2.' },
@@ -2133,7 +2133,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         // ===== Tips Sehat Materi 6: Kurangi Duduk dan Screen Time =====
         { ikon: '📱', teks: 'Kamu main HP sambil rebahan selama berjam jam tanpa jeda.' },
         { ikon: '📺', teks: 'Kamu menonton TV terus menerus sampai lupa waktu belajar atau istirahat.' },
-        { ikon: '🪑', teks: 'Kamu tetap duduk diam tanpa berdiri walau sudah lebih dari satu jam mengerjakan tugas.' }
+        { ikon: '🪑', teks: 'Kamu tetap duduk diam tanpa berdiri walau sudah lebih dari dua jam mengerjakan tugas.' }
     ];
     let bagJebakanIndeks = [];
     function ambilJebakanAcak() {
@@ -2174,7 +2174,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         // ===== Materi 5: Aktivitas Fisik untuk Mencegah DMT2 =====
         { ikon: '🏃', teks: 'Bergerak aktif setiap hari membantu tubuhmu lebih peka terhadap insulin dan menjauhkan risiko DMT2.' },
         { ikon: '🔁', teks: 'Konsisten itu kuncinya. Aktivitas fisik ringan yang rutin setiap hari lebih bermanfaat daripada olahraga berat sesekali.' },
-        { ikon: '🪑', teks: 'Kurangi waktu duduk terlalu lama. Selingi dengan berdiri atau jalan sebentar setiap 1 sampai 2 jam.' },
+        { ikon: '🪑', teks: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         // ===== Materi 6: Membangun Kebiasaan Hidup Sehat Sejak Remaja =====
         { ikon: '🧩', teks: 'Semua kebiasaan sehat yang sudah kamu pelajari saling terhubung. Jalankan semuanya bersama-sama, bukan cuma satu saja.' },
         { ikon: '🐢', teks: 'Mulai dari perubahan kecil yang bisa bertahan lama, bukan langsung ekstrem.' },
@@ -2201,7 +2201,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '👫', teks: 'Bergerak aktif bersama teman atau keluarga membuat kebiasaan ini lebih mudah bertahan lama karena kalian bisa saling mengingatkan.' },
         // ===== Tips Sehat Materi 6: Kurangi Duduk dan Screen Time =====
         { ikon: '⚖️', teks: 'Kurangi duduk dan waktu layar bukan berarti berhenti total, cukup jaga keseimbangan dengan aktivitas fisik setiap hari.' },
-        { ikon: '🧍', teks: 'Berdiri atau bergerak sebentar setiap 30 menit sekali membantu tubuh tetap aktif walau sedang banyak duduk.' },
+        { ikon: '🧍', teks: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         { ikon: '👫', teks: 'Ajak teman melakukan kegiatan yang membuat tubuh bergerak, supaya kebiasaan mengurangi screen time terasa lebih ringan.' }
     ];
     let bagHidupSehatIndeks = [];
@@ -3168,7 +3168,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '🔁', teks: 'Aktivitas fisik ringan yang dilakukan rutin setiap hari lebih bermanfaat daripada olahraga berat yang cuma sesekali.' },
         { ikon: '🪜', teks: 'Naik tangga daripada naik lift atau eskalator juga termasuk aktivitas fisik sehari-hari.' },
         { ikon: '🪑', teks: 'Perilaku sedentari adalah kebiasaan duduk atau berbaring lama dengan sedikit gerakan, misalnya main gawai berjam-jam.' },
-        { ikon: '⏰', teks: 'Selingi waktu duduk lama dengan berdiri, meregangkan badan, atau berjalan sebentar setiap 1 sampai 2 jam.' },
+        { ikon: '⏰', teks: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         // ===== Materi 6: Membangun Kebiasaan Hidup Sehat Sejak Remaja =====
         { ikon: '🔁', teks: 'DMT2 terbentuk dari kebiasaan yang berulang setiap hari, bukan dari kejadian sesaat.' },
         { ikon: '🌱', teks: 'Kebiasaan yang dibentuk sejak remaja cenderung terbawa sampai dewasa.' },
@@ -3211,7 +3211,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '🍨', teks: 'Satu buah es krim cone bisa mengandung sekitar 22 gram gula.' },
         { ikon: '😊', teks: 'Teh manis, soda, boba, kue, permen, cokelat, dan es krim boleh dinikmati sesekali, asal tidak jadi kebiasaan setiap hari.' },
         { ikon: '🥄', teks: 'Satu sendok teh gula pasir mengandung sekitar 4 gram gula.' },
-        { ikon: '❤️', teks: 'American Heart Association menganjurkan gula tambahan tidak lebih dari 36 gram per hari untuk laki laki dan 25 gram per hari untuk perempuan.' },
+        { ikon: '❤️', teks: 'American Heart Association menganjurkan gula tambahan kurang dari 25 gram per hari untuk usia 2 sampai 18 tahun.' },
         { ikon: '🍵', teks: 'Gula yang kamu tambahkan sendiri ke teh atau kopi juga termasuk gula tambahan yang dihitung dalam batas konsumsi gula harian.' },
         // ===== Tips Sehat Materi 4: Pilih Camilan dan Bekal yang Lebih Sehat =====
         { ikon: '🍏', teks: 'Buah utuh masih punya serat alami yang membantu memperlambat penyerapan gula ke dalam darah, beda dengan jus buah kemasan.' },
@@ -3232,7 +3232,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '🏫', teks: 'Aktif bergerak saat pelajaran PJOK dan ikut ekstrakurikuler olahraga membantu memenuhi kebutuhan aktivitas fisik harianmu.' },
         { ikon: '📵', teks: 'Siswa yang aktif mengikuti ekstrakurikuler olahraga cenderung memiliki waktu bermain gawai yang lebih sedikit.' },
         { ikon: '🪑', teks: 'Duduk terlalu lama membuat tubuh lebih sedikit membakar energi, dan sel tubuh jadi kurang terlatih merespons insulin dengan baik.' },
-        { ikon: '⏰', teks: 'Coba berdiri atau bergerak sebentar setiap satu jam sekali kalau kamu sedang duduk lama, misalnya saat belajar atau main gawai.' },
+        { ikon: '⏰', teks: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
         { ikon: '🪜', teks: 'Naik tangga daripada lift atau eskalator, serta jalan kaki 10.000 langkah per hari, termasuk anjuran aktivitas fisik dari Kementerian Kesehatan RI.' },
         { ikon: '🧹', teks: 'Kegiatan rumah tangga ringan seperti menyapu, mencuci piring, atau beres beres kamar juga ikut menghitung sebagai aktivitas fisik harian.' },
         // ===== Tips Sehat Materi 6: Kurangi Duduk dan Screen Time =====
@@ -3243,7 +3243,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { ikon: '😴', teks: 'Paparan cahaya layar yang terlalu lama bisa mengganggu hormon pengatur tidur, sehingga kualitas tidurmu ikut menurun.' },
         { ikon: '⏳', teks: 'WHO menganjurkan waktu layar untuk hiburan tidak lebih dari 2 jam per hari bagi anak dan remaja, di luar kebutuhan belajar.' },
         { ikon: '📺', teks: 'Menonton TV dalam waktu lama juga termasuk kategori waktu layar yang perlu dibatasi, sama seperti main HP.' },
-        { ikon: '🧍', teks: 'Ahli kesehatan menyarankan berdiri atau bergerak sebentar setiap sekitar 30 menit sekali kalau kamu sedang duduk lama.' },
+        { ikon: '🧍', teks: 'Kementerian Kesehatan RI menganjurkan remaja tidak duduk lebih dari 2 jam sekaligus.' },
         { ikon: '👫', teks: 'Ajak teman melakukan aktivitas yang membuat tubuh bergerak, misalnya main di luar, dibanding hanya berkumpul sambil main HP.' },
         { ikon: '🎯', teks: 'Mengurangi duduk dan screen time bukan berarti berhenti total pakai HP atau TV, yang penting waktu layarmu tetap seimbang dengan aktivitas fisik.' }
     ];

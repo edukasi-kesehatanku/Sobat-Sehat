@@ -1,7 +1,8 @@
 <!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Sobat Sehat — Edukasi Pencegahan Diabetes Remaja</title>
 <meta name="description" content="Sobat Sehat — media edukasi interaktif pencegahan diabetes untuk remaja, lengkap dengan game, kalkulator sehat, dan materi edukasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20260924m">
+<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="video-perkenalan.css?v=20261221g">
 <!-- Favicon inline (data URI) — biar browser nggak otomatis minta /favicon.ico
      dan gagal 404. Nggak perlu file gambar terpisah. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
@@ -188,6 +189,16 @@
                         <p class="dash-hero-subtitle">Website edukasi untuk membantu remaja mengenal gula, memahami kebiasaan sehari-hari, dan membuat pilihan makanan dan minuman dengan lebih sadar.</p>
                         <button id="btnMulaiBelajarDashboard" class="btn-lanjut dash-hero-btn">🚀 MULAI BELAJAR →</button> </div> <div class="dash-hero-icons" aria-hidden="true">
                         <span>🍬</span><span>🥤</span><span>🎒</span><span>💚</span> </div> </div>
+                <!-- ===== Video Perkenalan ===== -->
+                <div class="dash-video-block"> <h2 class="materi-section-title">🎬 Kenalan Dulu, Yuk!</h2>
+                    <p class="materi-intro-text">Tonton video perkenalan pengembang dan website Sobat Sehat.</p>
+                    <div class="dash-video-frame">
+                        <video id="videoPerkenalan" controls playsinline preload="metadata" poster="video-poster.jpg">
+                            <source src="video-perkenalan.mp4" type="video/mp4">
+                        </video>
+                        <button type="button" id="btnPlayVideo" class="dash-video-play" aria-label="Putar video perkenalan">▶</button>
+                    </div>
+                    <p id="videoError" class="dash-video-error hidden">Video belum bisa dimuat. Pastikan file video-perkenalan.mp4 sudah diupload.</p> </div>
                 <div class="detail-block dash-feature-block"> <h2 class="materi-section-title">Apa yang Bisa Kamu Lakukan?</h2>
                     <p class="materi-intro-text" style="margin-bottom:20px;">Gunakan berbagai fitur di website ini untuk belajar, memahami, dan menerapkan informasi tentang gula dalam kehidupan sehari-hari.</p>
                     <div class="dash-feature-grid">
@@ -347,60 +358,40 @@
                     <span class="breadcrumb-current">Kenali Diabetes Melitus Tipe 2</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliAtasMateriDiabetes" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🩺 Kenali Diabetes Melitus Tipe 2</h1>
-                    <p class="detail-hero-subtitle">Sebelum belajar cara mencegahnya, yuk kenalan dulu sama Diabetes Melitus Tipe 2 (DMT2).</p>
-                    <p class="detail-hero-desc">Diabetes bukan cuma "penyakit orang tua". Supaya kamu makin paham kenapa pencegahan itu penting, mari kenali dulu apa itu DMT2, kenapa bisa terjadi, dan kenapa remaja seperti kamu juga perlu peduli sejak sekarang.</p>
+                    <p class="detail-hero-subtitle">Yuk, kenalan dulu sama Diabetes Tipe 2 sebelum belajar mencegahnya.</p>
+                    
                     <div class="detail-hero-illustration"> <span>🩺</span><span>🍬</span><span>🩸</span><span>⏳</span><span>🧑‍🎓</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🤔 Apa Itu Diabetes Melitus Tipe 2?</h2>
-                    <p class="detail-block-text">Diabetes Melitus Tipe 2 (DMT2) adalah kondisi ketika kadar gula (glukosa) di dalam darah lebih tinggi dari batas normal dan berlangsung terus-menerus. Kondisi ini disebut <strong>hiperglikemia</strong>. Padahal, glukosa sebenarnya adalah sumber energi utama tubuh kita. Masalahnya baru muncul kalau glukosa ini menumpuk di darah dan tidak bisa dimanfaatkan sel dengan baik.</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍚</span><span>Glukosa berasal dari makanan & minuman berkarbohidrat/manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🩸</span><span>Normalnya, glukosa ini "dijemput" masuk ke dalam sel tubuh</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚠️</span><span>Pada DMT2, proses ini terganggu sehingga glukosa menumpuk di darah</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔑 Kenapa Glukosa Bisa Menumpuk? Kenalan Dulu dengan Insulin</h2>
-                    <p class="detail-block-text">Di dalam tubuh ada hormon bernama <strong>insulin</strong>, yang dihasilkan oleh organ pankreas. Tugas insulin adalah membantu mengantarkan glukosa dari darah masuk ke dalam sel-sel tubuh, supaya bisa diubah menjadi energi.</p>
-
-                    <p class="detail-block-text">Supaya lebih gampang dibayangkan, anggap saja insulin itu seperti <strong>kunci</strong>, dan sel-sel tubuh itu seperti <strong>gembok</strong> pintu masuk glukosa. Kalau kuncinya pas, pintu terbuka dan glukosa bisa masuk ke sel. Pada DMT2, sel-sel tubuh menjadi kurang peka terhadap insulin, kondisi yang disebut <strong>resistensi insulin</strong>. Akibatnya, walaupun insulin sudah "mengetuk pintu", sel tetap sulit menerima glukosa, sehingga glukosa pun menumpuk di dalam darah.</p>
-
-                    <p class="detail-highlight">🔑 Insulin = kunci, sel tubuh = gembok. Pada DMT2, gemboknya jadi "seret". Kuncinya ada, tapi pintunya susah dibuka untuk glukosa.</p>
-
-                    <p class="detail-note">Semakin lama kondisi ini dibiarkan, pankreas akan bekerja lebih keras memproduksi insulin ekstra untuk mengimbangi. Lama-kelamaan, pankreas bisa "kelelahan" dan produksi insulinnya ikut menurun.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⏳ DMT2 Adalah Penyakit yang Berlangsung Jangka Panjang</h2>
-                    <p class="detail-block-text">DMT2 termasuk penyakit tidak menular yang bersifat <strong>kronis</strong>, artinya berlangsung dalam waktu lama dan umumnya tidak bisa "sembuh total" begitu saja seperti flu atau demam. Meski begitu, kabar baiknya, DMT2 bisa dikendalikan, dan risikonya bisa dicegah atau diperlambat, terutama dengan menjaga pola makan, aktivitas fisik, dan berat badan sejak dini.</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">⏳</span><span>Berlangsung lama, butuh penanganan yang terus-menerus</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🩺</span><span>Jika dibiarkan, bisa memicu gangguan pada mata, ginjal, jantung, dan saraf</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌱</span><span>Bisa dikendalikan, dan risikonya bisa dicegah lebih awal</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🧒 Bukan Cuma Orang Tua yang Bisa Mengalami DMT2</h2>
-                    <p class="detail-block-text">Dulu, DMT2 identik dengan orang dewasa atau lanjut usia. Tapi sekarang, jumlah kasus DMT2 pada usia yang lebih muda, termasuk remaja, terus meningkat di berbagai negara.</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">📈</span><span>Kasus DMT2 pada remaja meningkat 2–3 kali lipat dibanding sekitar 30 tahun lalu</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌍</span><span>Diperkirakan ada sekitar 41.600 kasus baru DMT2 pada usia muda di seluruh dunia pada 2021</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍔🛋️</span><span>Perubahan pola makan tinggi kalori & kurang aktivitas fisik jadi salah satu penyebabnya</span></div> </div>
-
-                    <p class="detail-note">Artinya, DMT2 bukan lagi penyakit yang "pasti masih jauh" bagi remaja. Semakin dini dikenali, semakin besar peluang untuk mencegahnya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔗 Kebiasaan Sejak Remaja & Risiko DMT2 di Masa Depan</h2>
-                    <p class="detail-block-text">Penelitian jangka panjang pada anak dan remaja menunjukkan bahwa kebiasaan sehari-hari, seperti pola makan tinggi gula/kalori, kurang aktivitas fisik, dan terlalu banyak duduk (perilaku sedentari), berhubungan dengan meningkatnya risiko DMT2 di masa depan, bahkan pengaruhnya bisa terlihat sampai usia dewasa muda.</p>
-                    <p class="detail-note">Dengan kata lain, kebiasaan yang kamu bentuk sejak sekarang ikut menentukan kondisi kesehatanmu nanti. Lihat halaman Referensi untuk detail penelitiannya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🌱 Kenapa Pencegahan Sebaiknya Dimulai Sejak Remaja?</h2>
-                    <p class="detail-block-text">Masa remaja adalah masa pertumbuhan sekaligus masa pembentukan kebiasaan. Kebiasaan makan, minum, dan bergerak yang terbentuk sejak remaja cenderung terbawa hingga dewasa. Karena itu, semakin awal seseorang mengenali dan menerapkan kebiasaan sehat, semakin besar peluang untuk mencegah atau menunda risiko DMT2 di masa depan, dibanding kalau baru mulai berubah setelah dewasa atau setelah terdiagnosis.</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🎒</span><span>Masa remaja = masa pembentukan kebiasaan</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔁</span><span>Kebiasaan sekarang cenderung terbawa sampai dewasa</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">✅</span><span>Makin awal mencegah, makin besar manfaatnya</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+                <div class="detail-block"> <h2 class="detail-block-title">🤔 Apa Itu Diabetes Tipe 2?</h2>
+<p class="m1-inti">Gula di dalam darah terlalu tinggi, dan terjadi terus-menerus.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍚</span><span>Gula darah (glukosa) berasal dari makanan dan minuman</span></div><div class="mini-card"><span class="mini-card-icon">⚡</span><span>Glukosa adalah sumber tenaga tubuh</span></div><div class="mini-card"><span class="mini-card-icon">⚠️</span><span>Kalau menumpuk di darah, jadi masalah</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Nama lengkapnya Diabetes Melitus Tipe 2 (DMT2). Gula darah yang terlalu tinggi disebut <strong>hiperglikemia</strong>.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🔑 Kenapa Gula Bisa Menumpuk?</h2>
+<p class="m1-inti">Insulin itu kunci, sel tubuh itu pintu. Pada DMT2, pintunya susah dibuka.</p>
+<div class="m1-alur"><strong>Normal:</strong><span>🍚 Makan</span> → <span>🩸 Gula di darah</span> → <span>🔑 Insulin buka pintu</span> → <span>⚡ Jadi tenaga</span></div>
+<div class="m1-alur"><strong>DMT2:</strong><span>🍚 Makan</span> → <span>🩸 Gula di darah</span> → <span>🔒 Pintu susah dibuka</span> → <span>⚠️ Gula menumpuk</span></div>
+<details><summary>Baca selengkapnya</summary><p>Insulin adalah hormon yang dibuat oleh pankreas. Tugasnya membantu gula masuk ke sel tubuh.</p><p>Saat sel kurang peka terhadap insulin, itu disebut <strong>resistensi insulin</strong>.</p><p>Pankreas lalu bekerja lebih keras membuat insulin. Lama-lama pankreas bisa "kelelahan" dan insulinnya berkurang.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⏳ Apakah Bisa Sembuh?</h2>
+<p class="m1-inti">DMT2 berlangsung lama dan umumnya tidak bisa sembuh total. Tapi bisa dikendalikan dan dicegah!</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥗</span><span>Jaga pola makan</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Rajin bergerak</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Jaga berat badan</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Penyakit yang berlangsung lama disebut <strong>kronis</strong>. Kalau dibiarkan, DMT2 bisa mengganggu mata, ginjal, jantung, dan saraf.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧒 Remaja Juga Bisa Kena</h2>
+<p class="m1-inti">Diabetes tipe 2 bukan cuma penyakit orang tua.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">📈</span><span>Kasus pada remaja naik 2–3 kali lipat dibanding sekitar 30 tahun lalu</span></div><div class="mini-card"><span class="mini-card-icon">🌍</span><span>Sekitar 41.600 kasus baru pada usia muda di dunia (2021)</span></div><div class="mini-card"><span class="mini-card-icon">🛋️</span><span>Salah satu penyebabnya: makan tinggi kalori dan kurang gerak</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🌱 Mulai Cegah dari Sekarang</h2>
+<p class="m1-inti">Kebiasaanmu sekarang bisa terbawa sampai dewasa.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥤</span><span>Sering makan atau minum manis: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon">📱</span><span>Terlalu lama duduk: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon">✅</span><span>Makin cepat mulai hidup sehat, makin baik</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Penelitian jangka panjang pada anak dan remaja menunjukkan kebiasaan ini berhubungan dengan risiko DMT2, bahkan sampai usia dewasa muda. Detailnya ada di halaman Referensi.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Pada DMT2, apa yang terjadi pada "pintu" sel tubuh?</p>
+<details><summary>Lihat jawaban</summary><p>🔒 Pintunya susah dibuka, jadi gula menumpuk di darah.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ceritakan ke satu temanmu, dengan bahasamu sendiri, apa itu resistensi insulin. Pakai analogi "kunci dan gembok" yang sudah kamu pelajari.</p>
                     <div class="challenge-card"> <p class="challenge-text">🔑 Jelaskan: insulin = kunci, sel tubuh = gembok. Pada DMT2, gemboknya jadi susah dibuka.</p>
                         <button id="btnChallengeMateriDiabetes" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -421,51 +412,32 @@
                     <span class="breadcrumb-current">Kenali Gejala dan Bahaya Diabetes</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliAtasMateriMengenal" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="mg-hero"> <div class="mg-hero-text"> <h1 class="mg-hero-title">Kenali Gejala dan Bahaya Diabetes</h1>
-                        <p class="mg-hero-subtitle">Tubuh sebenarnya sering "memberi sinyal" kalau ada yang tidak beres. Yuk kenali sinyal-sinyal itu, supaya tidak dianggap sebagai hal yang biasa saja.</p>
+                        <p class="mg-hero-subtitle">Tubuh bisa memberi tanda kalau ada yang tidak beres. Yuk kenali!</p>
                     </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🔍 Gejala yang Perlu Diwaspadai</h2>
-                    <p class="detail-block-text">Ada tiga gejala khas yang sering muncul pada penderita Diabetes Melitus Tipe 2. Karena glukosa menumpuk di darah dan sulit dimanfaatkan sel, tubuh menunjukkan beberapa reaksi berikut:</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🚰</span><span>Sering merasa haus, walaupun sudah cukup minum</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚽</span><span>Sering buang air kecil, bahkan di malam hari</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍽️</span><span>Sering merasa lapar atau banyak makan, tapi badan tetap terasa lemas</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔤 Kenalan dengan Istilah 3P</h2>
-                    <p class="detail-block-text">Ketiga gejala tadi punya nama medis tersendiri, yang biasa disebut sebagai <strong>3P</strong>:</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🚽</span><span><strong>Poliuria</strong>: sering buang air kecil</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚰</span><span><strong>Polidipsia</strong>: sering merasa haus</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍽️</span><span><strong>Polifagia</strong>: sering merasa lapar/banyak makan</span></div> </div>
-
-                    <p class="detail-highlight">🔤 3P = Poliuria + Polidipsia + Polifagia, gejala klasik yang paling sering dikenali pada Diabetes Melitus Tipe 2.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔄 Kenapa Ketiga Gejala Ini Bisa Muncul Bersamaan?</h2>
-                    <p class="detail-block-text">Masih ingat penjelasan tentang insulin dan resistensi insulin di Materi 1? Nah, ketiga gejala 3P ini sebenarnya saling berhubungan, seperti reaksi berantai di dalam tubuh:</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">1️⃣</span><span>Glukosa menumpuk di darah karena sel-sel tubuh sulit menyerapnya</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">2️⃣</span><span>Ginjal berusaha membuang kelebihan glukosa lewat urine, sehingga urine yang diproduksi ikut lebih banyak → muncul <strong>poliuria</strong></span></div>
-                        <div class="mini-card"><span class="mini-card-icon">3️⃣</span><span>Karena banyak cairan tubuh ikut terbuang lewat urine, tubuh jadi kekurangan cairan → muncul rasa haus yang berlebihan (<strong>polidipsia</strong>)</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">4️⃣</span><span>Sementara itu, sel-sel tubuh tetap kekurangan energi walau glukosa di darah melimpah (akibat resistensi insulin) → tubuh merespons dengan rasa lapar berlebih (<strong>polifagia</strong>)</span></div> </div>
-
-                    <p class="detail-note">⚠️ Kalau gejala 3P ini muncul secara berlebihan atau terus-menerus (menetap), apalagi kalau muncul bersamaan, jangan dianggap sebagai kondisi biasa. Sebaiknya segera ceritakan ke orang tua, guru, atau periksakan diri ke tenaga kesehatan.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⚠️ Kalau Dibiarkan: Bahaya Diabetes yang Tidak Terkontrol</h2>
-                    <p class="detail-block-text">Diabetes yang tidak terkontrol dalam waktu lama dapat menyebabkan kerusakan pada berbagai bagian tubuh. Ini terjadi karena kadar gula darah yang terus-menerus tinggi bisa merusak saraf dan pembuluh darah di seluruh tubuh, sehingga muncul berbagai komplikasi yang cukup serius.</p>
-
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🦵</span><span><strong>Kerusakan saraf & pembuluh darah</strong>: bisa menyebabkan kesemutan, mati rasa, hingga gangguan sirkulasi di tangan dan kaki</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🩹</span><span><strong>Luka di kaki sulit sembuh</strong>: akibat aliran darah dan saraf yang terganggu, bahkan bisa meningkatkan risiko amputasi jika infeksi memburuk</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🫘</span><span><strong>Kerusakan ginjal</strong>: pembuluh darah kecil di ginjal ikut rusak, sehingga fungsi ginjal untuk menyaring darah terganggu</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">❤️</span><span><strong>Penyakit jantung</strong>: pembuluh darah yang rusak membuat jantung bekerja lebih berat dan berisiko mengalami gangguan</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧠</span><span><strong>Stroke</strong>: terjadi jika pembuluh darah menuju otak mengalami gangguan atau tersumbat</span></div> </div>
-
-                    <p class="detail-note">Komplikasi-komplikasi ini bisa menjadi sangat serius apabila diabetes dibiarkan tidak dikendalikan dalam waktu lama. Kabar baiknya, semua ini bisa dicegah atau diperlambat dengan pengendalian gula darah dan kebiasaan hidup sehat sejak dini, seperti yang sudah kamu pelajari di Materi 1.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+<p class="m1-inti">Ingat 3P: sering pipis, sering haus, sering lapar.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚽</span><span><strong>Poliuria</strong>: sering buang air kecil, bahkan malam hari</span></div><div class="mini-card"><span class="mini-card-icon">🚰</span><span><strong>Polidipsia</strong>: sering haus walau sudah cukup minum</span></div><div class="mini-card"><span class="mini-card-icon">🍽️</span><span><strong>Polifagia</strong>: sering lapar atau banyak makan, tapi tetap lemas</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🔄 Kenapa 3P Muncul Bersamaan?</h2>
+<p class="m1-inti">Gula menumpuk di darah, lalu tubuh bereaksi berantai.</p>
+<div class="m1-alur"><strong>Alurnya:</strong><span>🩸 Gula menumpuk</span> → <span>🚽 Sering pipis</span> → <span>🚰 Sering haus</span></div>
+<div class="m1-alur"><strong>Juga:</strong><span>🔒 Sel kekurangan tenaga</span> → <span>🍽️ Sering lapar</span></div>
+<details><summary>Baca selengkapnya</summary><p>Sel tubuh sulit menyerap gula karena resistensi insulin (ingat Materi 1).</p><p>Ginjal berusaha membuang kelebihan gula lewat air kencing, jadi kencing makin banyak. Banyak cairan terbuang, sehingga kamu haus.</p><p>Walau gula di darah banyak, sel tetap kekurangan tenaga, sehingga kamu lapar.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📢 Kalau Kamu Mengalaminya</h2>
+<p class="m1-inti">Kalau 3P berlebihan atau terus-menerus, segera cerita ke orang tua atau guru, atau periksa ke tenaga kesehatan.</p>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚠️ Bahaya Kalau Dibiarkan</h2>
+<p class="m1-inti">Gula darah tinggi terus-menerus bisa merusak saraf dan pembuluh darah.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🦵</span><span><strong>Saraf</strong>: kesemutan, mati rasa, aliran darah tangan dan kaki terganggu</span></div><div class="mini-card"><span class="mini-card-icon">🩹</span><span><strong>Kaki</strong>: luka sulit sembuh, bisa berisiko diamputasi kalau infeksi memburuk</span></div><div class="mini-card"><span class="mini-card-icon">🫘</span><span><strong>Ginjal</strong>: rusak, jadi sulit menyaring darah</span></div><div class="mini-card"><span class="mini-card-icon">❤️</span><span><strong>Jantung</strong>: bekerja lebih berat dan bisa terganggu</span></div><div class="mini-card"><span class="mini-card-icon">🧠</span><span><strong>Stroke</strong>: aliran darah ke otak terganggu atau tersumbat</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Kerusakan ini disebut <strong>komplikasi</strong>. Komplikasi bisa dicegah atau diperlambat dengan mengendalikan gula darah dan hidup sehat sejak dini.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Apa saja 3P itu?</p>
+<details><summary>Lihat jawaban</summary><p>🚽 Sering pipis, 🚰 sering haus, 🍽️ sering lapar.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ingat-ingat kembali gejala 3P yang sudah kamu pelajari hari ini.</p>
                     <div class="challenge-card"> <p class="challenge-text">🗣️ Coba ceritakan ke satu temanmu apa itu 3P (Poliuria, Polidipsia, Polifagia) dan kenapa ketiganya bisa muncul bersamaan.</p>
                         <button id="btnChallengeMateriMengenal" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -487,107 +459,36 @@
                     <span class="breadcrumb-current">Membangun Kebiasaan Hidup Sehat Sejak Remaja</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliMateriRemaja" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🌍 Membangun Kebiasaan Hidup Sehat Sejak Remaja</h1>
-                    <p class="detail-hero-subtitle">Ini bukan sekadar mengulang Materi 1–5, tapi bagian yang menyambungkan semuanya jadi satu kebiasaan hidup sehat.</p>
-                    <p class="detail-hero-desc">Kamu sudah tahu apa itu DMT2, gejalanya, gula yang perlu dibatasi, cara membaca label, sampai pentingnya aktif bergerak. Sekarang saatnya melihat gambaran besarnya: semua hal itu nggak berdiri sendiri-sendiri, tapi saling berkaitan dan sama-sama dibentuk lewat kebiasaan sehari-hari.</p>
+                    <p class="detail-hero-subtitle">Yuk, satukan Materi 1–5 jadi kebiasaan sehari-hari!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🌍</span><span>🔁</span><span>🥤</span><span>🚶</span><span>📱</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🧩 Kenapa Pencegahan DMT2 Itu Soal Kebiasaan, Bukan Sekali Jalan?</h2>
-                    <p class="detail-block-text">DMT2 nggak muncul tiba-tiba dalam semalam. Seperti yang sudah kamu pelajari di Materi 1, DMT2 berkembang perlahan dan sangat dipengaruhi oleh apa yang kita lakukan berulang kali setiap hari, dalam waktu yang lama. Karena itu, pencegahannya pun bukan soal "sekali coba, lalu selesai", melainkan soal kebiasaan yang dijalani terus-menerus.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🔁</span><span>DMT2 terbentuk dari kebiasaan yang berulang, bukan kejadian sesaat</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌱</span><span>Kebiasaan yang dibentuk sejak remaja cenderung terbawa sampai dewasa</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🎯</span><span>Karena itu, pencegahan paling efektif = kebiasaan sehari-hari, bukan usaha sesekali</span></div> </div>
-                    <p class="detail-note">Materi ini mengajak kamu melihat kembali apa yang sudah dipelajari di Materi 1–5, sekaligus melihat bagaimana semuanya saling terhubung menjadi satu kebiasaan hidup sehat yang utuh.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔗 Menyambungkan Potongan-Potongan yang Sudah Kamu Pelajari</h2>
-                    <p class="detail-block-text">Sebelum lanjut, yuk lihat lagi potongan-potongan materi yang sudah kamu pelajari. Masing-masing bukan topik yang berdiri sendiri, tapi bagian dari satu gambar besar pencegahan DMT2.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🩺</span><span><strong>Materi 1</strong>: Paham apa itu DMT2 dan kenapa remaja juga berisiko</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚠️</span><span><strong>Materi 2</strong>: Kenali gejala 3P supaya bisa dikenali sejak dini</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚫</span><span><strong>Materi 3</strong>: Tahu gula tambahan/bebas yang perlu dibatasi</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏷️</span><span><strong>Materi 4</strong>: Bisa membaca label untuk tahu kandungan gula</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏃</span><span><strong>Materi 5</strong>: Paham pentingnya aktif bergerak & kurangi duduk lama</span></div> </div>
-                    <p class="detail-highlight">🧩 Kelima materi ini seperti potongan puzzle. Materi 6 ini adalah bagian yang menyatukan potongan-potongan tadi jadi satu kebiasaan hidup sehat yang utuh.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🥗 Membiasakan Memilih Makanan dan Minuman yang Lebih Sehat</h2>
-                    <p class="detail-block-text">Langkah paling dasar dari semua kebiasaan sehat adalah mulai lebih sadar terhadap apa yang kamu makan dan minum setiap hari. Bukan berarti harus langsung mengubah semuanya sekaligus, tapi mulai dari pilihan-pilihan kecil yang dilakukan secara konsisten.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍚</span><span>Pilih menu dengan lebih banyak sayur, buah, dan sumber protein</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍟</span><span>Kurangi porsi makanan yang digoreng atau terlalu manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔁</span><span>Ubah sedikit demi sedikit, jangan langsung drastis</span></div> </div>
-                    <p class="detail-note">Kebiasaan makan yang lebih sehat inilah "pintu masuk" dari kebiasaan-kebiasaan lain yang akan dibahas berikutnya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🚫🍬 Membatasi Makanan dan Minuman Tinggi Gula, Setiap Hari</h2>
-                    <p class="detail-block-text">Masih ingat Materi 3 tentang gula tambahan dan gula bebas? Di sinilah kamu diajak mempraktikkannya jadi kebiasaan harian, bukan cuma sekadar pengetahuan. Batasi konsumsi minuman manis kemasan, jajanan manis, dan makanan dengan gula tersembunyi.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🥤</span><span>Kurangi frekuensi minuman manis kemasan atau minuman kekinian</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍬</span><span>Batasi jajanan manis, jangan sampai jadi kebiasaan tiap hari</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔍</span><span>Tetap waspada gula tersembunyi di makanan yang terlihat "tidak manis"</span></div> </div>
-                    <p class="detail-note">Ingat, batas anjuran gula bebas maksimal 10% dari total energi harian (kurang lebih 50 gram atau 4 sendok makan). Bisa dilihat lagi di Materi 4 kalau perlu diingat kembali.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🏷️ Membiasakan Membaca Label Sebelum Membeli</h2>
-                    <p class="detail-block-text">Kebiasaan ini adalah "alat bantu" supaya kamu bisa membatasi gula dengan lebih tepat, bukan asal menebak. Sebelum membeli makanan atau minuman kemasan, coba luangkan waktu sebentar untuk cek label Informasi Nilai Gizi-nya.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">👀</span><span>Lihat takaran saji dan jumlah sajian per kemasan</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍭</span><span>Cek kandungan gula per sajian, bandingkan dengan batas harian</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⏱️</span><span>Lakukan setiap kali membeli, sampai jadi kebiasaan otomatis</span></div> </div>
-                    <p class="detail-highlight">🏷️ Baca label + batasi gula = dua kebiasaan yang saling melengkapi. Kalau cuma salah satu yang dijalani, hasilnya nggak akan maksimal.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">💧 Membiasakan Minum Air Putih</h2>
-                    <p class="detail-block-text">Salah satu cara paling sederhana, tapi sering dilupakan, untuk mengurangi asupan gula harian adalah membiasakan minum air putih sebagai minuman utama, bukan minuman manis.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">💧</span><span>Jadikan air putih pilihan pertama saat merasa haus</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🎒</span><span>Bawa botol minum sendiri supaya lebih gampang minum air putih</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🥤</span><span>Ganti minuman manis kemasan dengan air putih secara bertahap</span></div> </div>
-                    <p class="detail-note">Kebiasaan kecil ini berdampak besar, karena minuman manis termasuk salah satu penyumbang gula tersembunyi terbesar dalam keseharian remaja.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🥪 Memilih Camilan dan Bekal yang Lebih Sehat</h2>
-                    <p class="detail-block-text">Camilan dan bekal sekolah termasuk makanan yang paling sering dikonsumsi remaja setiap hari, jadi penting untuk mulai memilih yang lebih sehat.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍎</span><span>Pilih camilan seperti buah potong, kacang-kacangan, atau yogurt tawar</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍱</span><span>Siapkan atau bawa bekal dari rumah supaya isinya lebih terkontrol</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚫</span><span>Kurangi camilan kemasan yang tinggi gula, garam, atau lemak berlebihan</span></div> </div>
-                    <p class="detail-note">Camilan yang lebih sehat juga membantu kamu tetap berenergi tanpa harus bergantung pada makanan atau minuman manis di sela aktivitas.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🏃 Aktif Bergerak dan Berolahraga</h2>
-                    <p class="detail-block-text">Masih ingat Materi 5? Aktivitas fisik membantu sel-sel tubuh lebih peka terhadap insulin dan membantu penggunaan glukosa sebagai energi. Jadikan aktivitas fisik minimal 60 menit per hari sebagai bagian dari rutinitas, bukan sekadar "kalau sempat".</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki, naik tangga, atau kegiatan aktif dalam keseharian</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚽</span><span>Olahraga rutin sesuai minat, minimal 3 hari seminggu untuk penguatan otot & tulang</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📅</span><span>Jadwalkan waktunya, supaya tidak cuma jadi rencana</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🪑📱 Mengurangi Duduk Terlalu Lama dan Waktu Layar</h2>
-                    <p class="detail-block-text">Selain aktif bergerak, penting juga mengurangi waktu duduk terlalu lama dan waktu layar berlebihan (screen time), apalagi kalau sambil ngemil terus-menerus tanpa disadari.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">⏱️</span><span>Selingi duduk lama dengan berdiri atau jalan sebentar tiap 1–2 jam</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📴</span><span>Batasi waktu bermain gawai untuk hiburan, terutama di luar jam belajar</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍟</span><span>Waspadai kebiasaan ngemil sambil main gawai/nonton tanpa sadar porsinya</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📲 Membuat Pilihan Sehat di Tengah Pengaruh Tren dan Media Sosial</h2>
-                    <p class="detail-block-text">Saat ini, tren makanan dan minuman manis (misalnya minuman kekinian yang viral) banyak dipromosikan lewat media sosial, termasuk lewat konten influencer atau selebgram. Penting untuk tetap kritis dan tidak asal ikut tren, apalagi kalau produknya tinggi gula.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">📱</span><span>Sadari bahwa konten di medsos dirancang supaya terlihat menarik, bukan berarti otomatis sehat</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🤔</span><span>Coba cek dulu kandungan gizinya sebelum ikut coba tren yang sedang viral</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">👥</span><span>Sesekali coba boleh saja, tapi jangan sampai jadi kebiasaan rutin</span></div> </div>
-                    <p class="detail-note">Penelitian menunjukkan bahwa promosi makanan dan minuman di media sosial banyak didominasi produk kurang sehat, dan paparan ini bisa memengaruhi pilihan makan remaja tanpa disadari. Lihat halaman Referensi untuk detail penelitiannya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🕸️ Kenapa Semua Kebiasaan Ini Saling Berkaitan?</h2>
-                    <p class="detail-block-text">Coba perhatikan lagi, kebiasaan-kebiasaan di atas sebenarnya tidak berdiri sendiri-sendiri. Satu kebiasaan bisa memperkuat kebiasaan lainnya, dan sebaliknya, kalau satu diabaikan, kebiasaan lain jadi kurang maksimal hasilnya.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🏷️</span><span>Terbiasa baca label bikin kamu lebih gampang membatasi gula</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">💧</span><span>Terbiasa minum air putih otomatis mengurangi asupan gula dari minuman manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏃</span><span>Aktif bergerak jadi kurang maksimal kalau asupan gula tetap berlebihan</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📲</span><span>Kritis terhadap tren medsos membantu semua pilihan sehat tadi tetap konsisten</span></div> </div>
-                    <p class="detail-highlight">🕸️ Bayangkan kebiasaan-kebiasaan ini seperti jaring laba-laba: makin banyak benang yang saling terhubung, makin kuat jaringnya menahan risiko DMT2.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔁 Konsistensi Lebih Penting daripada Sesekali</h2>
-                    <p class="detail-block-text">Satu hal terpenting dari semua yang sudah dipelajari: kebiasaan sehat itu bukan soal sempurna atau ekstrem, tapi soal konsisten dijalani dalam jangka panjang. Sesekali makan atau minum manis tidak akan langsung menyebabkan DMT2, tapi kalau jadi kebiasaan terus-menerus dan tidak diimbangi kebiasaan sehat lainnya, risikonya ikut meningkat.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🐢</span><span>Mulai dari perubahan kecil yang bisa bertahan lama, bukan langsung ekstrem</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📆</span><span>Jadikan kebiasaan sehat sebagai rutinitas, bukan tantangan sesaat</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌱</span><span>Sesekali boleh saja, tapi jangan sampai jadi kebiasaan</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+                <div class="detail-block"> <h2 class="detail-block-title">🧩 Gabungkan Semuanya</h2>
+<p class="m1-inti">Cegah DMT2 itu soal kebiasaan yang dilakukan terus, bukan sekali saja.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🩺</span><span><strong>Materi 1</strong>: apa itu DMT2</span></div><div class="mini-card"><span class="mini-card-icon">⚠️</span><span><strong>Materi 2</strong>: gejala 3P</span></div><div class="mini-card"><span class="mini-card-icon">🚫</span><span><strong>Materi 3</strong>: batasi gula</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span><strong>Materi 4</strong>: baca label</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span><strong>Materi 5</strong>: aktif bergerak</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🥗 Kebiasaan Makan dan Minum</h2>
+<p class="m1-inti">Pilih yang lebih sehat, mulai dari yang kecil.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">💧</span><span>Air putih jadi minuman utama. Bawa botol sendiri</span></div><div class="mini-card"><span class="mini-card-icon">🥦</span><span>Perbanyak sayur, buah, dan protein. Kurangi gorengan</span></div><div class="mini-card"><span class="mini-card-icon">🍎</span><span>Camilan: buah, kacang, atau yogurt tawar</span></div><div class="mini-card"><span class="mini-card-icon">🍱</span><span>Bawa bekal dari rumah</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Kurangi minuman dan jajanan manis</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span>Cek label sebelum membeli</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Batas gula bebas: maksimal 10% dari total energi harian, kurang lebih 50 gram atau 4 sendok makan.</p><p>Waspada gula tersembunyi di makanan yang terasa tidak manis. Kurangi juga camilan kemasan yang tinggi garam atau lemak.</p><p>Saat baca label, lihat takaran saji, jumlah sajian, dan gula per sajian.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏃 Kebiasaan Bergerak</h2>
+<p class="m1-inti">Bergerak minimal 60 menit sehari, dan jangan duduk kelamaan.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki dan naik tangga</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Latihan penguat otot dan tulang minimal 3 hari seminggu</span></div><div class="mini-card"><span class="mini-card-icon">⏱️</span><span>Jangan duduk lebih dari 2 jam sekaligus</span></div><div class="mini-card"><span class="mini-card-icon">📴</span><span>Batasi main HP untuk hiburan, hindari ngemil tanpa sadar</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📲 Jangan Asal Ikut Tren</h2>
+<p class="m1-inti">Yang viral belum tentu sehat. Cek dulu gulanya!</p>
+<details><summary>Baca selengkapnya</summary><p>Penelitian menunjukkan promosi makanan dan minuman di media sosial banyak berisi produk kurang sehat. Ini bisa memengaruhi pilihanmu tanpa sadar. Lihat halaman Referensi.</p><p>Sesekali mencoba boleh, asal tidak jadi rutin.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🔁 Kuncinya: Konsisten</h2>
+<p class="m1-inti">Sesekali manis tidak langsung bikin diabetes. Yang berbahaya kalau jadi kebiasaan.</p>
+<div class="m1-alur"><strong>Caranya:</strong><span>🐢 Mulai dari hal kecil</span> → <span>🔁 Lakukan rutin</span> → <span>✅ Jadi kebiasaan</span></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Minuman utama yang paling baik saat haus apa?</p>
+<details><summary>Lihat jawaban</summary><p>💧 Air putih.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Yuk, coba lihat kebiasaanmu sendiri hari ini.</p>
                     <div class="challenge-card"> <p class="challenge-text">🔎 Coba tuliskan (di kertas atau HP) 3 kebiasaan dari materi ini yang menurutmu paling gampang kamu mulai minggu ini, misalnya minum air putih lebih sering atau baca label sebelum beli jajan.</p>
                         <button id="btnChallengeMateriRemaja" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -608,65 +509,48 @@
                     <span class="breadcrumb-current">Gula, Makanan, dan Minuman yang Perlu Dibatasi</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliAtasMateriKesehatan" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="detail-hero gk-hero"> <h1 class="detail-hero-title">🚫 Gula, Makanan, dan Minuman yang Perlu Dibatasi</h1>
-                    <p class="detail-hero-subtitle">Biar makin paham, yuk kenalan dulu sama gula dan makanan/minuman manis yang sering kita temui sehari-hari.</p>
-                    <p class="detail-hero-desc">Sebelum bicara soal batas dan aturan, penting untuk tahu dulu apa itu gula, gula tambahan, dan gula bebas, serta kenapa terlalu sering mengonsumsi makanan/minuman manis bisa berhubungan dengan berat badan dan risiko Diabetes Melitus Tipe 2 (DMT2).</p>
+                    <p class="detail-hero-subtitle">Yuk, kenali gula di makanan dan minumanmu!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🍬</span><span>🥤</span><span>🍩</span><span>🍫</span><span>🍎</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🍬 Apa Itu Gula?</h2>
-                    <p class="detail-block-text">Gula adalah salah satu jenis karbohidrat yang memberi rasa manis pada makanan dan minuman. Gula juga merupakan sumber energi bagi tubuh. Tapi, gula ini nggak cuma datang dari gula pasir yang biasa kamu lihat di dapur. Gula juga bisa ditemukan secara alami di dalam buah, sayur, dan susu, atau sengaja ditambahkan ke dalam makanan dan minuman saat proses pembuatannya.</p>
-                    <p class="detail-note">Artinya, ada gula yang memang "sudah ada dari sananya" di dalam bahan makanan, dan ada juga gula yang sengaja "dimasukkan" supaya rasanya lebih manis. Nah, dua jenis ini penting untuk dibedakan.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">➕ Kenalan dengan Gula Tambahan (Added Sugar)</h2>
-                    <p class="detail-block-text"><strong>Gula tambahan (added sugar)</strong> adalah gula yang sengaja ditambahkan ke dalam makanan atau minuman pada saat diolah, dimasak, atau disajikan, baik oleh pabrik, penjual, maupun oleh kita sendiri. Contohnya, gula pasir yang ditambahkan ke teh, sirup pada boba, atau gula yang dicampurkan saat membuat kue.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🏭</span><span>Ditambahkan oleh pabrik saat membuat makanan/minuman kemasan</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧑‍🍳</span><span>Ditambahkan oleh penjual, misalnya gula pada es teh atau boba</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🥄</span><span>Ditambahkan sendiri, misalnya saat menyeduh teh atau kopi di rumah</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍯 Gula Bebas (Free Sugar), Biar Makin Paham</h2>
-                    <p class="detail-block-text">Selain gula tambahan, ada juga istilah <strong>gula bebas (free sugar)</strong> yang dipakai oleh WHO (Organisasi Kesehatan Dunia). Sederhananya, gula bebas mencakup semua gula tambahan, ditambah gula alami yang ada di dalam madu, sirup, serta jus buah/konsentrat jus buah.</p>
-                    <p class="detail-block-text">Kenapa jus buah termasuk gula bebas, padahal dari buah? Karena pada saat buah diperas atau diolah menjadi jus, sebagian besar seratnya hilang, sehingga gula di dalamnya jadi lebih mudah dan cepat diserap tubuh, mirip seperti gula tambahan.</p>
-                    <p class="detail-highlight">🍯 Gula bebas = gula tambahan + gula alami dalam madu, sirup, dan jus buah. Gula alami dalam buah utuh (yang masih ada seratnya) tidak termasuk gula bebas.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍭 Contoh Makanan &amp; Minuman yang Perlu Dibatasi</h2>
-                    <p class="detail-block-text">Banyak makanan dan minuman favorit remaja yang sebenarnya mengandung gula tinggi. Yuk, kenali beberapa contohnya supaya kamu lebih waspada:</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍵</span><span>Teh manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🥤</span><span>Soda</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧋</span><span>Boba/minuman kekinian</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧃</span><span>Minuman kemasan manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍰</span><span>Kue/roti manis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍬</span><span>Permen</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍫</span><span>Cokelat</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍦</span><span>Es krim dan makanan manis lainnya</span></div> </div>
-                    <p class="detail-note">Bukan berarti semua makanan/minuman ini harus dihindari total, tapi sebaiknya dibatasi jumlah dan frekuensinya, apalagi kalau dikonsumsi hampir setiap hari.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍎 Gula dalam Buah Utuh, Beda dengan Gula Tambahan</h2>
-                    <p class="detail-block-text">Buah-buahan memang mengandung gula alami (disebut fruktosa), tapi gula ini berbeda dengan gula tambahan pada camilan manis. Di dalam buah utuh, gula alami ini "ditemani" oleh serat, air, vitamin, dan mineral. Serat inilah yang membuat proses penyerapan gula di dalam tubuh jadi lebih lambat, sehingga kamu juga bisa merasa kenyang lebih lama.</p>
-                    <p class="detail-block-text">Sebaliknya, gula tambahan pada permen, cokelat, atau minuman manis biasanya tidak disertai serat, sehingga gulanya diserap tubuh dengan cepat dan cenderung membuat kita ingin mengonsumsi lebih banyak lagi tanpa disadari.</p>
-                    <p class="detail-highlight">🍎 Karena itu, buah segar bisa jadi pilihan camilan yang lebih baik dibandingkan permen atau cokelat.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🥤 Minuman Manis, "Penyumbang" Gula yang Sering Tak Disadari</h2>
-                    <p class="detail-block-text">Minuman manis seperti teh manis, soda, atau boba bisa menyumbang gula dalam jumlah besar ke tubuh kita, apalagi kalau dikonsumsi berulang kali dalam seminggu. Selain rasanya manis, minuman ini juga mudah dihabiskan dan tidak terlalu membuat kenyang, sehingga seseorang cenderung tetap makan seperti biasa meski sudah minum minuman manis tadi.</p>
-                    <p class="detail-note">Beberapa penelitian juga menunjukkan bahwa kebiasaan minum minuman manis sejak remaja berhubungan dengan meningkatnya risiko kelebihan berat badan hingga diabetes melitus tipe 2, bahkan pada remaja di Indonesia. Lihat halaman Referensi untuk detailnya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⚖️ Gula Berlebih dan Risiko Kelebihan Berat Badan</h2>
-                    <p class="detail-block-text">Makanan dan minuman tinggi gula umumnya juga tinggi kalori. Kalau gula/kalori yang masuk ke tubuh lebih banyak dari yang dibutuhkan atau digunakan untuk beraktivitas, kelebihan ini akan disimpan tubuh sebagai lemak. Jika kebiasaan ini terus berulang dalam waktu lama, berat badan bisa naik secara bertahap hingga berisiko mengalami kelebihan berat badan atau obesitas.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍬</span><span>Makanan/minuman manis umumnya padat kalori</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔋</span><span>Kalori berlebih yang tidak terpakai akan disimpan sebagai lemak</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📈</span><span>Kebiasaan ini bila berulang dapat meningkatkan risiko kelebihan berat badan</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🩺 Kaitan dengan Risiko Diabetes Melitus Tipe 2</h2>
-                    <p class="detail-block-text">Masih ingat penjelasan tentang insulin dan resistensi insulin di Materi 1? Nah, pola makan tinggi gula yang berlangsung terus-menerus, apalagi kalau disertai kelebihan berat badan, berhubungan dengan meningkatnya risiko resistensi insulin dari waktu ke waktu. Kalau dibiarkan, kondisi ini bisa berujung pada Diabetes Melitus Tipe 2.</p>
-                    <p class="detail-note">⚠️ Jadi, kebiasaan memilih makanan dan minuman yang lebih sehat sejak sekarang bukan cuma soal menjaga berat badan, tapi juga bagian dari upaya mencegah DMT2 sejak dini.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+<p class="m1-inti">Gula memberi rasa manis dan tenaga. Ada yang alami, ada yang sengaja ditambahkan.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍎</span><span><strong>Alami</strong>: ada di buah, sayur, dan susu</span></div><div class="mini-card"><span class="mini-card-icon">🥄</span><span><strong>Tambahan</strong>: sengaja dimasukkan supaya lebih manis</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Gula termasuk karbohidrat. Gula bukan cuma gula pasir di dapur.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">➕ Gula Tambahan</h2>
+<p class="m1-inti">Gula yang sengaja dimasukkan ke makanan atau minuman.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🏭</span><span>Oleh pabrik, pada produk kemasan</span></div><div class="mini-card"><span class="mini-card-icon">🧑‍🍳</span><span>Oleh penjual, misalnya es teh atau boba</span></div><div class="mini-card"><span class="mini-card-icon">🏠</span><span>Oleh kamu sendiri, saat menyeduh teh atau kopi</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🍯 Gula Bebas</h2>
+<p class="m1-inti">Gula tambahan + gula dari madu, sirup, dan jus buah.</p>
+<div class="m1-alur"><strong>Jus:</strong><span>🍊 Buah</span> → <span>🥤 Dibuat jus</span> → <span>✂️ Serat banyak hilang</span> → <span>⚡ Gula cepat diserap</span></div>
+<details><summary>Baca selengkapnya</summary><p>Istilah <strong>gula bebas (free sugar)</strong> dipakai oleh WHO (Organisasi Kesehatan Dunia).</p><p>Gula di dalam buah utuh (yang masih ada seratnya) tidak termasuk gula bebas.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🍭 Yang Perlu Dibatasi</h2>
+<p class="m1-inti">Tidak harus berhenti total. Cukup batasi jumlah dan seringnya.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span>Teh manis</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span>Soda</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span>Boba/minuman kekinian</span></div><div class="mini-card"><span class="mini-card-icon">🧃</span><span>Minuman kemasan manis</span></div><div class="mini-card"><span class="mini-card-icon">🍰</span><span>Kue/roti manis</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Permen</span></div><div class="mini-card"><span class="mini-card-icon">🍫</span><span>Cokelat</span></div><div class="mini-card"><span class="mini-card-icon">🍦</span><span>Es krim</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🍎 Buah Utuh Lebih Baik</h2>
+<p class="m1-inti">Buah segar lebih baik daripada permen atau cokelat.</p>
+<div class="m1-alur"><strong>Buah:</strong><span>🍎 Ada serat</span> → <span>🐢 Gula diserap pelan</span> → <span>😊 Kenyang lebih lama</span></div>
+<div class="m1-alur"><strong>Permen:</strong><span>🍬 Tanpa serat</span> → <span>⚡ Gula cepat diserap</span> → <span>🔁 Ingin lagi</span></div>
+<details><summary>Baca selengkapnya</summary><p>Gula alami buah disebut fruktosa. Di buah utuh juga ada air, vitamin, dan mineral.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🥤 Awas Minuman Manis!</h2>
+<p class="m1-inti">Gulanya bisa banyak, tapi tidak bikin terlalu kenyang.</p>
+<details><summary>Baca selengkapnya</summary><p>Karena mudah dihabiskan, orang cenderung tetap makan seperti biasa.</p><p>Beberapa penelitian menunjukkan kebiasaan minum manis sejak remaja berhubungan dengan naiknya risiko berat badan berlebih sampai diabetes tipe 2, juga pada remaja di Indonesia. Lihat halaman Referensi.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚖️ Gula Berlebih, Akibatnya?</h2>
+<p class="m1-inti">Kalau terus berlebihan, berat badan bisa naik dan risiko DMT2 meningkat.</p>
+<div class="m1-alur"><strong>Alurnya:</strong><span>🍩 Kalori berlebih</span> → <span>🔋 Disimpan jadi lemak</span> → <span>📈 Berat badan naik</span> → <span>🔒 Risiko resistensi insulin</span> → <span>⚠️ Bisa jadi DMT2</span></div>
+<details><summary>Baca selengkapnya</summary><p>Kalori berlebih adalah kalori yang lebih banyak daripada yang dipakai tubuh untuk beraktivitas. Kalau berlangsung lama, bisa terjadi obesitas.</p><p>Resistensi insulin artinya sel kurang peka terhadap insulin (ingat Materi 1).</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Mana yang termasuk gula bebas: jus buah atau buah utuh?</p>
+<details><summary>Lihat jawaban</summary><p>🥤 Jus buah. Buah utuh tidak termasuk.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ingat-ingat lagi makanan dan minuman manis yang sudah kamu konsumsi hari ini atau kemarin.</p>
                     <div class="challenge-card"> <p class="challenge-text">🔎 Coba sebutkan minimal 2 makanan/minuman manis yang paling sering kamu konsumsi, lalu pikirkan: apakah ada camilan lain yang lebih sehat untuk menggantikannya, misalnya buah segar?</p>
                         <button id="btnChallengeMateriKesehatan" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -688,76 +572,44 @@
                     <span class="breadcrumb-current">Batas Konsumsi Gula dan Cara Membaca Label</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliAtasMateriGula" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🏷️ Batas Konsumsi Gula dan Cara Membaca Label</h1>
-                    <p class="detail-hero-subtitle">Sekarang kamu sudah tahu jenis-jenis gula. Yuk, kenali batas amannya dan belajar membaca label kemasan!</p>
-                    <p class="detail-hero-desc">Materi ini punya dua bagian: pertama, kamu akan belajar berapa batas konsumsi gula yang dianjurkan setiap hari. Kedua, kamu akan belajar membaca label kemasan makanan/minuman, supaya bisa lebih cermat memilih produk yang lebih sehat.</p>
+                    <p class="detail-hero-subtitle">Yuk, kenali batas gula dan cara baca label!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🏷️</span><span>🧮</span><span>📦</span><span>🥤</span><span>✅</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🅰️ Bagian A — Batas Konsumsi Gula</h2>
-                    <p class="detail-block-text">Di Materi 3, kamu sudah belajar bahwa gula berlebih berhubungan dengan kenaikan berat badan dan risiko DMT2. Karena itu, penting untuk tahu berapa batas gula tambahan yang sebaiknya tidak dilewati setiap hari.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🤔 Kenapa Konsumsi Gula Perlu Dibatasi?</h2>
-                    <p class="detail-block-text">Tubuh kita sebenarnya sudah bisa mendapatkan energi yang cukup dari karbohidrat pada makanan pokok (nasi, roti, kentang), buah, dan sayur, tanpa perlu tambahan gula sama sekali. Kalau gula tambahan dikonsumsi berlebihan dan terus-menerus, kelebihan kalorinya bisa menumpuk dan meningkatkan risiko berbagai gangguan kesehatan, mulai dari gigi berlubang, kenaikan berat badan, hingga diabetes melitus tipe 2.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📏 Berapa Batas Konsumsi Gula yang Dianjurkan?</h2>
-                    <p class="detail-block-text">Kementerian Kesehatan RI menganjurkan konsumsi gula tambahan tidak lebih dari <strong>50 gram atau setara 4 sendok makan per orang per hari</strong>. Anjuran ini juga sejalan dengan rekomendasi WHO, yaitu membatasi gula bebas (free sugar) tidak lebih dari 10% dari total energi harian.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🥄</span><span>Maksimal <strong>4 sendok makan</strong> atau <strong>50 gram</strong> gula per hari</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌐</span><span>WHO: gula bebas maksimal <strong>10%</strong> dari total energi harian</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌟</span><span>Kalau bisa di bawah 5%, manfaatnya untuk kesehatan makin besar</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">❗ Ini Batas Konsumsi, Bukan "Kebutuhan"</h2>
-                    <p class="detail-block-text">Penting untuk dipahami: angka 4 sendok makan atau 50 gram itu adalah <strong>batas atas/maksimal</strong>, bukan target yang harus dipenuhi setiap hari. Tubuh kita sebenarnya tidak "membutuhkan" gula tambahan sama sekali untuk bisa berfungsi dengan baik. Energi tetap bisa didapat dari makanan pokok, buah, dan sayur.</p>
-                    <p class="detail-highlight">✅ Semakin sedikit gula tambahan yang kamu konsumsi (asal kebutuhan gizi lain tetap terpenuhi), umumnya semakin baik untuk kesehatan. Batas tersebut bukan alasan untuk sengaja mengonsumsi gula sampai mendekati angka maksimalnya.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🧮 Coba Hitung: Secepat Apa Gula Bisa Melebihi Batas?</h2>
-                    <p class="detail-block-text">Batas 50 gram itu kelihatannya banyak, tapi ternyata bisa terlampaui hanya dari beberapa makanan/minuman manis dalam sehari. Yuk, lihat contoh sederhana berikut:</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍵</span><span>Pagi: segelas teh manis ≈ 20–25 gram gula</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧋</span><span>Sore: segelas boba/minuman kekinian ≈ 30–40 gram gula</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍪</span><span>Camilan: 2 keping biskuit manis ≈ 8–10 gram gula</span></div> </div>
-                    <p class="detail-note">Dari tiga contoh di atas saja, totalnya sudah bisa mencapai 60–75 gram gula, sudah melewati batas 50 gram, padahal belum termasuk gula dari makanan lain yang dikonsumsi hari itu. Angka pastinya bisa berbeda-beda tergantung produk dan ukurannya, tapi ini menunjukkan betapa cepatnya gula bisa "menumpuk" tanpa disadari.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🅱️ Bagian B — Cara Membaca Label</h2>
-                    <p class="detail-block-text">Salah satu cara supaya lebih mudah mengontrol konsumsi gula adalah dengan membiasakan diri membaca label kemasan sebelum membeli atau mengonsumsi makanan/minuman kemasan.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🏷️ Kenalan dengan Label "Informasi Nilai Gizi"</h2>
-                    <p class="detail-block-text">Hampir semua makanan dan minuman kemasan di Indonesia wajib mencantumkan label bernama <strong>Informasi Nilai Gizi (ING)</strong> sesuai aturan BPOM. Label ini berisi rincian kandungan gizi produk tersebut, termasuk kandungan gulanya, disajikan dalam format tabel yang biasanya ada di bagian belakang atau samping kemasan.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔍 Bagian-Bagian Penting yang Perlu Diperhatikan</h2>
-                    <p class="detail-block-text">Saat membaca label, ada beberapa bagian penting yang perlu kamu perhatikan:</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🍬</span><span><strong>Kandungan gula</strong>: jumlah gula dalam gram yang tertulis pada tabel</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📏</span><span><strong>Takaran saji</strong>: ukuran satu kali "porsi" yang dijadikan dasar perhitungan pada label</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📦</span><span><strong>Jumlah sajian per kemasan</strong>: berapa kali takaran saji tersebut terdapat dalam satu kemasan penuh</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⚠️ Jangan Sampai Tertukar: Per Sajian vs Satu Kemasan Penuh</h2>
-                    <p class="detail-block-text">Ini bagian yang paling sering bikin salah paham: angka gula yang tertulis di label itu adalah kandungan <strong>per satu takaran saji</strong>, bukan untuk satu kemasan penuh! Kalau dalam satu kemasan ternyata ada beberapa sajian, dan kamu menghabiskan semuanya, maka gula yang masuk ke tubuhmu adalah jumlah dari seluruh sajian tersebut, bukan cuma angka yang tertulis di label.</p>
-                    <p class="detail-highlight">⚠️ Misalnya, label bertuliskan "Gula 5 gram" dengan "5 sajian per kemasan". Kalau kamu menghabiskan satu kemasan penuh, gula yang kamu konsumsi bukan 5 gram, tapi 5 gram × 5 sajian = 25 gram!</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🧮 Cara Menghitung Total Gula dalam Satu Kemasan</h2>
-                    <p class="detail-block-text">Rumusnya sederhana:</p>
-                    <p class="detail-highlight">🧮 Total gula (kalau kemasan dihabiskan) = Gula per sajian × Jumlah sajian per kemasan</p>
-                    <p class="detail-block-text">Contoh: Sebuah minuman kemasan bertuliskan "Gula 8 gram" dan "3 sajian per kemasan". Kalau kamu meminum satu botol itu sampai habis, maka total gula yang kamu konsumsi adalah 8 gram × 3 = <strong>24 gram</strong>.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">1️⃣</span><span>Cari angka "Gula" dan "Jumlah sajian per kemasan" pada label</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">2️⃣</span><span>Kalikan kedua angka tersebut</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">3️⃣</span><span>Hasilnya adalah total gula bila kemasan dihabiskan semua</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⚖️ Membandingkan Dua Produk dan Memilih yang Lebih Rendah Gula</h2>
-                    <p class="detail-block-text">Saat membandingkan dua produk sejenis (misalnya dua merek minuman kemasan), pastikan kamu membandingkan angka gula pada <strong>takaran saji yang kurang lebih sama</strong>, supaya perbandingannya adil. Pilihlah produk dengan kandungan gula per sajian yang lebih rendah, atau dengan persentase AKG (Angka Kecukupan Gizi) untuk gula yang lebih kecil.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🥤</span><span>Produk A: gula 8 gram per sajian (takaran saji 200 ml)</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧃</span><span>Produk B: gula 4 gram per sajian (takaran saji 200 ml)</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">✅</span><span>Karena takaran sajinya sama, Produk B adalah pilihan dengan gula lebih rendah</span></div> </div>
-                    <p class="detail-note">Dengan membiasakan diri membaca dan membandingkan label seperti ini, kamu bisa membuat pilihan yang lebih sehat tanpa harus menebak-nebak kandungan gula dalam makanan/minuman kemasan.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+                <div class="detail-block"> <h2 class="detail-block-title">📏 Berapa Batas Gula Sehari?</h2>
+<p class="m1-inti">Maksimal 50 gram atau 4 sendok makan gula per orang per hari.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥄</span><span>Anjuran Kementerian Kesehatan RI: gula tambahan maksimal <strong>50 gram</strong></span></div><div class="mini-card"><span class="mini-card-icon">🌐</span><span>WHO: gula bebas maksimal <strong>10%</strong> dari total energi harian</span></div><div class="mini-card"><span class="mini-card-icon">🌟</span><span>Di bawah 5% lebih baik lagi</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Tubuh bisa dapat tenaga dari nasi, roti, kentang, buah, dan sayur tanpa gula tambahan.</p><p>Gula berlebihan terus-menerus bisa berisiko membuat gigi berlubang, berat badan naik, dan diabetes tipe 2.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">❗ Itu Batas, Bukan Target</h2>
+<p class="m1-inti">Tidak perlu dihabiskan. Makin sedikit gula tambahan, umumnya makin baik.</p>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧮 Cepat Sekali Lewat Batas!</h2>
+<p class="m1-inti">Tiga jajanan manis saja sudah bisa lebih dari 50 gram.</p>
+<div class="m1-alur"><strong>Sehari:</strong><span>🍵 Teh manis 20–25 g</span> → <span>🧋 Boba 30–40 g</span> → <span>🍪 2 biskuit 8–10 g</span> → <span>⚠️ Total 60–75 g</span></div>
+<details><summary>Baca selengkapnya</summary><p>Angka ini perkiraan. Tiap produk dan ukuran bisa berbeda.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏷️ Cek Label: Informasi Nilai Gizi</h2>
+<p class="m1-inti">Lihat 3 hal: gula, takaran saji, dan jumlah sajian.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍬</span><span><strong>Gula</strong>: berapa gram</span></div><div class="mini-card"><span class="mini-card-icon">📏</span><span><strong>Takaran saji</strong>: ukuran satu porsi</span></div><div class="mini-card"><span class="mini-card-icon">📦</span><span><strong>Jumlah sajian</strong>: ada berapa porsi dalam satu kemasan</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Label ini biasanya berupa tabel di belakang atau samping kemasan. Aturannya dari BPOM.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚠️ Awas Tertipu!</h2>
+<p class="m1-inti">Angka gula di label itu untuk 1 sajian, belum tentu untuk 1 kemasan.</p>
+<div class="m1-alur"><strong>Hitung:</strong><span>🍬 Gula 5 g</span> → <span>✖️ 5 sajian</span> → <span>🟰 25 g kalau dihabiskan</span></div>
+<div class="m1-alur"><strong>Contoh lain:</strong><span>🍬 Gula 8 g</span> → <span>✖️ 3 sajian</span> → <span>🟰 24 g kalau dihabiskan</span></div>
+<details><summary>Baca selengkapnya</summary><p>Rumusnya: <strong>gula per sajian × jumlah sajian per kemasan</strong>.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚖️ Pilih yang Gulanya Lebih Rendah</h2>
+<p class="m1-inti">Bandingkan dengan takaran saji yang sama.</p>
+<div class="m1-alur"><strong>200 ml:</strong><span>🥤 Produk A: 8 g</span> → <span>🧃 Produk B: 4 g</span> → <span>✅ Pilih B</span></div>
+<details><summary>Baca selengkapnya</summary><p>Kamu juga bisa melihat persentase AKG (Angka Kecukupan Gizi) untuk gula. Pilih yang lebih kecil.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Label: gula 6 gram, 2 sajian. Kalau dihabiskan, berapa gulanya?</p>
+<details><summary>Lihat jawaban</summary><p>6 × 2 = <strong>12 gram</strong>.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba praktikkan langsung apa yang sudah kamu pelajari hari ini.</p>
                     <div class="challenge-card"> <p class="challenge-text">🏷️ Cari satu kemasan makanan/minuman di rumahmu, lalu lihat label Informasi Nilai Gizinya. Coba hitung: berapa total gula yang kamu konsumsi kalau kemasan itu dihabiskan semua?</p>
                         <button id="btnChallengeMateriGula" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -780,62 +632,43 @@
                     <span class="breadcrumb-current">Aktivitas Fisik untuk Mencegah DMT2</span> </nav>
                 <div class="detail-block" style="margin-bottom:8px;"> <button id="btnKembaliAtasMateriAktivitasFisik" class="btn-kembali">← Kembali ke Materi Edukasi</button> </div>
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🏃 Aktivitas Fisik untuk Mencegah DMT2</h1>
-                    <p class="detail-hero-subtitle">Selain mengatur makanan dan minuman manis, bergerak aktif juga jadi kunci penting mencegah DMT2.</p>
-                    <p class="detail-hero-desc">Kabar baiknya, aktivitas fisik itu nggak harus selalu olahraga formal di lapangan. Yuk, kenali apa itu aktivitas fisik, bedanya dengan olahraga, dan kenapa rutin bergerak bisa membantu mencegah Diabetes Melitus Tipe 2.</p>
+                    <p class="detail-hero-subtitle">Yuk, cegah DMT2 dengan bergerak!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span><span>🪜</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🏃 Apa Itu Aktivitas Fisik?</h2>
-                    <p class="detail-block-text"><strong>Aktivitas fisik</strong> adalah semua gerakan tubuh yang dihasilkan oleh otot dan memerlukan pengeluaran energi. Artinya, jalan kaki ke sekolah, menyapu rumah, naik-turun tangga, sampai bermain bersama teman di luar ruangan, semuanya termasuk aktivitas fisik, bukan cuma kegiatan yang biasa disebut "olahraga".</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🆚 Aktivitas Fisik vs Olahraga, Apa Bedanya?</h2>
-                    <p class="detail-block-text">Banyak yang mengira aktivitas fisik itu sama persis dengan olahraga, padahal keduanya sedikit berbeda. <strong>Aktivitas fisik</strong> adalah istilah yang lebih luas, mencakup semua gerakan tubuh sehari-hari. Sementara <strong>olahraga</strong> adalah salah satu bentuk aktivitas fisik yang lebih terencana, terstruktur, dan biasanya dilakukan secara berulang dengan tujuan tertentu, misalnya latihan futsal terjadwal atau les renang.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🏃</span><span><strong>Aktivitas fisik</strong> = semua gerakan tubuh yang pakai energi</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏸</span><span><strong>Olahraga</strong> = aktivitas fisik yang terencana & terstruktur</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">✅</span><span>Semua olahraga termasuk aktivitas fisik, tapi tidak semua aktivitas fisik harus berupa olahraga</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🩺 Manfaat Aktivitas Fisik untuk Mencegah DMT2</h2>
-                    <p class="detail-block-text">Masih ingat penjelasan tentang insulin dan resistensi insulin di Materi 1? Nah, aktivitas fisik ternyata berperan penting dalam menjaga kerja insulin di dalam tubuh.</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">💪</span><span>Membantu sel-sel tubuh lebih peka terhadap insulin</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔥</span><span>Membantu tubuh menggunakan glukosa dalam darah untuk energi</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Membantu menjaga berat badan tetap sehat</span></div> </div>
-                    <p class="detail-note">Dengan kata lain, tubuh yang aktif bergerak akan lebih mudah mengendalikan kadar gula darahnya, sehingga risiko resistensi insulin dan DMT2 pun bisa berkurang.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔁 Pentingnya Melakukan Aktivitas Fisik Secara Teratur</h2>
-                    <p class="detail-block-text">Manfaat aktivitas fisik akan lebih terasa kalau dilakukan secara <strong>rutin</strong>, bukan hanya sesekali. WHO menganjurkan remaja usia 5–17 tahun untuk melakukan aktivitas fisik intensitas sedang hingga berat setidaknya 60 menit setiap hari, ditambah latihan penguatan otot dan tulang minimal 3 hari dalam seminggu.</p>
-                    <p class="detail-highlight">🔁 Kuncinya adalah konsisten. Aktivitas fisik ringan yang dilakukan rutin setiap hari jauh lebih bermanfaat dibanding olahraga berat yang cuma dilakukan sesekali.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎽 Contoh-Contoh Aktivitas Fisik</h2>
-                    <p class="detail-block-text">Ada banyak pilihan aktivitas fisik yang bisa kamu lakukan sesuai minat dan kesempatan yang ada:</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging/running</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚽</span><span>Futsal</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏀</span><span>Basket</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏐</span><span>Voli</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🤸</span><span>Bermain aktif bersama teman</span></div> </div>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🚶 Aktivitas Fisik Tidak Harus Olahraga Formal</h2>
-                    <p class="detail-block-text">Kamu nggak perlu menunggu jadwal olahraga di sekolah atau pergi ke lapangan untuk bisa aktif bergerak. Banyak kegiatan sehari-hari yang sebenarnya sudah termasuk aktivitas fisik, contohnya:</p>
-                    <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">🚶</span><span>Berjalan kaki ke sekolah, warung, atau tempat lain yang dekat</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🪜</span><span>Memilih naik tangga daripada lift/eskalator</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧹</span><span>Membantu pekerjaan rumah seperti menyapu atau mengepel</span></div> </div>
-                    <p class="detail-note">Kegiatan-kegiatan kecil seperti ini kalau dilakukan rutin setiap hari, ikut membantu tubuhmu tetap aktif bergerak.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🪑 Kenapa Perlu Mengurangi Waktu Duduk Terlalu Lama?</h2>
-                    <p class="detail-block-text">Selain rutin bergerak, penting juga untuk mengurangi <strong>perilaku sedentari</strong>, yaitu kebiasaan duduk atau berbaring dalam waktu lama dengan sedikit gerakan, misalnya duduk berjam-jam saat belajar, menonton, atau bermain gawai. Semakin lama waktu duduk dalam sehari, semakin sedikit pula kesempatan tubuh untuk bergerak aktif.</p>
-                    <p class="detail-block-text">Kebiasaan duduk terlalu lama sambil bermain gawai atau menonton dalam waktu lama juga sering membuat waktu untuk aktivitas fisik jadi berkurang. Padahal, kebiasaan ini kalau berlangsung terus-menerus berhubungan dengan meningkatnya risiko kelebihan berat badan dan DMT2 di kemudian hari, seperti yang sudah kamu pelajari sekilas di Materi 1.</p>
-                    <p class="detail-highlight">🪑 Coba selingi waktu duduk lama dengan berdiri, meregangkan badan, atau berjalan sebentar setiap 1–2 jam sekali.</p>
-                </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
+<p class="m1-inti">Semua gerakan tubuh yang memakai tenaga. Tidak harus olahraga!</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span><strong>Aktivitas fisik</strong>: semua gerak, misalnya jalan kaki atau menyapu</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span><strong>Olahraga</strong>: gerak yang direncanakan dan teratur, misalnya latihan futsal atau les renang</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Semua olahraga termasuk aktivitas fisik, tapi tidak semua aktivitas fisik adalah olahraga.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🩺 Kenapa Harus Bergerak?</h2>
+<p class="m1-inti">Bergerak membantu insulin bekerja, jadi risiko DMT2 bisa berkurang.</p>
+<div class="m1-alur"><strong>Alurnya:</strong><span>🏃 Bergerak</span> → <span>🔑 Sel lebih peka insulin</span> → <span>⚡ Gula dipakai jadi tenaga</span></div>
+<details><summary>Baca selengkapnya</summary><p>Bergerak aktif juga membantu menjaga berat badan tetap sehat.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⏱️ Berapa Lama?</h2>
+<p class="m1-inti">Minimal 60 menit setiap hari.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">⏱️</span><span><strong>60 menit</strong> per hari: gerak sedang sampai berat</span></div><div class="mini-card"><span class="mini-card-icon">💪</span><span><strong>3 hari</strong> per minggu: latihan penguat otot dan tulang</span></div><div class="mini-card"><span class="mini-card-icon">🔁</span><span>Rutin lebih penting daripada sesekali</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Ini anjuran WHO untuk usia 5–17 tahun.</p><p>Gerak ringan yang rutin setiap hari jauh lebih bermanfaat daripada olahraga berat yang cuma sesekali.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎽 Pilih yang Kamu Suka</h2>
+<p class="m1-inti">Pilih gerakan yang seru buatmu.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Futsal</span></div><div class="mini-card"><span class="mini-card-icon">🏀</span><span>Basket</span></div><div class="mini-card"><span class="mini-card-icon">🏐</span><span>Voli</span></div><div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang</span></div><div class="mini-card"><span class="mini-card-icon">🤸</span><span>Bermain aktif bersama teman</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏠 Di Rumah dan Sekolah Juga Bisa</h2>
+<p class="m1-inti">Kegiatan sehari-hari juga dihitung bergerak.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki ke sekolah atau warung</span></div><div class="mini-card"><span class="mini-card-icon">🪜</span><span>Naik tangga, bukan lift</span></div><div class="mini-card"><span class="mini-card-icon">🧹</span><span>Menyapu atau mengepel</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🪑 Jangan Duduk Kelamaan</h2>
+<p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.</p>
+<div class="m1-alur"><strong>Awas:</strong><span>📱 Duduk lama main HP</span> → <span>📉 Kurang gerak</span> → <span>⚠️ Risiko DMT2 naik</span></div>
+<details><summary>Baca selengkapnya</summary><p>Kebiasaan duduk atau berbaring lama dengan sedikit gerak disebut <strong>perilaku sedentari</strong>. Ini juga berhubungan dengan risiko berat badan berlebih.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Berapa menit kamu dianjurkan bergerak setiap hari?</p>
+<details><summary>Lihat jawaban</summary><p>⏱️ Minimal <strong>60 menit</strong>.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Yuk, praktikkan langsung salah satu bentuk aktivitas fisik sederhana.</p>
                     <div class="challenge-card"> <p class="challenge-text">🏃 Pilih satu aktivitas fisik sederhana untuk kamu lakukan hari ini, misalnya jalan kaki, naik tangga, atau bermain aktif bersama teman selama minimal 15–30 menit.</p>
                         <button id="btnChallengeAktivitasFisik" class="btn-lanjut">SAYA MAU MENCOBA</button>
@@ -963,52 +796,32 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Pilih Minuman yang Lebih Sehat</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🥤 Pilih Minuman yang Lebih Sehat</h1>
-                    <p class="detail-hero-subtitle">Minuman yang kamu pilih setiap hari ikut menentukan seberapa banyak gula yang masuk ke tubuhmu.</p>
-                    <p class="detail-hero-desc">Sebelum membahas makanan, yuk mulai dulu dari hal yang paling sering kamu konsumsi setiap hari, yaitu minuman. Ada beberapa pilihan sederhana yang bisa membantu kamu menjaga asupan gula tetap wajar.</p>
+                    <p class="detail-hero-subtitle">Minumanmu menentukan banyaknya gula yang masuk!</p>
+                    
                     <div class="detail-hero-illustration"> <span>💧</span><span>🍵</span><span>🥤</span><span>🧋</span><span>📦</span> </div> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">💧 Air Putih, Utamakan Setiap Hari</h2>
-                    <p class="detail-block-text">Air putih adalah minuman paling aman untuk dikonsumsi setiap hari, karena tidak mengandung gula maupun kalori tambahan. Remaja usia 10 sampai 18 tahun membutuhkan sekitar 1.850 sampai 2.150 ml cairan per hari, dan air putih adalah cara paling sederhana untuk memenuhi kebutuhan itu.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">💧</span> <span class="reason-title">TANPA GULA TAMBAHAN</span>
-                            <span class="reason-text">Air putih tidak mengandung gula, jadi aman diminum kapan saja tanpa menambah asupan gula harianmu.</span> </div> <div class="reason-card"> <span class="reason-icon">🚰</span>
-                            <span class="reason-title">BISA DIBAWA DARI RUMAH</span> <span class="reason-text">Membawa botol air putih sendiri membuat kamu lebih mudah minum air kapan pun dibutuhkan.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">⚖️</span> <span class="reason-title">MENJAGA TUBUH TETAP SEIMBANG</span> <span class="reason-text">Air putih membantu tubuh menjaga cairan, apalagi saat kamu banyak bergerak atau berkeringat.</span> </div> </div> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">🥤 Minuman Manis yang Perlu Dikurangi</h2>
-                    <p class="detail-block-text">Selain air putih, ada beberapa jenis minuman manis yang sering dikonsumsi remaja hampir setiap hari. Bukan berarti minuman ini harus dihindari sepenuhnya, tapi jumlah dan seberapa sering kamu meminumnya perlu diperhatikan.</p>
-                    <div class="kebiasaan-list"> <div class="kebiasaan-card"> <span class="kebiasaan-icon">🍵</span> <span class="kebiasaan-title">Teh Manis</span>
-                            <span class="kebiasaan-text">Teh manis kemasan maupun teh manis buatan sendiri tetap mengandung gula tambahan yang cukup banyak, meskipun rasanya tidak terlalu manis.</span>
-                            <span class="kebiasaan-contoh">Coba kurangi takaran gulanya sedikit demi sedikit, atau sesekali ganti dengan teh tawar.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🥤</span> <span class="kebiasaan-title">Minuman Bersoda</span>
-                            <span class="kebiasaan-text">Minuman bersoda umumnya tinggi gula dan kalori, tapi rendah zat gizi lain yang sebenarnya dibutuhkan tubuh.</span>
-                            <span class="kebiasaan-contoh">Batasi konsumsinya dan jangan jadikan minuman bersoda sebagai minuman harian.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🧋</span> <span class="kebiasaan-title">Boba dan Minuman Kekinian</span>
-                            <span class="kebiasaan-text">Minuman kekinian seperti boba sering ditambahkan gula dalam jumlah besar, baik dari sirupnya maupun topping seperti bubble atau saus karamel.</span>
-                            <span class="kebiasaan-contoh">Boleh dinikmati sesekali, misalnya saat acara tertentu, bukan sebagai kebiasaan mingguan.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">📦</span> <span class="kebiasaan-title">Minuman Kemasan Tinggi Gula</span>
-                            <span class="kebiasaan-text">Jus kemasan, minuman berperisa, dan minuman kemasan lainnya sering kali sudah ditambahkan gula meskipun rasanya tidak terlalu manis.</span>
-                            <span class="kebiasaan-contoh">Baca label kemasan dulu sebelum memutuskan untuk membeli.</span> </div> </div> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">😊 Boleh Sesekali, Asal Tidak Jadi Kebiasaan Setiap Hari</h2>
-                    <p class="detail-block-text">Minuman manis bukan sesuatu yang harus benar-benar dihindari. Kamu tetap boleh menikmatinya sesekali, misalnya saat kumpul bersama teman atau saat ada acara tertentu. Yang perlu diperhatikan adalah jangan sampai minuman manis menjadi minuman yang kamu konsumsi setiap hari, karena semakin sering diminum, semakin banyak juga gula yang menumpuk di tubuhmu.</p>
-                    <p class="detail-highlight">😊 Sesekali boleh, asal air putih tetap jadi pilihan utama setiap hari.</p> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">🏷️ Perhatikan Kandungan Gula Saat Membeli</h2>
-                    <p class="detail-block-text">Saat membeli minuman kemasan, luangkan waktu sebentar untuk melihat label Informasi Nilai Gizi yang tertera di kemasan. Label ini biasanya mencantumkan jumlah gula per sajian, sehingga kamu bisa memperkirakan seberapa banyak gula yang akan masuk ke tubuhmu.</p>
-                    <div class="tip-mini-grid">
-                        <div class="tip-mini-card"><span class="tip-mini-icon">🔍</span><span class="tip-mini-title">Cek Sebelum Membeli</span><span class="tip-mini-text">Lihat bagian kandungan gula pada label sebelum memutuskan untuk membeli.</span></div>
-                        <div class="tip-mini-card"><span class="tip-mini-icon">⚖️</span><span class="tip-mini-title">Bandingkan Pilihan</span><span class="tip-mini-text">Kalau ada beberapa pilihan minuman, bandingkan dulu kandungan gulanya.</span></div>
-                    </div> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">✅ Jika Tersedia, Pilih yang Gulanya Lebih Rendah</h2>
-                    <p class="detail-block-text">Beberapa produk minuman sekarang menyediakan varian dengan gula yang lebih rendah atau tanpa tambahan gula. Kalau pilihan seperti ini tersedia, tidak ada salahnya kamu mencobanya sebagai alternatif dari minuman manis biasa.</p>
-                    <p class="detail-note">Memilih varian gula lebih rendah bisa jadi langkah kecil yang cukup membantu, tanpa harus mengubah kebiasaan minummu secara drastis.</p> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini Saat Memilih Minuman</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Utamakan air putih sebagai minuman sehari-hari</p>
-                        <p class="checklist-item">☐ Kurangi teh manis</p> <p class="checklist-item">☐ Kurangi minuman bersoda</p>
-                        <p class="checklist-item">☐ Batasi boba dan minuman kekinian yang manis</p> <p class="checklist-item">☐ Batasi minuman kemasan tinggi gula</p>
-                        <p class="checklist-item">☐ Jangan jadikan minuman manis sebagai minuman setiap hari</p> <p class="checklist-item">☐ Perhatikan kandungan gula saat membeli minuman</p>
-                        <p class="checklist-item">☐ Pilih alternatif dengan kandungan gula lebih rendah jika tersedia</p> </div> </div>
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">🌱 Minuman Sehat, Kebiasaan Sehat</h2>
-                        <p class="closing-text">Kamu tidak perlu langsung mengganti semua minuman manis dengan air putih.</p>
-                        <p class="closing-subtext">Mulai saja dari satu perubahan kecil, misalnya membawa air putih dari rumah atau mengurangi gula di teh yang kamu buat sendiri. Sedikit demi sedikit, kebiasaan itu akan terasa lebih ringan untuk dijalani.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsMenuSehat" class="closing-link-kembali">↩ Tips Sehat</button>
+                <div class="detail-block"> <h2 class="detail-block-title">💧 Air Putih Nomor Satu</h2>
+<p class="m1-inti">Jadikan air putih minuman utama setiap hari.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚫</span><span>Tanpa gula dan kalori tambahan</span></div><div class="mini-card"><span class="mini-card-icon">🎒</span><span>Bawa botol minum dari rumah</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Menjaga cairan tubuh, apalagi saat berkeringat</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Remaja usia 10–18 tahun butuh sekitar 1.850–2.150 ml cairan per hari. Air putih cara paling mudah memenuhinya.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🥤 Kurangi Minuman Manis</h2>
+<p class="m1-inti">Boleh sesekali, asal tidak setiap hari.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh manis</strong>: kurangi gulanya pelan-pelan, sesekali teh tawar</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda</strong>: jangan jadi minuman harian</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span><strong>Boba/kekinian</strong>: sesekali saja</span></div><div class="mini-card"><span class="mini-card-icon">📦</span><span><strong>Kemasan manis</strong>: cek labelnya dulu</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Soda umumnya tinggi gula dan kalori, tapi rendah zat gizi lain.</p><p>Sirup, bubble, atau saus karamel menambah gula pada boba. Jus kemasan juga bisa mengandung gula tambahan walau tidak terlalu manis.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏷️ Sebelum Beli, Cek Gulanya</h2>
+<p class="m1-inti">Bandingkan label, lalu pilih yang gulanya lebih rendah.</p>
+<div class="m1-alur"><strong>Caranya:</strong><span>🔍 Cek label</span> → <span>⚖️ Bandingkan</span> → <span>✅ Pilih gula lebih rendah</span></div>
+<details><summary>Baca selengkapnya</summary><p>Lihat jumlah gula per sajian di label Informasi Nilai Gizi. Kalau ada varian rendah gula atau tanpa tambahan gula, boleh dicoba.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🌱 Mulai dari Satu Hal Kecil</h2>
+<p class="m1-inti">Coba bawa air putih dari rumah, atau kurangi gula di tehmu.</p>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Kalau haus, minuman apa yang sebaiknya dipilih dulu?</p>
+<details><summary>Lihat jawaban</summary><p>💧 Air putih.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsMenuSehat" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaCekLabel" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
                 <p class="sumber-info">Sumber informasi: Kementerian Kesehatan Republik Indonesia, World Health Organization (WHO), dan jurnal ilmiah terkait konsumsi minuman manis pada remaja.</p>
             </section>
@@ -1017,28 +830,16 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Cek Label Sebelum Membeli</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🛒 Cek Label Sebelum Membeli</h1>
-                    <p class="detail-hero-subtitle">Sebelum memasukkan makanan atau minuman kemasan ke keranjang belanja, coba luangkan waktu sebentar untuk membaca labelnya.</p>
-                    <p class="detail-hero-desc">Label kemasan menyimpan banyak informasi penting, termasuk soal kandungan gula. Membiasakan diri membaca label bisa membantu kamu membuat pilihan yang lebih sesuai dengan kebutuhanmu.</p>
+                    <p class="detail-hero-subtitle">Sebelum beli, baca dulu labelnya!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🛒</span><span>🏷️</span><span>🔍</span><span>📊</span> </div> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">🏷️ Kenapa Label Kemasan Itu Penting?</h2>
-                    <p class="detail-block-text">Setiap makanan dan minuman kemasan wajib mencantumkan label Informasi Nilai Gizi. Sayangnya, masih banyak remaja yang jarang membaca label ini sebelum membeli, padahal label bisa membantu kamu tahu apa saja yang sebenarnya ada di dalam kemasan itu, termasuk seberapa banyak gula yang akan kamu konsumsi.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">🔍</span> <span class="reason-title">TAHU ISI SEBENARNYA</span>
-                            <span class="reason-text">Kamu jadi tahu kandungan gula, bukan cuma menebak dari rasanya saja.</span> </div> <div class="reason-card"> <span class="reason-icon">⚖️</span>
-                            <span class="reason-title">BISA MEMBANDINGKAN</span> <span class="reason-text">Kamu bisa membandingkan beberapa produk sebelum memutuskan mana yang dibeli.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">🎯</span> <span class="reason-title">SESUAI KEBUTUHAN</span> <span class="reason-text">Pilihanmu jadi lebih sesuai dengan kebutuhan tubuh, bukan sekadar ikut-ikutan.</span> </div> </div> </div>
                 <div class="detail-block"> <h2 class="detail-block-title">📋 4 Langkah Sebelum Membeli</h2>
-                    <p class="detail-block-text">Sebelum membeli makanan atau minuman kemasan, coba ikuti empat langkah sederhana ini.</p>
-                    <div class="step-guide"> <div class="timeline-step"> <span class="timeline-number">1</span> <span class="timeline-icon">🔍</span> <span class="timeline-title">CARI</span>
-                            <span class="timeline-text">Cari bagian informasi nilai gizi pada kemasan.</span> </div> <span class="flow-arrow">↓</span> <div class="timeline-step">
-                            <span class="timeline-number">2</span> <span class="timeline-icon">🍬</span> <span class="timeline-title">LIHAT</span>
-                            <span class="timeline-text">Lihat berapa gram gula per sajian yang tertera.</span> </div> <span class="flow-arrow">↓</span> <div class="timeline-step">
-                            <span class="timeline-number">3</span> <span class="timeline-icon">📦</span> <span class="timeline-title">CEK</span>
-                            <span class="timeline-text">Cek juga berapa banyak sajian dalam satu kemasan.</span> </div> <span class="flow-arrow">↓</span> <div class="timeline-step">
-                            <span class="timeline-number">4</span> <span class="timeline-icon">⚖️</span> <span class="timeline-title">BANDINGKAN</span>
-                            <span class="timeline-text">Bandingkan dengan produk lain, lalu pilih yang kandungan gulanya lebih rendah.</span> </div> </div>
-                    <p class="detail-note">Ingat, gula per sajian bukan berarti gula dari seluruh kemasan. Kalau dalam satu kemasan ada beberapa sajian, jumlah gula yang kamu konsumsi bisa lebih banyak dari angka yang tertera di label.</p> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">📊 Contoh Membandingkan Dua Produk</h2>
-                    <p class="detail-block-text">Biar makin kebayang cara bacanya, yuk coba latihan membandingkan produk seperti membaca label Informasi Nilai Gizi yang asli di kemasan. Jangan cuma lihat gula per sajian saja, tapi perhatikan juga takaran saji dan jumlah sajian per kemasannya, karena keduanya sama-sama memengaruhi berapa banyak gula yang sebenarnya kamu konsumsi.</p>
+<p class="m1-inti">Cari, lihat, cek, lalu bandingkan.</p>
+<div class="m1-alur"><strong>Langkahnya:</strong><span>🔍 Cari label gizi</span> → <span>🍬 Lihat gula per sajian</span> → <span>📦 Cek jumlah sajian</span> → <span>⚖️ Pilih gula lebih rendah</span></div>
+<details><summary>Baca selengkapnya</summary><p>Label bernama Informasi Nilai Gizi wajib ada di makanan dan minuman kemasan.</p><p>Gula per sajian belum tentu gula satu kemasan. Kalikan dengan jumlah sajiannya.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📊 Contoh Membandingkan Dua Produk</h2>
+                    <p class="m1-inti">Lihat gula per sajian DAN jumlah sajiannya.</p>
 
                     <div class="compare-example"> <p class="compare-example-label">🥤 Contoh 1: Minuman Teh Kemasan Botol (500 ml)</p>
                         <div class="compare-grid"> <div class="compare-card compare-card-soft"> <span class="compare-icon">🥤</span> <span class="compare-title">PRODUK A</span>
@@ -1054,7 +855,7 @@
                                     <div class="label-mini-row label-mini-highlight"><span>Gula per sajian</span><span>5 g</span></div>
                                     <div class="label-mini-row label-mini-total"><span>Jika 1 botol dihabiskan</span><span>10 g</span></div>
                                 </div> </div> </div>
-                        <p class="detail-note">Takaran saji kedua produk ini sama-sama 250 ml, jadi perbandingannya adil. Kalau satu botol (500 ml) dihabiskan sekaligus, Produk A menyumbang 20 gram gula, sedangkan Produk B cuma 10 gram.</p> </div>
+                        <p class="detail-note">1 botol habis: Produk A <strong>20 g</strong>, Produk B <strong>10 g</strong>. Pilih B.</p> </div>
 
                     <div class="compare-example"> <p class="compare-example-label">🍪 Contoh 2: Biskuit Kemasan (1 bungkus isi 8 keping)</p>
                         <div class="compare-grid"> <div class="compare-card compare-card-soft"> <span class="compare-icon">🍪</span> <span class="compare-title">PRODUK A</span>
@@ -1070,7 +871,7 @@
                                     <div class="label-mini-row label-mini-highlight"><span>Gula per sajian</span><span>3 g</span></div>
                                     <div class="label-mini-row label-mini-total"><span>Jika 1 bungkus dihabiskan</span><span>12 g</span></div>
                                 </div> </div> </div>
-                        <p class="detail-note">Ternyata satu bungkus biskuit berisi 4 sajian, bukan cuma 1. Kalau dihabiskan sendirian dalam sehari, Produk A bisa menyumbang 28 gram gula, hampir mendekati batas anjuran gula harian (maksimal 50 gram), sementara Produk B jauh lebih rendah.</p> </div>
+                        <p class="detail-note">1 bungkus = 4 sajian. Produk A <strong>28 g</strong> (lebih dari separuh batas 50 g), Produk B <strong>12 g</strong>.</p> </div>
 
                     <div class="compare-example"> <p class="compare-example-label">🥛 Contoh 3: Susu Kemasan Kotak (1 kemasan = 1 sajian)</p>
                         <div class="compare-grid"> <div class="compare-card compare-card-soft"> <span class="compare-icon">🥛</span> <span class="compare-title">PRODUK A</span>
@@ -1084,33 +885,19 @@
                                     <div class="label-mini-row"><span>Jumlah sajian per kemasan</span><span>1</span></div>
                                     <div class="label-mini-row label-mini-highlight"><span>Gula per sajian</span><span>6 g</span></div>
                                 </div> </div> </div>
-                        <p class="detail-note">Karena satu kemasan sama dengan satu sajian, angka gula per sajian di sini otomatis jadi gula total yang kamu konsumsi kalau kemasan itu dihabiskan. Nggak perlu dikalikan lagi seperti dua contoh sebelumnya.</p> </div>
+                        <p class="detail-note">1 kemasan = 1 sajian, jadi tidak perlu dikali.</p> </div>
 
-                    <p class="detail-highlight">🧠 Kalau takaran saji dua produk yang dibandingkan ternyata berbeda (misalnya 200 ml vs 250 ml), samakan dulu ukurannya sebelum membandingkan gulanya, supaya perbandingannya tetap adil.</p> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">🧃 Contoh dalam Kehidupan Sehari-hari</h2>
-                    <p class="detail-block-text">Biar lebih kebayang, ini beberapa minuman kemasan yang sering ditemui sehari-hari, lengkap dengan gambaran kandungan gulanya. Angka di bawah ini sifatnya perkiraan umum dari berbagai sumber, karena tiap merek bisa punya angka yang berbeda. Jadi label pada kemasan yang kamu pegang tetap jadi sumber informasi paling akurat.</p>
-                    <div class="kebiasaan-list"> <div class="kebiasaan-card"> <span class="kebiasaan-icon">🍵</span> <span class="kebiasaan-title">Teh Manis Kemasan Botol</span>
-                            <span class="kebiasaan-text">Satu botol teh manis kemasan berukuran sekitar 350 sampai 500 ml bisa mengandung kurang lebih 20 sampai 29 gram gula, tergantung mereknya.</span>
-                            <span class="kebiasaan-contoh">Artinya, satu botol saja sudah bisa mendekati atau bahkan melebihi separuh batas gula harian yang dianjurkan (maksimal 50 gram per hari).</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🥤</span> <span class="kebiasaan-title">Minuman Bersoda Kaleng</span>
-                            <span class="kebiasaan-text">Minuman bersoda kemasan kaleng umumnya mengandung gula di atas 20 gram per kaleng, tanpa banyak zat gizi lain yang menyertainya.</span>
-                            <span class="kebiasaan-contoh">Kalau diminum setiap hari, gula tambahan yang masuk ke tubuh bisa menumpuk lebih cepat dari yang dikira.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🧃</span> <span class="kebiasaan-title">Jus Buah Kemasan</span>
-                            <span class="kebiasaan-text">Meski terlihat menyehatkan karena mengandung vitamin C, jus buah kemasan tetap bisa memiliki kandungan gula tambahan yang cukup tinggi.</span>
-                            <span class="kebiasaan-contoh">Jangan langsung menyamakan "mengandung vitamin" dengan "rendah gula". Tetap cek labelnya dulu.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🥛</span> <span class="kebiasaan-title">Minuman dengan Susu Kental Manis</span>
-                            <span class="kebiasaan-text">Susu kental manis yang biasa ditambahkan ke kopi, teh, atau minuman kemasan sachet umumnya sudah mengandung sekitar 14 sampai 16 gram gula per takaran saji 30 gram.</span>
-                            <span class="kebiasaan-contoh">Jadi meskipun rasanya creamy dan gurih, minuman ini tetap menyumbang gula tambahan yang tidak sedikit.</span> </div> </div>
-                    <p class="detail-highlight">🧠 Angka-angka di atas hanya gambaran umum. Kandungan gula tetap bisa berbeda-beda tiap produk, jadi kebiasaan mengecek label sendiri tetap yang paling akurat.</p> </div>
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini Saat Membeli Kemasan</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Cari bagian informasi nilai gizi</p>
-                        <p class="checklist-item">☐ Lihat gula per sajian</p> <p class="checklist-item">☐ Cek jumlah sajian dalam satu kemasan</p>
-                        <p class="checklist-item">☐ Bandingkan dan pilih yang gulanya lebih rendah</p> </div> </div>
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">🏷️ Kebiasaan Kecil yang Berdampak Besar</h2>
-                        <p class="closing-text">Membaca label memang terasa merepotkan di awal.</p>
-                        <p class="closing-subtext">Tapi kalau dilakukan berulang, kebiasaan ini bisa membantu kamu membuat pilihan yang lebih sadar setiap kali membeli makanan atau minuman kemasan.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCekLabel" class="closing-link-kembali">↩ Tips Sehat</button>
+                    <p class="detail-highlight">🧠 Takaran saji beda? Samakan dulu ukurannya.</p> </div>
+                <div class="detail-block"> <h2 class="detail-block-title">🧃 Contoh Sehari-hari</h2>
+<p class="m1-inti">Minuman kemasan bisa menyimpan banyak gula.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh botol</strong> (350–500 ml): sekitar 20–29 g gula</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda kaleng</strong>: di atas 20 g</span></div><div class="mini-card"><span class="mini-card-icon">🧃</span><span><strong>Jus kemasan</strong>: ada vitamin, tapi gulanya bisa tinggi</span></div><div class="mini-card"><span class="mini-card-icon">🥛</span><span><strong>Susu kental manis</strong> (30 g): sekitar 14–16 g gula</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Angka ini perkiraan. Tiap merek berbeda, jadi label di kemasanmu yang paling akurat.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Gula 7 g per sajian, isi 4 sajian. Berapa total gulanya?</p>
+<details><summary>Lihat jawaban</summary><p>7 × 4 = <strong>28 gram</strong>.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCekLabel" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaBatasiGula" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
                 <p class="sumber-info">Sumber informasi: Badan Pengawas Obat dan Makanan RI (BPOM), Kementerian Kesehatan Republik Indonesia, dan jurnal ilmiah terkait perilaku membaca label gizi pada remaja.</p>
             </section>
@@ -1119,68 +906,34 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Batasi Makanan dan Minuman Tinggi Gula</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🚫 Batasi Makanan dan Minuman Tinggi Gula</h1>
-                    <p class="detail-hero-subtitle">Gula nggak cuma bersembunyi di minuman manis, tapi juga di banyak camilan yang sering dianggap "biasa saja".</p>
-                    <p class="detail-hero-desc">Setelah tahu cara memilih minuman dan membaca label kemasan, sekarang saatnya melihat gambaran yang lebih lengkap. Ada beberapa jenis makanan dan minuman tinggi gula yang perlu dikurangi frekuensinya, dan ada juga yang cukup dibatasi porsinya.</p>
+                    <p class="detail-hero-subtitle">Gula juga ngumpet di banyak camilan, lho!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🧋</span><span>🍪</span><span>🍬</span><span>🍦</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🧋 Minuman Manis yang Perlu Dikurangi Frekuensinya</h2>
-                    <p class="detail-block-text">Seperti sudah dibahas di tips "Pilih Minuman yang Lebih Sehat", teh manis, minuman bersoda, dan boba atau minuman kekinian termasuk penyumbang gula terbesar dalam keseharian remaja. Bedanya di sini, yang perlu diperhatikan bukan cuma memilih yang gulanya lebih rendah, tapi seberapa sering kamu meminumnya.</p>
-                    <div class="kebiasaan-list"> <div class="kebiasaan-card"> <span class="kebiasaan-icon">🍵</span> <span class="kebiasaan-title">Teh Manis</span>
-                            <span class="kebiasaan-text">Diminum setiap hari, gula dari teh manis bisa menumpuk pelan-pelan meskipun rasanya tidak terlalu manis.</span>
-                            <span class="kebiasaan-contoh">Coba kurangi frekuensinya, misalnya dari setiap hari menjadi beberapa kali dalam seminggu.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🥤</span> <span class="kebiasaan-title">Minuman Bersoda</span>
-                            <span class="kebiasaan-text">Satu kaleng minuman bersoda bisa mengandung gula di atas 39 gram, hampir menyentuh batas anjuran gula harian (maksimal 50 gram) hanya dari satu kaleng saja.</span>
-                            <span class="kebiasaan-contoh">Jangan jadikan soda sebagai minuman pendamping makan sehari-hari.</span> </div>
-                        <div class="kebiasaan-card"> <span class="kebiasaan-icon">🧋</span> <span class="kebiasaan-title">Boba dan Minuman Kekinian</span>
-                            <span class="kebiasaan-text">Satu porsi milk tea dengan topping boba diketahui bisa mengandung sekitar 38 gram gula, berdasarkan penelitian pada jurnal Food Science &amp; Nutrition.</span>
-                            <span class="kebiasaan-contoh">Boleh sesekali, misalnya saat acara tertentu, tapi jangan dijadikan minuman rutin mingguan.</span> </div> </div>
-                    <p class="detail-note">Angka-angka di atas sifatnya perkiraan umum, karena kandungan gula tiap merek dan resep bisa berbeda-beda.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍪 Kue dan Roti Manis</h2>
-                    <p class="detail-block-text">Kue basah, kue kering, dan roti manis sering dianggap camilan yang lebih "aman" karena bukan minuman manis. Padahal, adonannya biasanya sudah mengandung gula tambahan yang cukup banyak, apalagi kalau ditambah topping seperti selai, cokelat, atau krim manis di atasnya.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🥐</span><span>1 potong roti manis dengan topping bisa mengandung sekitar 12-13 gram gula, belum termasuk isian tambahan seperti keju manis atau meses.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍩</span><span>2 buah donat cokelat bisa mengandung sekitar 24 gram gula, hampir separuh dari batas anjuran gula harian.</span></div>
-                    </div>
-                    <p class="detail-note">Kue kering yang dimakan beberapa keping sekaligus, misalnya saat kumpul bersama teman atau keluarga, juga bisa menyumbang gula lebih banyak dari yang disadari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍬 Permen dan Cokelat</h2>
-                    <p class="detail-block-text">Permen dan cokelat berukuran kecil, tapi komponen utamanya hampir seluruhnya gula tanpa banyak zat gizi lain. Karena ukurannya kecil dan gampang dihabiskan berbutir-butir tanpa disadari, jumlah gula yang masuk ke tubuh bisa lebih banyak dari yang diperkirakan.</p>
-                    <p class="detail-highlight">🍬 Permen dan cokelat termasuk makanan tinggi gula yang dianjurkan Kementerian Kesehatan RI untuk dikurangi konsumsinya, sebagai bagian dari upaya membatasi gula, garam, dan lemak berlebih.</p>
-                    <p class="detail-note">Batasi jumlah butir yang dimakan sekaligus, dan coba hindari menyimpan stok permen atau cokelat di tempat yang gampang dijangkau, seperti di meja belajar.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍦 Es Krim dan Makanan Manis Lainnya</h2>
-                    <p class="detail-block-text">Es krim juga masuk daftar makanan tinggi gula yang perlu dibatasi. Satu buah es krim cone saja bisa mengandung sekitar 22 gram gula, belum termasuk topping tambahan seperti cokelat cair, sirup, atau meses.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🍨</span><span>1 buah es krim cone ≈ 22 gram gula</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧁</span><span>Cake, puding, dan makanan penutup manis lainnya juga bisa menyumbang gula dalam jumlah yang tidak sedikit</span></div>
-                    </div>
-                    <p class="detail-note">Sama seperti camilan manis lainnya, es krim boleh dinikmati sesekali, asal tidak dijadikan menu penutup setiap hari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📆 Jangan Sampai Jadi Kebiasaan Setiap Hari</h2>
-                    <p class="detail-block-text">Teh manis, soda, boba, kue, permen, cokelat, dan es krim sebenarnya boleh dinikmati sesekali. Yang perlu dihindari adalah menjadikan salah satu atau bahkan beberapa di antaranya sebagai kebiasaan yang dikonsumsi setiap hari, karena gula dari sumber-sumber kecil ini bisa menumpuk dan gampang melewati batas anjuran 50 gram per hari tanpa disadari.</p>
-                    <p class="detail-highlight">😊 Sesekali menikmati camilan manis itu wajar, asal jangan sampai jadi menu wajib setiap hari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🥄 Perhatikan Juga Gula yang Kamu Tambahkan Sendiri</h2>
-                    <p class="detail-block-text">Selain gula yang sudah ada di dalam makanan atau minuman kemasan, ada juga gula yang kita tambahkan sendiri, misalnya sendok gula pasir ke dalam teh, kopi, atau susu buatan sendiri di rumah. Gula jenis ini sering luput dari perhatian karena tidak tercantum di label kemasan mana pun, padahal tetap termasuk gula tambahan yang dihitung dalam batas konsumsi gula harian.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🥄</span><span>1 sendok teh gula pasir ≈ 4 gram gula. Menambahkan 2-3 sendok ke satu gelas teh atau kopi saja sudah menyumbang 8-12 gram gula tambahan.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">❤️</span><span>American Heart Association menganjurkan gula tambahan tidak lebih dari 36 gram (9 sdt) per hari untuk laki-laki dan 25 gram (6 sdt) per hari untuk perempuan.</span></div>
-                    </div>
-                    <p class="detail-note">Coba kurangi takaran gula pasir yang kamu tambahkan sendiri sedikit demi sedikit, misalnya dari 2 sendok menjadi 1 sendok, sampai lidahmu terbiasa dengan rasa yang tidak terlalu manis.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Kurangi frekuensi minum teh manis</p>
-                        <p class="checklist-item">☐ Kurangi soda</p> <p class="checklist-item">☐ Kurangi boba/minuman kekinian</p>
-                        <p class="checklist-item">☐ Batasi kue dan roti manis</p> <p class="checklist-item">☐ Batasi permen dan cokelat</p>
-                        <p class="checklist-item">☐ Batasi es krim dan makanan manis lainnya</p> <p class="checklist-item">☐ Jangan jadikan makanan/minuman tinggi gula sebagai kebiasaan setiap hari</p>
-                        <p class="checklist-item">☐ Perhatikan gula yang kamu tambahkan sendiri ke minuman</p> </div> </div>
-
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">🚫 Bukan Soal Melarang, Tapi Soal Menyeimbangkan</h2>
-                        <p class="closing-text">Kamu tidak perlu berhenti total makan makanan manis.</p>
-                        <p class="closing-subtext">Yang penting, kenali dulu mana yang perlu dikurangi frekuensinya dan mana yang cukup dibatasi porsinya, supaya kebiasaan makanmu tetap seimbang tanpa harus mengorbankan semua kesenangan kecil sehari-hari.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsBatasiGula" class="closing-link-kembali">↩ Tips Sehat</button>
+                <div class="detail-block"> <h2 class="detail-block-title">🧋 Minuman Manis: Jangan Sering-Sering</h2>
+<p class="m1-inti">Bukan cuma pilih yang rendah gula, tapi kurangi juga seringnya.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh manis</strong>: jangan tiap hari</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda</strong>: 1 kaleng bisa lebih dari 39 g gula</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span><strong>Boba</strong>: 1 porsi sekitar 38 g gula</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Angka ini perkiraan, karena tiap merek dan resep berbeda. Angka boba berasal dari penelitian di jurnal Food Science &amp; Nutrition.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🍩 Camilan Manis Juga Dihitung</h2>
+<p class="m1-inti">Kue, permen, dan es krim juga banyak gulanya.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥐</span><span>1 roti manis: sekitar 12–13 g</span></div><div class="mini-card"><span class="mini-card-icon">🍩</span><span>2 donat cokelat: sekitar 24 g</span></div><div class="mini-card"><span class="mini-card-icon">🍦</span><span>1 es krim cone: sekitar 22 g</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Permen dan cokelat: kecil, tapi gampang habis banyak</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Topping atau isian bisa menambah gula lagi.</p><p>Kementerian Kesehatan RI menganjurkan konsumsi permen dan cokelat dikurangi.</p><p>Jangan simpan stok permen di meja belajar.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🥄 Gula yang Kamu Tambah Sendiri</h2>
+<p class="m1-inti">1 sendok teh gula pasir itu sekitar 4 gram.</p>
+<div class="m1-alur"><strong>Teh atau kopi:</strong><span>🥄 2–3 sendok</span> → <span>⚠️ 8–12 g gula</span></div>
+<div class="m1-alur"><strong>Coba:</strong><span>🥄🥄 2 sendok</span> → <span>🥄 1 sendok</span></div>
+<details><summary>Baca selengkapnya</summary><p>Anjuran American Heart Association untuk usia 2–18 tahun: gula tambahan kurang dari <strong>25 gram (6 sendok teh)</strong> per hari.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📆 Intinya</h2>
+<p class="m1-inti">Sesekali boleh. Jangan jadi menu wajib setiap hari.</p>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Teh manis dengan 3 sendok teh gula, kira-kira berapa gram gulanya?</p>
+<details><summary>Lihat jawaban</summary><p>3 × 4 = <strong>12 gram</strong>.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsBatasiGula" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaCamilanBekalSehat" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
                 <p class="sumber-info">Sumber informasi: Kementerian Kesehatan Republik Indonesia (Direktorat P2PTM), American Heart Association, dan jurnal ilmiah terkait kandungan gula pada makanan dan minuman kekinian.</p>
             </section>
@@ -1189,66 +942,37 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Pilih Camilan dan Bekal yang Lebih Sehat</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🍱 Pilih Camilan dan Bekal yang Lebih Sehat</h1>
-                    <p class="detail-hero-subtitle">Camilan di jam istirahat dan bekal yang kamu bawa ikut menentukan seberapa banyak gula yang masuk ke tubuhmu setiap hari.</p>
-                    <p class="detail-hero-desc">Rasa lapar di sela jam pelajaran itu wajar, apalagi setelah berjam-jam belajar dan beraktivitas. Yang penting adalah memilih camilan dan bekal yang lebih bersahabat dengan gula darah, bukan sekadar yang paling gampang dibeli di kantin.</p>
+                    <p class="detail-hero-subtitle">Camilan dan bekalmu menentukan banyaknya gula yang masuk!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🍎</span><span>🥜</span><span>🍱</span><span>🎒</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🍎 Camilan yang Lebih Bersahabat dengan Gula Darah</h2>
-                    <p class="detail-block-text">Buah segar adalah salah satu pilihan camilan paling sederhana dan sehat. Berbeda dengan jus buah kemasan, buah utuh masih memiliki serat alaminya yang membantu memperlambat penyerapan gula ke dalam darah, sehingga kadar gula darah tidak melonjak cepat setelah makan. Kalau lagi tidak sempat menyiapkan buah, kamu juga bisa memilih camilan kemasan, asal kandungan gulanya lebih rendah dibanding pilihan lain. Caranya, ya, kembali lagi ke kebiasaan cek label yang sudah dibahas sebelumnya.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">🍏</span> <span class="reason-title">SERATNYA MASIH UTUH</span>
-                            <span class="reason-text">Buah utuh mengandung serat yang membantu memperlambat penyerapan gula, beda dengan jus buah yang seratnya sudah banyak hilang.</span> </div> <div class="reason-card"> <span class="reason-icon">🍇</span>
-                            <span class="reason-title">GULANYA BUKAN GULA BEBAS</span> <span class="reason-text">Seperti sudah dipelajari di Materi 3, gula alami pada buah utuh tidak termasuk kategori "gula bebas" menurut WHO, berbeda dengan gula tambahan pada camilan kemasan.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">🏷️</span> <span class="reason-title">BANDINGKAN LABELNYA</span> <span class="reason-text">Kalau memilih camilan kemasan, bandingkan beberapa produk dan pilih yang kandungan gula per sajiannya paling rendah.</span> </div> </div>
-                    <p class="detail-note">Menurut Kementerian Kesehatan RI, mengganti camilan tinggi gula dengan sayur dan buah adalah salah satu cara paling mudah membatasi gula, garam, dan lemak (GGL) berlebih sehari-hari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🥜 Kacang, Camilan Sederhana yang Bisa Diandalkan</h2>
-                    <p class="detail-block-text">Kalau bosan dengan buah, kacang-kacangan seperti kacang tanah, kacang hijau, atau edamame bisa jadi alternatif camilan sederhana. Kacang membuat gula darah naik lebih pelan-pelan setelah dimakan, tidak secepat kalau makan kue atau camilan manis. Istilah ilmiah untuk sifat "naik pelan-pelan" ini adalah indeks glikemik rendah. Beberapa penelitian pangan lokal bahkan menjadikan kacang tanah sebagai bahan dasar camilan sehat jenis ini untuk membantu pencegahan diabetes.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🥜</span><span>Kacang tanah dan pisang termasuk pangan lokal dengan sifat "naik pelan-pelan" ini, yang bisa diolah menjadi camilan sehat sehari-hari.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🫘</span><span>Pilih kacang tanpa tambahan garam, gula, atau minyak berlebih, misalnya kacang rebus atau kacang panggang biasa.</span></div>
-                    </div>
-                    <p class="detail-note">Camilan sederhana ini juga lebih gampang dibawa sendiri dari rumah, jadi kamu tidak perlu bergantung pada jajanan kemasan di kantin.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🧁 Kurangi Kebiasaan Membeli Kue atau Camilan Manis</h2>
-                    <p class="detail-block-text">Kue, roti manis, donat, dan camilan manis lain di kantin memang menggoda, apalagi kalau harganya murah dan gampang dijangkau. Tapi seperti yang sudah dibahas sebelumnya, camilan-camilan ini bisa menyumbang cukup banyak gula tersembunyi kalau dibeli setiap hari.</p>
-                    <p class="detail-highlight">🧁 Bukan berarti harus berhenti total, cukup kurangi frekuensinya dan jangan jadikan kue atau camilan manis sebagai jajanan wajib setiap hari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🍱 Bawa Bekal Sehat dari Rumah</h2>
-                    <p class="detail-block-text">Membawa bekal dari rumah adalah salah satu cara paling efektif untuk mengontrol apa yang kamu makan selama di sekolah. Sebuah kajian pada anak usia sekolah menemukan bahwa semakin sering seorang anak membawa bekal makanan, semakin rendah kecenderungannya untuk jajan sembarangan di sekolah.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">🎯</span> <span class="reason-title">LEBIH TERKONTROL</span>
-                            <span class="reason-text">Kamu sendiri yang menentukan isi bekal, jadi lebih mudah mengatur porsi dan kandungan gulanya.</span> </div> <div class="reason-card"> <span class="reason-icon">💸</span>
-                            <span class="reason-title">MENGURANGI GODAAN JAJAN</span> <span class="reason-text">Kalau sudah punya bekal, kamu jadi tidak terlalu tergoda untuk jajan sembarangan saat lapar.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">🥪</span> <span class="reason-title">BISA DIISI CAMILAN SEHAT</span> <span class="reason-text">Bekal bisa kamu isi dengan buah, kacang, atau camilan rendah gula pilihanmu sendiri.</span> </div> </div> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎒 Contoh Isi Bekal yang Sederhana</h2>
-                    <p class="detail-block-text">Bekal sehat tidak harus rumit atau makan waktu lama untuk menyiapkannya. Kombinasi sederhana dari makanan yang biasa ada di rumah saja sudah cukup membantu kamu melewati jam istirahat tanpa harus jajan yang tinggi gula.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🍙</span><span>Nasi atau roti gandum dengan lauk sederhana, misalnya telur, ayam, atau tempe tahu.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🍌</span><span>Satu buah pisang, apel, atau jeruk yang tinggal dimasukkan ke tas tanpa perlu diolah.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🥤</span><span>Botol minum berisi air putih, supaya tidak perlu membeli minuman kemasan di kantin.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🥜</span><span>Segenggam kacang panggang tanpa tambahan gula sebagai camilan cadangan.</span></div>
-                    </div>
-                    <p class="detail-note">Kamu tidak perlu menyiapkan bekal yang mewah setiap hari. Mulai dari kombinasi paling sederhana yang paling gampang kamu lakukan secara rutin.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">👫 Nggak Apa Kalau Pilihanmu Beda dari Teman</h2>
-                    <p class="detail-block-text">Salah satu alasan remaja lebih sering jajan sembarangan adalah pengaruh teman sebaya, misalnya karena teman-teman ramai-ramai membeli jajanan yang sama saat istirahat. Padahal, kebiasaan membawa bekal justru lebih mudah terbentuk kalau kamu terbiasa menyiapkannya sendiri atau dibantu orang tua di rumah, terlepas dari kebiasaan teman-teman di sekolah.</p>
-                    <p class="detail-highlight">👫 Tidak masalah kalau kamu satu-satunya yang bawa bekal sementara teman-teman jajan. Kesehatanmu ke depan jauh lebih penting daripada sekadar ikut-ikutan.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🔔 Jangan Jadikan Jajanan atau Minuman Manis Pilihan Utama</h2>
-                    <p class="detail-block-text">Saat jam istirahat, kantin dan penjual di sekitar sekolah biasanya menawarkan banyak pilihan jajanan dan minuman manis yang menggoda. Wajar sesekali membelinya, tapi coba biasakan agar jajanan atau minuman manis bukan menjadi pilihan pertama saat lapar atau haus. Utamakan dulu bekal yang sudah kamu bawa, atau pilih jajanan dengan kandungan gula yang lebih rendah.</p>
-                    <p class="detail-note">Kebiasaan kecil ini bisa membantu kamu tetap berada dalam batas anjuran konsumsi gula harian, meskipun sedang berada jauh dari rumah.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Pilih buah segar sebagai camilan</p>
-                        <p class="checklist-item">☐ Pilih camilan dengan kandungan gula lebih rendah</p> <p class="checklist-item">☐ Jadikan kacang atau camilan sederhana sebagai alternatif</p>
-                        <p class="checklist-item">☐ Kurangi kebiasaan membeli kue/camilan manis</p> <p class="checklist-item">☐ Bawa bekal makanan sehat dari rumah</p>
-                        <p class="checklist-item">☐ Bawa bekal agar lebih mudah mengontrol pilihan makanan di sekolah</p> <p class="checklist-item">☐ Hindari jadikan jajanan/minuman manis sebagai pilihan utama saat istirahat</p> </div> </div>
-
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">🍱 Kebiasaan Kecil di Jam Istirahat</h2>
-                        <p class="closing-text">Bekal dan camilan yang kamu pilih setiap hari kelihatannya sepele, tapi lama-lama ikut menentukan kebiasaan makanmu.</p>
-                        <p class="closing-subtext">Coba mulai dari langkah paling gampang, misalnya sesekali bawa bekal dari rumah atau ganti satu camilan manis dengan buah, sebelum menerapkan semuanya sekaligus.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCamilanBekalSehat" class="closing-link-kembali">↩ Tips Sehat</button>
+                <div class="detail-block"> <h2 class="detail-block-title">🍎 Camilan Pilihan: Buah Utuh</h2>
+<p class="m1-inti">Buah utuh masih punya serat, jadi gulanya diserap pelan.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍏</span><span><strong>Buah utuh</strong> lebih baik daripada jus kemasan</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span><strong>Camilan kemasan</strong>: pilih yang gulanya paling rendah</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Menurut WHO, gula alami di buah utuh tidak termasuk "gula bebas".</p><p>Kementerian Kesehatan RI menyebut mengganti camilan manis dengan sayur dan buah sebagai cara mudah membatasi gula, garam, dan lemak.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🥜 Bosan Buah? Coba Kacang</h2>
+<p class="m1-inti">Kacang membuat gula darah naik pelan-pelan.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥜</span><span>Kacang tanah, kacang hijau, atau edamame</span></div><div class="mini-card"><span class="mini-card-icon">🫘</span><span>Pilih yang direbus atau dipanggang, tanpa tambahan gula, garam, atau minyak berlebih</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Sifat "naik pelan-pelan" ini disebut <strong>indeks glikemik rendah</strong>. Pisang lokal juga termasuk.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🍱 Bawa Bekal dari Rumah</h2>
+<p class="m1-inti">Bawa bekal membuat kamu tidak gampang jajan sembarangan.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍙</span><span>Nasi atau roti gandum + telur, ayam, atau tempe tahu</span></div><div class="mini-card"><span class="mini-card-icon">🍌</span><span>Pisang, apel, atau jeruk</span></div><div class="mini-card"><span class="mini-card-icon">💧</span><span>Sebotol air putih</span></div><div class="mini-card"><span class="mini-card-icon">🥜</span><span>Segenggam kacang tanpa gula</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Dengan bekal, kamu sendiri yang mengatur isi, porsi, dan gulanya.</p><p>Sebuah kajian pada anak sekolah menemukan makin sering bawa bekal, makin jarang jajan sembarangan.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">👫 Beda dari Teman? Tidak Masalah</h2>
+<p class="m1-inti">Tidak apa-apa bawa bekal saat teman-teman jajan.</p>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🔔 Saat di Kantin</h2>
+<p class="m1-inti">Jajanan manis boleh sesekali, tapi jangan jadi pilihan pertama.</p>
+<div class="m1-alur"><strong>Saat lapar atau haus:</strong><span>🍱 Makan bekal dulu</span> → <span>🏷️ Kalau jajan, pilih yang rendah gula</span></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Mana camilan yang lebih baik: buah utuh atau donat?</p>
+<details><summary>Lihat jawaban</summary><p>🍎 Buah utuh, karena masih punya serat.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCamilanBekalSehat" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaAktifBergerak" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
                 <p class="sumber-info">Sumber informasi: Kementerian Kesehatan Republik Indonesia, World Health Organization (WHO), dan jurnal ilmiah terkait pola jajan, camilan rendah indeks glikemik, serta kebiasaan membawa bekal pada anak usia sekolah.</p>
             </section>
@@ -1257,81 +981,42 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Biasakan Aktif Bergerak</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">🏃 Biasakan Aktif Bergerak</h1>
-                    <p class="detail-hero-subtitle">Selain menjaga makanan dan minuman, tubuh yang aktif bergerak juga membantu insulin bekerja lebih baik dan gula darah tetap terkontrol.</p>
-                    <p class="detail-hero-desc">Aktif bergerak tidak harus selalu identik dengan olahraga berat di lapangan. Banyak kegiatan sehari-hari, mulai dari jalan kaki, bermain bersama teman, sampai naik turun tangga, juga termasuk aktivitas fisik yang bermanfaat kalau dilakukan rutin.</p>
+                    <p class="detail-hero-subtitle">Aktif bergerak bantu gula darah tetap terkontrol!</p>
+                    
                     <div class="detail-hero-illustration"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">⏱️ Luangkan Waktu untuk Bergerak Aktif Setiap Hari</h2>
-                    <p class="detail-block-text">World Health Organization (WHO) menganjurkan anak dan remaja usia 5 sampai 17 tahun untuk melakukan aktivitas fisik dengan intensitas sedang hingga berat rata-rata 60 menit setiap hari. Angka ini terdengar banyak, tapi bisa dicicil dari beberapa kegiatan sepanjang hari, misalnya jalan kaki ke sekolah, bermain saat istirahat, dan berolahraga sore hari, sehingga totalnya tetap tercapai tanpa harus dilakukan sekaligus.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">💉</span> <span class="reason-title">INSULIN BEKERJA LEBIH BAIK</span>
-                            <span class="reason-text">Tubuh yang aktif bergerak membantu sel lebih peka terhadap insulin, sehingga gula darah lebih mudah terkontrol.</span> </div> <div class="reason-card"> <span class="reason-icon">❤️</span>
-                            <span class="reason-title">JANTUNG DAN PARU LEBIH KUAT</span> <span class="reason-text">Aktivitas fisik rutin melatih jantung dan paru-paru, sehingga stamina harianmu ikut meningkat.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">😊</span> <span class="reason-title">MOOD JADI LEBIH BAIK</span> <span class="reason-text">Bergerak aktif juga membantu mengurangi stres dan membuat suasana hati lebih ringan.</span> </div> </div>
-                    <p class="detail-note">Semakin banyak aktivitas fisik yang kamu lakukan dalam sehari, semakin besar juga manfaat kesehatannya, jadi tidak masalah kalau kadang lebih dari 60 menit.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🏅 Banyak Pilihan Olahraga dan Permainan Aktif</h2>
-                    <p class="detail-block-text">Kamu tidak perlu terpaku pada satu jenis olahraga saja. Pilih saja kegiatan yang paling kamu senangi, supaya kebiasaan bergerak aktif terasa menyenangkan dan lebih mudah dijaga rutinitasnya.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki, misalnya ke sekolah, ke warung, atau sekadar jalan santai di sore hari.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda, baik untuk pergi ke suatu tempat maupun sekadar berkeliling kompleks rumah.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging santai di pagi atau sore hari, cocok dilakukan sendiri maupun bersama teman.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⚽</span><span>Bermain bola atau futsal bersama teman, seru sekaligus melatih kerja sama tim.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis, olahraga sederhana yang bisa dimainkan berdua di halaman atau lapangan kecil.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang, melatih hampir seluruh otot tubuh sekaligus menyegarkan.</span></div>
-                    </div>
-                    <p class="detail-note">Tidak perlu melakukan semuanya sekaligus. Coba mulai dari satu atau dua jenis olahraga yang paling kamu sukai dulu.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🏫 Manfaatkan Waktu Bergerak di Sekolah</h2>
-                    <p class="detail-block-text">Sekolah sebenarnya sudah menyediakan banyak kesempatan untuk bergerak aktif, asal kamu mau memanfaatkannya dengan sungguh-sungguh. Ikut aktif bergerak saat pelajaran PJOK, bukan sekadar duduk menonton teman yang bermain, adalah langkah paling sederhana untuk memenuhi kebutuhan aktivitas fisik harianmu.</p>
-                    <p class="detail-block-text">Kalau sekolahmu punya ekstrakurikuler olahraga, seperti futsal, basket, bulu tangkis, atau lainnya, ikut serta juga bisa jadi cara menyenangkan untuk tetap aktif bergerak secara rutin di luar jam pelajaran. Sebuah penelitian pada siswa yang mengikuti ekstrakurikuler olahraga menemukan bahwa mereka cenderung lebih aktif bergerak sehari-hari, termasuk berolahraga mandiri di rumah, dan mengurangi waktu bermain gawai.</p>
-                    <p class="detail-highlight">🏫 PJOK dan ekstrakurikuler olahraga bukan sekadar mata pelajaran atau kegiatan tambahan, tapi juga kesempatan gratis untuk memenuhi kebutuhan bergerak aktif harianmu.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">👫 Bergerak Jadi Lebih Seru Bersama Teman</h2>
-                    <p class="detail-block-text">Aktivitas fisik memang bisa dilakukan sendirian, tapi biasanya jauh lebih mudah bertahan lama kalau dilakukan bersama orang lain. Kejar-kejaran, bersepeda bareng, atau main bola di lapangan dekat rumah membuat tubuh tetap bergerak aktif tanpa terasa seperti "kewajiban", karena fokusmu ada pada kesenangan bermainnya, bukan pada hitungan menit berolahraga.</p>
-                    <p class="detail-block-text">Ajak juga teman dekat atau anggota keluarga untuk sama-sama membiasakan diri aktif bergerak. Kalau kalian sepakat, misalnya jalan kaki bareng sepulang sekolah atau main bulu tangkis tiap akhir pekan, kebiasaan itu jadi lebih gampang dijaga karena kalian saling mengingatkan dan menagih janji satu sama lain, dibanding kalau harus mengandalkan niat sendiri terus-menerus.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">🎮</span> <span class="reason-title">JADI TEMAN, BUKAN LAWAN, GAWAI</span>
-                            <span class="reason-text">Ajak teman main aktif jadi alternatif kegiatan seru saat jam luang, dibanding hanya duduk berlama-lama sambil bermain gawai.</span> </div> <div class="reason-card"> <span class="reason-icon">🔁</span>
-                            <span class="reason-title">SALING MENGINGATKAN</span> <span class="reason-text">Kalau salah satu malas bergerak, teman yang lain bisa mengajak lagi, sehingga kebiasaan aktif bergerak lebih tahan lama.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">🏆</span> <span class="reason-title">BISA JADI RUTIN BARENG</span> <span class="reason-text">Buat jadwal sederhana, misalnya main bareng dua kali seminggu, supaya aktivitas fisik tidak cuma jadi rencana yang tidak pernah terlaksana.</span> </div> </div>
-                    <p class="detail-highlight">👫 Nggak harus nunggu diajak. Kamu juga bisa jadi orang yang pertama kali mengajak teman untuk sama-sama mulai aktif bergerak.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📱 Kurangi Duduk Terlalu Lama dan Main Gawai Berlebihan</h2>
-                    <p class="detail-block-text">Selain rutin bergerak aktif, mengurangi kebiasaan duduk atau berbaring terlalu lama juga sama pentingnya. World Health Organization (WHO) tidak hanya menganjurkan aktivitas fisik yang cukup, tapi juga secara khusus menganjurkan agar anak dan remaja mengurangi perilaku sedentari, yaitu kebiasaan menghabiskan banyak waktu dalam posisi duduk atau berbaring dengan sedikit gerakan, misalnya duduk lama di depan televisi, komputer, atau gawai.</p>
-                    <p class="detail-block-text">Waktu duduk yang terlalu lama, apalagi kalau digabung dengan jarang bergerak aktif, membuat tubuh lebih sedikit membakar energi dan sel-sel tubuh jadi kurang terlatih untuk merespons insulin dengan baik. Kebiasaan ini juga sering "mencuri" waktu yang sebenarnya bisa dipakai untuk aktivitas fisik, misalnya main gawai berjam-jam menggantikan waktu bermain aktif di luar rumah.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">🪑</span> <span class="reason-title">TUBUH JADI "PASIF" TERLALU LAMA</span>
-                            <span class="reason-text">Duduk berjam-jam tanpa jeda membuat otot jarang bekerja, sehingga tubuh lebih sedikit menggunakan energi dari makanan yang dikonsumsi.</span> </div> <div class="reason-card"> <span class="reason-icon">⏳</span>
-                            <span class="reason-title">WAKTU GERAK JADI BERKURANG</span> <span class="reason-text">Semakin lama waktu duduk sambil main gawai, semakin sedikit juga waktu yang tersisa untuk bergerak aktif atau berolahraga.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">😴</span> <span class="reason-title">POLA HIDUP JADI KURANG SEIMBANG</span> <span class="reason-text">Kebiasaan duduk lama juga sering berkaitan dengan pola tidur dan pola makan yang kurang teratur.</span> </div> </div>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">⏱️</span><span>Coba berdiri atau bergerak sebentar setiap satu jam sekali kalau sedang duduk lama, misalnya saat belajar atau main gawai.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">📵</span><span>Batasi waktu bermain gawai untuk hiburan, dan gunakan sebagian waktu luang untuk main aktif di luar rumah.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🎽</span><span>Sebuah penelitian menemukan siswa yang aktif di ekstrakurikuler olahraga cenderung mengurangi waktu bermain gawai sehari-hari.</span></div>
-                    </div>
-                    <p class="detail-note">Bukan berarti gawai harus dijauhi sepenuhnya. Yang penting adalah menjaga supaya waktu duduk sambil main gawai tidak sampai "merebut" seluruh waktu luangmu.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🪜 Manfaatkan Kesempatan Kecil Sehari-hari</h2>
-                    <p class="detail-block-text">Selain olahraga terjadwal, kesempatan bergerak kecil sepanjang hari juga tetap berharga dan justru paling gampang dijaga rutinitasnya, karena tidak butuh waktu atau perlengkapan khusus. Salah satu contoh paling sederhana adalah memilih naik tangga daripada lift atau eskalator kalau memungkinkan.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🪜</span><span>Naik turun tangga termasuk salah satu aktivitas rutin yang dianjurkan Kementerian Kesehatan RI selain olahraga terjadwal.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">👣</span><span>Kementerian Kesehatan RI juga menganjurkan target jalan kaki setidaknya 10.000 langkah per hari sebagai salah satu ukuran aktivitas fisik harian.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🧹</span><span>Kegiatan rumah tangga ringan, misalnya menyapu, mencuci piring, atau beres-beres kamar, juga ikut menghitung sebagai aktivitas fisik harian.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚏</span><span>Kalau naik angkutan umum, coba turun satu halte lebih awal lalu lanjutkan dengan jalan kaki.</span></div>
-                    </div>
-                    <p class="detail-note">Kebiasaan kecil seperti ini mudah dilakukan kapan saja, tanpa perlu perlengkapan khusus atau waktu tambahan yang banyak, dan tetap membantu menambah total aktivitas fisik harianmu.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Luangkan waktu untuk bergerak aktif setiap hari</p>
-                        <p class="checklist-item">☐ Berolahraga atau bermain aktif secara rutin</p> <p class="checklist-item">☐ Coba jalan kaki, bersepeda, atau jogging</p>
-                        <p class="checklist-item">☐ Coba bermain bola/futsal, bulu tangkis, atau berenang</p> <p class="checklist-item">☐ Aktif bergerak saat pelajaran PJOK</p>
-                        <p class="checklist-item">☐ Ikut kegiatan/ekstrakurikuler olahraga di sekolah</p> <p class="checklist-item">☐ Ajak teman untuk bermain aktif bersama</p>
-                        <p class="checklist-item">☐ Kurangi duduk terlalu lama dan batasi waktu main gawai</p> <p class="checklist-item">☐ Sempatkan berdiri/bergerak tiap satu jam sekali saat duduk lama</p>
-                        <p class="checklist-item">☐ Pilih naik tangga kalau memungkinkan</p> </div> </div>
-
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">🏃 Bergerak Sedikit Demi Sedikit, Asal Rutin</h2>
-                        <p class="closing-text">Kamu tidak perlu langsung berolahraga berat setiap hari.</p>
-                        <p class="closing-subtext">Mulai dari kebiasaan bergerak yang paling mudah kamu lakukan, misalnya jalan kaki atau naik tangga, lalu perlahan tambah dengan olahraga favoritmu. Jangan lupa juga sisipkan jeda berdiri atau bergerak di sela waktu duduk lama, supaya tubuh tetap aktif sepanjang hari.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsAktifBergerak" class="closing-link-kembali">↩ Tips Sehat</button>
+                <div class="detail-block"> <h2 class="detail-block-title">⏱️ Bergerak Setiap Hari</h2>
+<p class="m1-inti">Target: 60 menit sehari. Boleh dicicil!</p>
+<div class="m1-alur"><strong>Contoh:</strong><span>🚶 Jalan ke sekolah</span> → <span>🤸 Main saat istirahat</span> → <span>🏸 Olahraga sore</span></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🔑</span><span>Insulin bekerja lebih baik</span></div><div class="mini-card"><span class="mini-card-icon">❤️</span><span>Jantung dan paru lebih kuat</span></div><div class="mini-card"><span class="mini-card-icon">😊</span><span>Stres berkurang, hati lebih ringan</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Anjuran WHO untuk usia 5–17 tahun: gerak sedang sampai berat, rata-rata 60 menit per hari. Lebih dari itu juga baik.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏅 Pilih yang Paling Kamu Suka</h2>
+<p class="m1-inti">Mulai dari satu atau dua olahraga favoritmu.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Futsal atau bola</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🏫 Di Sekolah</h2>
+<p class="m1-inti">PJOK dan ekskul olahraga itu kesempatan gratis untuk bergerak.</p>
+<details><summary>Baca selengkapnya</summary><p>Saat PJOK, ikut bergerak, jangan cuma menonton.</p><p>Sebuah penelitian menemukan siswa yang ikut ekskul olahraga cenderung lebih aktif dan lebih sedikit main gawai.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">👫 Ajak Teman</h2>
+<p class="m1-inti">Bergerak bareng lebih seru dan lebih awet.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🔁</span><span>Saling mengingatkan</span></div><div class="mini-card"><span class="mini-card-icon">🗓️</span><span>Buat jadwal, misalnya main bareng 2 kali seminggu</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🪜 Kesempatan Kecil Juga Dihitung</h2>
+<p class="m1-inti">Naik tangga, jalan kaki, dan beres-beres rumah itu olahraga kecil.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🪜</span><span>Pilih tangga daripada lift</span></div><div class="mini-card"><span class="mini-card-icon">👣</span><span>Kemenkes RI: minimal 10.000 langkah sehari</span></div><div class="mini-card"><span class="mini-card-icon">🧹</span><span>Menyapu, mencuci piring, rapikan kamar</span></div><div class="mini-card"><span class="mini-card-icon">🚏</span><span>Turun satu halte lebih awal, lalu jalan</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📱 Jangan Duduk Kelamaan</h2>
+<p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.</p>
+<div class="m1-alur"><strong>Awas:</strong><span>🪑 Duduk lama</span> → <span>📉 Energi sedikit terpakai</span> → <span>⚠️ Sel kurang peka insulin</span></div>
+<details><summary>Baca selengkapnya</summary><p>Kebiasaan banyak duduk atau berbaring disebut <strong>perilaku sedentari</strong>. WHO menganjurkan untuk menguranginya.</p><p>Duduk lama sambil main gawai juga mengurangi waktu bergerak, dan sering berkaitan dengan pola tidur dan makan yang kurang teratur.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Harus sekaligus 60 menit, atau boleh dicicil?</p>
+<details><summary>Lihat jawaban</summary><p>✅ Boleh dicicil sepanjang hari.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsAktifBergerak" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaKurangiScreenTime" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
                 <p class="sumber-info">Sumber informasi: World Health Organization (WHO), Kementerian Kesehatan Republik Indonesia (Direktorat P2PTM), dan jurnal ilmiah terkait aktivitas fisik dan ekstrakurikuler olahraga pada anak usia sekolah.</p>
             </section>
@@ -1340,69 +1025,47 @@
                     <span class="breadcrumb-sep">/</span> <button type="button" class="breadcrumb-link" data-breadcrumb-tips>Tips Sehat</button> <span class="breadcrumb-sep">/</span>
                     <span class="breadcrumb-current">Kurangi Duduk dan Screen Time</span> </nav>
                 <div class="detail-hero"> <h1 class="detail-hero-title">📵 Kurangi Duduk dan Screen Time</h1>
-                    <p class="detail-hero-subtitle">Selain rutin bergerak aktif, mengurangi kebiasaan duduk terlalu lama dan waktu layar berlebihan juga penting untuk menjaga gula darah tetap terkontrol.</p>
-                    <p class="detail-hero-desc">Zaman sekarang, waktu luang sering otomatis diisi dengan duduk sambil main HP, nonton TV, atau scroll media sosial. Padahal, kalau dibiarkan terus-menerus, kebiasaan ini bisa membuat tubuh jadi kurang bergerak sepanjang hari.</p>
+                    <p class="detail-hero-subtitle">Kurangi duduk lama dan main layar, yuk!</p>
+                    
                     <div class="detail-hero-illustration"> <span>📱</span><span>🪑</span><span>📺</span><span>⏱️</span> </div> </div>
 
-                <div class="detail-block"> <h2 class="detail-block-title">🪑 Kenali Perilaku Sedentari, "Musuh Diam-Diam" Kesehatan</h2>
-                    <p class="detail-block-text">Perilaku sedentari adalah istilah untuk kebiasaan menghabiskan banyak waktu dalam posisi duduk atau berbaring dengan sedikit gerakan, misalnya duduk lama sambil belajar, main HP, atau menonton TV. World Health Organization (WHO) secara khusus menganjurkan anak dan remaja untuk membatasi perilaku sedentari ini, terutama waktu layar untuk hiburan.</p>
-                    <p class="detail-block-text">Masih ingat analogi "kunci dan gembok" untuk insulin dan resistensi insulin di Materi 1? Semakin lama waktu duduk dan waktu layar harianmu, semakin besar juga kemungkinan sel-sel tubuh mengalami resistensi insulin, sehingga gula darah jadi lebih sulit dikendalikan.</p>
-                    <div class="reason-grid"> <div class="reason-card"> <span class="reason-icon">💉</span> <span class="reason-title">RISIKO RESISTENSI INSULIN NAIK</span>
-                            <span class="reason-text">Penelitian pada remaja di Surabaya dan Sidoarjo menemukan risiko resistensi insulin naik sekitar 4 kali lipat pada kelompok dengan waktu layar 3-6 jam per hari, dibanding kelompok dengan waktu layar sesuai anjuran WHO (kurang dari 2 jam per hari).</span> </div> <div class="reason-card"> <span class="reason-icon">⚖️</span>
-                            <span class="reason-title">RISIKO BERAT BADAN BERLEBIH</span> <span class="reason-text">Semakin lama waktu layar harian, semakin tinggi juga risiko kelebihan berat badan dan obesitas pada remaja.</span> </div> <div class="reason-card">
-                            <span class="reason-icon">😴</span> <span class="reason-title">GANGGU POLA TIDUR</span> <span class="reason-text">Paparan cahaya layar yang terlalu lama juga bisa mengganggu hormon pengatur tidur, sehingga kualitas tidur ikut menurun.</span> </div> </div>
-                    <p class="detail-note">Bukan berarti duduk itu buruk. Yang perlu diperhatikan adalah durasi duduk tanpa jeda dan seberapa sering kebiasaan ini terjadi setiap hari.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📱 Kurangi Main HP Terlalu Lama Sambil Duduk</h2>
-                    <p class="detail-block-text">Main HP sambil rebahan atau duduk berjam-jam mungkin terasa santai, tapi kebiasaan ini termasuk salah satu bentuk perilaku sedentari yang paling sering dilakukan remaja. WHO menganjurkan waktu layar untuk hiburan tidak lebih dari 2 jam per hari bagi anak dan remaja, di luar kebutuhan belajar.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">⏳</span><span>Coba pantau waktu HP-mu setiap hari lewat fitur "screen time" yang biasanya sudah tersedia di pengaturan HP.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🔕</span><span>Matikan notifikasi aplikasi yang tidak penting, supaya tidak terus tergoda membuka HP setiap beberapa menit.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🌙</span><span>Hindari main HP sampai larut malam, apalagi menjelang waktu tidur.</span></div>
-                    </div>
-                    <p class="detail-highlight">📱 Bukan berarti HP harus dijauhi sepenuhnya. Yang penting kamu sadar berapa lama waktu yang sudah kamu habiskan, dan berani membatasi kalau sudah berlebihan.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📺 Menonton TV Juga Termasuk Waktu Layar</h2>
-                    <p class="detail-block-text">Selain HP, menonton TV dalam waktu lama juga termasuk kategori waktu layar yang perlu dibatasi. WHO bahkan menyebut menonton televisi sebagai salah satu contoh utama perilaku sedentari yang paling berkaitan dengan gangguan kesehatan pada anak dan remaja, karena biasanya dilakukan sambil duduk atau berbaring dalam waktu cukup lama tanpa jeda.</p>
-                    <p class="detail-note">Nonton TV sesekali untuk hiburan tetap boleh, tapi coba batasi durasinya dan selingi dengan bangun bergerak, misalnya saat jeda iklan.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⏱️ Jangan Duduk Tanpa Jeda, Berdirilah Sesekali</h2>
-                    <p class="detail-block-text">Duduk dalam waktu lama tanpa jeda, meskipun kamu sudah cukup aktif berolahraga, tetap bisa berdampak kurang baik bagi tubuh. Para ahli kesehatan menyarankan untuk berdiri atau bergerak sebentar setiap sekitar 30 menit sekali kalau sedang duduk lama, misalnya saat belajar, mengerjakan tugas, atau main HP.</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🧍</span><span>Berdiri dan regangkan tubuh sebentar setiap 30 menit sekali saat sedang duduk lama.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan-jalan singkat di sekitar rumah atau kelas saat ada jeda, misalnya sebelum lanjut belajar lagi.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">⏰</span><span>Pasang pengingat waktu di HP supaya tidak lupa untuk bangun dan bergerak sebentar.</span></div>
-                    </div>
-                    <p class="detail-note">Kebiasaan kecil berdiri sebentar ini membantu tubuh tetap "mencicil" gerakan meski sedang banyak duduk karena belajar atau tugas sekolah.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">🎯 Isi Waktu Luang dengan Gerak, Bukan Cuma Duduk</h2>
-                    <p class="detail-block-text">Waktu luang, misalnya sepulang sekolah atau di akhir pekan, sering kali otomatis diisi dengan duduk main HP atau nonton TV karena terasa paling gampang dilakukan. Padahal, waktu luang itu sebenarnya kesempatan bagus untuk menambah aktivitas fisik harianmu, seperti yang sudah dibahas pada Tips Sehat "Biasakan Aktif Bergerak".</p>
-                    <div class="mini-card-grid">
-                        <div class="mini-card"><span class="mini-card-icon">🚴</span><span>Ganti sebagian waktu main HP dengan bersepeda santai atau jalan-jalan di sekitar rumah.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🏸</span><span>Coba isi waktu luang dengan olahraga ringan yang kamu sukai, misalnya bulu tangkis atau berenang.</span></div>
-                        <div class="mini-card"><span class="mini-card-icon">🎨</span><span>Kalau ingin bersantai, pilih kegiatan yang tetap membuat tubuh bergerak, misalnya beres-beres kamar sambil dengar musik.</span></div>
-                    </div>
-                    <p class="detail-note">Tidak perlu menghilangkan waktu bersantai. Cukup ganti sebagian waktu duduk dengan kegiatan yang tetap membuat badanmu bergerak.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">👫 Ajak Teman untuk Sama-Sama Kurangi Screen Time</h2>
-                    <p class="detail-block-text">Mengurangi kebiasaan main HP atau duduk lama biasanya terasa lebih berat kalau dilakukan sendirian, apalagi kalau teman-teman di sekitarmu masih sibuk dengan gawai masing-masing. Coba ajak teman dekat untuk melakukan aktivitas yang membuat tubuh sama-sama bergerak, misalnya main basket, jalan kaki bareng, atau sekadar main di luar rumah, dibanding hanya berkumpul sambil duduk main HP.</p>
-                    <p class="detail-highlight">👫 Ajakan sederhana seperti "yuk main di luar" bisa jadi langkah kecil yang efektif untuk saling membantu mengurangi waktu duduk dan screen time bersama-sama.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">⚖️ Seimbangkan Waktu Layar dengan Aktivitas Fisik</h2>
-                    <p class="detail-block-text">Intinya, mengurangi duduk dan screen time bukan berarti harus berhenti total menggunakan HP atau menonton TV, karena keduanya tetap punya manfaat untuk belajar dan hiburan. Yang penting adalah menjaga keseimbangan, supaya waktu layar tidak sampai menggeser waktu yang seharusnya bisa dipakai untuk bergerak aktif setiap hari, seperti yang sudah dibahas pada Tips Sehat "Biasakan Aktif Bergerak".</p>
-                    <p class="detail-highlight">⚖️ Semakin seimbang waktu layar dan aktivitas fisikmu, semakin terjaga juga kerja insulin dan gula darah dalam tubuhmu.</p> </div>
-
-                <div class="detail-block"> <h2 class="detail-block-title">📝 Ingat Poin-Poin Ini</h2>
-                    <div class="checklist-card checklist-card-besar"> <p class="checklist-item">☐ Hindari duduk terlalu lama tanpa jeda</p>
-                        <p class="checklist-item">☐ Kurangi bermain HP dalam waktu lama sambil duduk</p> <p class="checklist-item">☐ Kurangi menonton TV terlalu lama</p>
-                        <p class="checklist-item">☐ Berdiri dan bergerak setelah duduk dalam waktu lama</p> <p class="checklist-item">☐ Gunakan waktu luang untuk bergerak, bukan cuma duduk/main gawai</p>
-                        <p class="checklist-item">☐ Ajak teman melakukan aktivitas yang membuat tubuh bergerak</p> <p class="checklist-item">☐ Seimbangkan waktu layar dengan aktivitas fisik</p> </div> </div>
-
-                <div class="detail-block"> <div class="closing-card"> <h2 class="closing-title">📵 Kurangi Sedikit Demi Sedikit, Bukan Sekaligus</h2>
-                        <p class="closing-text">Kamu tidak perlu langsung berhenti main HP atau nonton TV sama sekali.</p>
-                        <p class="closing-subtext">Mulai dari kebiasaan paling sederhana, misalnya berdiri sebentar tiap 30 menit sekali atau mengganti satu jam main HP dengan main di luar rumah, supaya duduk dan screen time tidak lagi mendominasi harimu.</p>
-                    </div> </div>
-                <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsKurangiScreenTime" class="closing-link-kembali">↩ Tips Sehat</button> </div> </div>
+                <div class="detail-block"> <h2 class="detail-block-title">🪑 Apa Itu Perilaku Sedentari?</h2>
+<p class="m1-inti">Terlalu lama duduk atau berbaring dengan sedikit gerak.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">📚</span><span>Duduk lama saat belajar</span></div><div class="mini-card"><span class="mini-card-icon">📱</span><span>Main HP</span></div><div class="mini-card"><span class="mini-card-icon">📺</span><span>Nonton TV</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>WHO menganjurkan anak dan remaja membatasi perilaku sedentari, terutama waktu layar untuk hiburan.</p><p>Ingat kunci dan gembok di Materi 1? Makin lama duduk dan main layar, makin besar kemungkinan sel jadi kurang peka insulin (resistensi insulin).</p><p>Duduk itu tidak buruk. Yang perlu dijaga adalah lamanya duduk tanpa jeda dan seberapa sering terjadi.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚠️ Kenapa Berbahaya?</h2>
+<p class="m1-inti">Waktu layar yang berlebihan bisa memengaruhi gula darah, berat badan, dan tidur.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">💉</span><span>Risiko resistensi insulin naik</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Risiko berat badan berlebih naik</span></div><div class="mini-card"><span class="mini-card-icon">😴</span><span>Tidur terganggu</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Penelitian pada remaja di Surabaya dan Sidoarjo menemukan risiko resistensi insulin naik sekitar <strong>4 kali lipat</strong> pada kelompok dengan waktu layar 3–6 jam per hari, dibanding kelompok dengan waktu layar kurang dari 2 jam per hari (anjuran WHO).</p><p>Semakin lama waktu layar harian, semakin tinggi risiko kelebihan berat badan dan obesitas pada remaja.</p><p>Cahaya layar yang terlalu lama bisa mengganggu hormon pengatur tidur, sehingga kualitas tidur menurun.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">📱 Batas Waktu Layar</h2>
+<p class="m1-inti">Hiburan di layar maksimal 2 jam sehari, di luar kebutuhan belajar.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">⏳</span><span>Pantau lewat fitur "screen time" di HP</span></div><div class="mini-card"><span class="mini-card-icon">🔕</span><span>Matikan notifikasi yang tidak penting</span></div><div class="mini-card"><span class="mini-card-icon">🌙</span><span>Jangan main HP sampai larut malam</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Menonton TV juga termasuk waktu layar. WHO menyebut menonton televisi sebagai salah satu contoh utama perilaku sedentari pada anak dan remaja.</p><p>Nonton TV sesekali boleh. Selingi dengan bergerak, misalnya saat jeda iklan.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⏱️ Jangan Duduk Kelamaan</h2>
+<p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🧍</span><span>Berdiri dan regangkan tubuh</span></div><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan singkat di sekitar rumah atau kelas</span></div><div class="mini-card"><span class="mini-card-icon">⏰</span><span>Pasang pengingat di HP</span></div></div>
+<details><summary>Baca selengkapnya</summary><p>Duduk lama tanpa jeda tetap kurang baik, walaupun kamu sudah cukup berolahraga.</p><p>Kementerian Kesehatan RI menganjurkan remaja tidak duduk lebih dari 2 jam sekaligus, misalnya saat belajar, mengerjakan tugas, atau main HP.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🎯 Isi Waktu Luang dengan Gerak</h2>
+<p class="m1-inti">Boleh bersantai, tapi pilih yang membuat badan tetap bergerak.</p>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda santai atau jalan-jalan</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis atau berenang</span></div><div class="mini-card"><span class="mini-card-icon">🎨</span><span>Beres-beres kamar sambil dengar musik</span></div></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">👫 Ajak Teman</h2>
+<p class="m1-inti">Ajakan sederhana "yuk main di luar" itu langkah kecil yang efektif.</p>
+<details><summary>Baca selengkapnya</summary><p>Mengurangi main HP lebih berat kalau sendirian. Ajak teman main basket, jalan kaki bareng, atau main di luar rumah, daripada berkumpul sambil main HP.</p></details>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">⚖️ Intinya: Seimbang</h2>
+<p class="m1-inti">Tidak perlu berhenti total. Jaga agar layar tidak menggeser waktu bergerak.</p>
+<div class="m1-alur"><strong>Seimbang:</strong><span>📱 Layar secukupnya</span> → <span>🏃 Gerak setiap hari</span> → <span>🔑 Insulin dan gula darah terjaga</span></div>
+</div>
+<div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
+<p class="m1-inti">Berapa lama paling lama duduk sekaligus?</p>
+<details><summary>Lihat jawaban</summary><p>⏱️ Tidak lebih dari <strong>2 jam</strong>. Setelah itu berdiri dan bergerak.</p></details>
+</div>
+<div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsKurangiScreenTime" class="closing-link-kembali">↩ Tips Sehat</button> </div> </div>
                 <p class="sumber-info">Sumber informasi: World Health Organization (WHO) dan penelitian ilmiah terkait screen time, resistensi insulin, dan perilaku sedentari pada remaja.</p>
             </section>
             <section id="tentang" class="content-section">
@@ -1480,14 +1143,14 @@
                         <li>RRI.co.id. (2024). <em>Waspada Makanan Bergula Tinggi Ini, Sering Kita Konsumsi</em>, mengacu pada informasi Kementerian Kesehatan RI. <a href="https://rri.co.id/pekanbaru/cek-fakta/902323/waspada-makanan-bergula-tinggi-ini-sering-kita-konsumsi" target="_blank" rel="noopener">rri.co.id</a>. Digunakan sebagai rujukan contoh jenis minuman kemasan sehari-hari yang tinggi gula (jus buah kemasan, minuman bersoda, minuman berbahan susu kemasan) pada Tips Sehat Materi 2 "Cek Label Sebelum Membeli".</li>
                         <li>Min, J. E., Green, D. B., &amp; Kim, L. (2017). Calories and sugars in boba milk tea: implications for obesity risk in Asian Pacific Islanders. <em>Food Science &amp; Nutrition, 5</em>(1), 38–45. <a href="https://doi.org/10.1002/fsn3.362" target="_blank" rel="noopener">doi.org/10.1002/fsn3.362</a>. Digunakan sebagai rujukan gambaran kandungan gula pada minuman boba/milk tea (sekitar 38 gram per porsi) pada Tips Sehat Materi 3 "Batasi Makanan dan Minuman Tinggi Gula".</li>
                         <li>detikHealth. (2019). <em>Kandungan Gula dalam Minuman Bubble Tea dan Bahayanya bagi Tubuh</em>. <a href="https://health.detik.com/berita-detikhealth/d-4767095/kandungan-gula-dalam-minuman-bubble-tea-dan-bahayanya-bagi-tubuh" target="_blank" rel="noopener">health.detik.com</a>. Digunakan sebagai rujukan gambaran kandungan gula pada minuman bersoda kaleng (sekitar 39 gram), donat cokelat (sekitar 24 gram per 2 buah), dan es krim cone (sekitar 22 gram per buah) pada Tips Sehat Materi 3 "Batasi Makanan dan Minuman Tinggi Gula".</li>
-                        <li>American Heart Association. (2024). <em>Added Sugars</em>. <a href="https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/sugar/added-sugars" target="_blank" rel="noopener">heart.org</a>. Digunakan sebagai rujukan batas anjuran gula tambahan (added sugar) maksimal 36 gram (9 sendok teh) per hari untuk laki-laki dan 25 gram (6 sendok teh) per hari untuk perempuan, pada Tips Sehat Materi 3 "Batasi Makanan dan Minuman Tinggi Gula".</li>
+                        <li>Vos, M. B., Kaar, J. L., Welsh, J. A., dkk. (2017). Added sugars and cardiovascular disease risk in children: A scientific statement from the American Heart Association. <em>Circulation, 135</em>(19), e1017–e1034. <a href="https://doi.org/10.1161/CIR.0000000000000439" target="_blank" rel="noopener">doi.org/10.1161/CIR.0000000000000439</a>. Digunakan sebagai rujukan anjuran gula tambahan (added sugar) kurang dari 25 gram (6 sendok teh) per hari untuk usia 2–18 tahun, pada Tips Sehat Materi 3 "Batasi Makanan dan Minuman Tinggi Gula".</li>
                         <li>Kementerian Kesehatan RI. (2022). <em>3 Cara Mudah Hidup Sehat untuk Cegah Diabetes</em>. <a href="https://ayosehat.kemkes.go.id/3-cara-mudah-hidup-sehat-untuk-cegah-diabetes" target="_blank" rel="noopener">ayosehat.kemkes.go.id</a>. Digunakan sebagai rujukan anjuran mengganti camilan tinggi gula, garam, dan lemak (GGL) dengan sayur dan buah sebagai langkah sederhana mencegah diabetes, pada Tips Sehat Materi 4 "Pilih Camilan dan Bekal yang Lebih Sehat".</li>
                         <li>Suloi, A. N. F. (2020). Snack Bars: Camilan Sehat Rendah Indeks Glikemik sebagai Alternatif Pencegahan Penderita Diabetes. <em>Jurnal Abdi (Sosial, Budaya dan Sains), 2</em>(1). <a href="https://journal.unhas.ac.id/index.php/kpiunhas/article/view/9202" target="_blank" rel="noopener">journal.unhas.ac.id</a>. Digunakan sebagai rujukan kacang tanah dan pisang sebagai pangan lokal berindeks glikemik rendah yang dapat diolah menjadi camilan sehat alternatif pencegahan diabetes, pada Tips Sehat Materi 4 "Pilih Camilan dan Bekal yang Lebih Sehat".</li>
                         <li>Muhimah, H., &amp; Farapti, F. (2023). Availability and Consumption Behavior of Snack Food with Nutritional Status in Elementary School. <em>Media Gizi Kesmas, 12</em>(1), 575–582. <a href="https://doi.org/10.20473/mgk.v12i1.2023.575-582" target="_blank" rel="noopener">doi.org/10.20473/mgk.v12i1.2023.575-582</a>. Digunakan sebagai rujukan temuan bahwa semakin tinggi kebiasaan membawa bekal makanan ke sekolah, semakin rendah kecenderungan anak untuk jajan sembarangan, serta rujukan peran pengaruh teman sebaya terhadap perilaku jajan anak di sekolah, pada Tips Sehat Materi 4 "Pilih Camilan dan Bekal yang Lebih Sehat".</li>
                         <li>Kementerian Kesehatan RI, Direktorat P2PTM. <em>Apakah itu Aktivitas Fisik?</em> [Infografis]. <a href="https://p2ptm.kemkes.go.id/infographic-p2ptm/kurang-aktivitas-fisik/apakah-itu-aktivitas-fisik" target="_blank" rel="noopener">p2ptm.kemkes.go.id</a>. Digunakan sebagai rujukan anjuran berjalan kaki setidaknya 10.000 langkah per hari dan memilih naik turun tangga sebagai contoh aktivitas fisik sehari-hari, pada Tips Sehat Materi 5 "Biasakan Aktif Bergerak".</li>
                         <li>Suparman, S. (2025). Analisis Dampak Keterlibatan Ekstrakurikuler Olahraga terhadap Aktivitas Fisik Harian Siswa Madrasah Ibtidaiyah. <em>Praktisi Nusantara, 1</em>(2), 1–10. <a href="https://doi.org/10.58218/praktisi.v1i2.1346" target="_blank" rel="noopener">doi.org/10.58218/praktisi.v1i2.1346</a>. Digunakan sebagai rujukan temuan bahwa keterlibatan dalam ekstrakurikuler olahraga meningkatkan aktivitas fisik harian siswa dan mengurangi waktu bermain gawai, pada Tips Sehat Materi 5 "Biasakan Aktif Bergerak".</li>
                         <li>Universitas Airlangga. (2025). <em>Screen-time dan Risiko Metabolik Remaja: Saat Gadget Mengancam Kesehatan Masa Depan</em>. <a href="https://unair.ac.id/screen-time-dan-risiko-metabolik-remaja/" target="_blank" rel="noopener">unair.ac.id</a>. Digunakan sebagai rujukan temuan penelitian pada remaja usia 12–18 tahun di Surabaya dan Sidoarjo mengenai kaitan durasi screen time dengan peningkatan risiko resistensi insulin, kelebihan berat badan/obesitas, sindrom metabolik, serta gangguan pola tidur, pada Tips Sehat Materi 6 "Kurangi Duduk dan Screen Time".</li>
-                        <li>Alodokter. (2023). <em>Duduk Terlalu Lama Bisa Pengaruhi Kesehatan dan Prestasi</em>. <a href="https://www.alodokter.com/duduk-terlalu-lama-bisa-pengaruhi-kesehatan-dan-prestasi" target="_blank" rel="noopener">alodokter.com</a>. Digunakan sebagai rujukan anjuran berdiri atau bergerak sebentar setiap sekitar 30 menit sekali saat duduk dalam waktu lama, pada Tips Sehat Materi 6 "Kurangi Duduk dan Screen Time".</li>
+                        <li>Kementerian Kesehatan Republik Indonesia. (2026). <em>Panduan Edukasi Aktivitas Fisik bagi Tenaga Medis dan Tenaga Kesehatan</em>. Jakarta: Kementerian Kesehatan RI. <a href="https://kesprimkom.kemkes.go.id/assets/uploads/contents/others/Panduan_Edukasi_Aktivitas_Fisik.pdf" target="_blank" rel="noopener">kesprimkom.kemkes.go.id</a>. Digunakan sebagai rujukan anjuran bagi usia 10–17 tahun untuk tidak duduk (sedenter) lebih dari 2 jam dalam satu waktu, pada Materi 5 dan 6 serta Tips Sehat Materi 5 dan 6.</li>
                     </ol>
                     <p class="ref-note">Catatan: bagian ini dapat diperbarui dan ditambahkan sesuai kebutuhan penulisan, misalnya jika ada jurnal atau data lokal tambahan yang ingin dicantumkan.</p>
                 </div>
@@ -1502,8 +1165,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
     <script src="firebase-config.js"></script>
-    <script src="javascript.js?v=20260908l"></script>
+    <script src="javascript.js?v=20261221q"></script>
     <script src="sfx.js?v=20260828"></script>
+    <script src="video-perkenalan.js?v=20261221b"></script>
     <script>
         (function () {
             var svg = document.getElementById('authSceneSvg');
