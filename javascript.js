@@ -747,10 +747,7 @@ let tdeeTersimpan = null; // dipakai untuk tahap hitung batas gula selanjutnya
 let batasGulaWho = null;
 let batasGulaTarget = null;
 function tampilkanProgress(stepAktif) {
-    if (stepAktif === 1) {
-        kalkulatorProgress.classList.add('hidden');
-        return;
-    }
+    if (!kalkulatorProgress) return;
     kalkulatorProgress.classList.remove('hidden');
     progressSteps.forEach(el => {
         const stepEl = parseInt(el.dataset.progress, 10);
@@ -3884,8 +3881,11 @@ window.addEventListener('popstate', () => {
         const tersimpan = localStorage.getItem(KUNCI);
         if (URUTAN.indexOf(tersimpan) !== -1) papan.dataset.motif = tersimpan;
     } catch (e) { /* penyimpanan dimatikan: pakai motif awal */ }
+    // Kartu depan materi & tips mengikuti motif papan
+    document.documentElement.dataset.motifKartu = papan.dataset.motif;
     tombol.addEventListener('click', () => {
         papan.dataset.motif = URUTAN[(URUTAN.indexOf(papan.dataset.motif) + 1) % URUTAN.length];
+        document.documentElement.dataset.motifKartu = papan.dataset.motif;
         try { localStorage.setItem(KUNCI, papan.dataset.motif); } catch (e) { /* abaikan */ }
     });
 })();
@@ -3908,3 +3908,18 @@ window.addEventListener('popstate', () => {
         try { localStorage.setItem(KUNCI, papan.dataset.latar); } catch (e) { /* abaikan */ }
     });
 })();
+
+// ===== Notif panel selalu di tengah layar =====
+// Dipindah langsung ke <body> supaya posisinya mengikuti layar, bukan halaman yang sedang di-scroll.
+document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
+    document.body.appendChild(overlay);
+    let terbuka = false;
+    new MutationObserver(() => {
+        const kini = !overlay.classList.contains('hidden');
+        if (kini && !terbuka) {
+            overlay.scrollTop = 0;
+            overlay.querySelector('.panel-event').scrollTop = 0;
+        }
+        terbuka = kini;
+    }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+});
