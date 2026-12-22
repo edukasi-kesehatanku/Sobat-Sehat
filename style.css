@@ -3380,3 +3380,23 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
 @media (max-width: 560px) {
   .papan-tile .papan-tile-icon { width: 1.5rem; height: 1.5rem; font-size: 0.95rem; }
 }
+/* Mode gelap: panel Pet & Absen dibuat lebih terang, bertepi jelas, dan berpendar supaya timbul */
+[data-theme="dark"] .game-absen-panel .pet-card {
+  background: linear-gradient(160deg, #54431a 0%, #4f2f3c 100%);
+  border-color: #f0c34a;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 0 #8a6a1c, 0 14px 26px rgba(0,0,0,0.55), 0 0 22px rgba(240,195,74,0.28);
+}
+[data-theme="dark"] .game-absen-panel .absen-card {
+  background: linear-gradient(160deg, #1f4a35 0%, #263a4c 100%);
+  border-color: #45d68b;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 0 #1f7a4b, 0 14px 26px rgba(0,0,0,0.55), 0 0 22px rgba(69,214,139,0.26);
+}
+[data-theme="dark"] .game-absen-panel :is(.pet-progress-text, .pet-desc, .absen-desc, .absen-streak-label) { color: #d5dee7; }
+[data-theme="dark"] .game-absen-panel :is(.pet-progress-track, .absen-tabung-track) { background: rgba(0,0,0,0.4); }
+/* Mode gelap: semua tulisan di panel Pet & Absen dibuat terang */
+[data-theme="dark"] .game-absen-panel .pet-card .pet-nama { color: #ffdc6b; }
+[data-theme="dark"] .game-absen-panel :is(.pet-progress-text, .pet-desc, .absen-desc, .absen-streak-label) { color: #ffffff; opacity: 1; }
+[data-theme="dark"] .game-absen-panel .absen-card :is(.absen-title, .absen-streak-nilai, .absen-tabung-label, .notif-absen-status) { color: #7dffb8; opacity: 1; }
+[data-theme="dark"] .game-absen-panel .btn-absen:disabled { opacity: 1; background: #2fbf74; color: #ffffff; }
+/* Mode gelap: teks abu-abu di panel Pet & Absen jadi putih bersih dan agak tebal */
+[data-theme="dark"] .game-absen-panel :is(.pet-progress-text, .pet-desc, .absen-desc, .absen-streak-label) { color: #ffffff !important; -webkit-text-fill-color: #ffffff; opacity: 1 !important; filter: none; font-weight: 600; }
