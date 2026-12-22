@@ -1731,6 +1731,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         perbaruiTampilanPet();
         if (typeof window.refreshSkorDanAbsen === 'function') window.refreshSkorDanAbsen();
         perbaruiTampilanNotifikasiAbsen();
+        if (typeof window.sobatSehatSegarkanProgres === 'function') window.sobatSehatSegarkanProgres();
     };
     // Skor Tertinggi = rekor poin biasa (poinSehat) tertinggi yang PERNAH dicapai
     // akun ini. Cuma berubah kalau poin biasa saat ini melampaui rekor sebelumnya;
@@ -1823,7 +1824,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Berapa lama aktivitas fisik yang sebaiknya dijadikan bagian rutinitas harian?', opsi: ['Minimal 60 menit per hari', 'Minimal 5 menit per minggu', 'Tidak perlu dijadwalkan sama sekali'], benar: 0, penjelasan: 'Aktivitas fisik membantu sel-sel tubuh lebih peka terhadap insulin, jadi sebaiknya dijadikan bagian rutinitas minimal 60 menit per hari, bukan sekadar kalau sempat.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa penting mengurangi waktu duduk terlalu lama dan waktu layar?', opsi: ['Supaya tubuh tetap aktif bergerak dan tidak terus-menerus ngemil tanpa sadar', 'Supaya mata menjadi lebih cepat lelah', 'Supaya waktu belajar jadi lebih singkat'], benar: 0, penjelasan: 'Duduk terlalu lama dan waktu layar berlebihan, apalagi sambil ngemil terus-menerus tanpa disadari, sebaiknya dikurangi dengan menyelingi berdiri atau jalan sebentar dan tidak duduk lebih dari 2 jam sekaligus.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa kita perlu tetap kritis terhadap tren makanan/minuman manis yang viral di media sosial?', opsi: ['Karena konten di media sosial dirancang terlihat menarik, bukan berarti otomatis sehat', 'Karena semua makanan yang viral pasti sehat', 'Karena media sosial selalu memberi informasi gizi yang lengkap'], benar: 0, penjelasan: 'Konten di media sosial dirancang supaya terlihat menarik, bukan berarti otomatis sehat, jadi penting untuk cek dulu kandungan gizinya sebelum ikut tren yang viral.' },
-        { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kenapa kebiasaan hidup sehat pada materi ini digambarkan seperti jaring laba-laba?', opsi: ['Karena satu kebiasaan bisa memperkuat kebiasaan lainnya, dan sebaliknya', 'Karena kebiasaan-kebiasaan itu tidak saling berhubungan', 'Karena jaring laba-laba tidak ada hubungannya dengan kesehatan'], benar: 0, penjelasan: 'Kebiasaan-kebiasaan sehat ini saling berkaitan seperti jaring laba-laba. Makin banyak kebiasaan yang saling terhubung, makin kuat menahan risiko DMT2.' },
+        { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Kebiasaan hidup sehat sering diibaratkan seperti jaring laba-laba. Kenapa?', opsi: ['Karena satu kebiasaan bisa memperkuat kebiasaan lainnya, dan sebaliknya', 'Karena kebiasaan-kebiasaan itu tidak saling berhubungan', 'Karena jaring laba-laba tidak ada hubungannya dengan kesehatan'], benar: 0, penjelasan: 'Kebiasaan-kebiasaan sehat ini saling berkaitan seperti jaring laba-laba. Makin banyak kebiasaan yang saling terhubung, makin kuat menahan risiko DMT2.' },
         { topik: 'Membangun Kebiasaan Hidup Sehat Sejak Remaja', pertanyaan: 'Apa yang lebih penting dalam membangun kebiasaan hidup sehat, kesempurnaan atau konsistensi?', opsi: ['Konsistensi dalam jangka panjang', 'Kesempurnaan sejak hari pertama', 'Melakukannya secara ekstrem dalam waktu singkat'], benar: 0, penjelasan: 'Kebiasaan sehat itu bukan soal sempurna atau ekstrem, tapi soal konsisten dijalani dalam jangka panjang, dimulai dari perubahan kecil yang bisa bertahan lama.' },
         // ===== Tips Sehat Materi 1: Pilih Minuman yang Lebih Sehat =====
         { topik: 'Pilih Minuman yang Lebih Sehat', pertanyaan: 'Apa minuman yang paling aman diminum setiap hari?', opsi: ['Air putih', 'Minuman bersoda', 'Teh manis kemasan'], benar: 0, penjelasan: 'Air putih tidak mengandung gula maupun kalori tambahan, jadi paling aman diminum setiap hari.' },
@@ -1890,7 +1891,16 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Selain main HP, kegiatan apa lagi yang termasuk kategori waktu layar?', opsi: ['Menonton TV', 'Membaca buku cetak', 'Berjalan kaki di taman'], benar: 0, penjelasan: 'WHO menyebut menonton televisi sebagai salah satu contoh utama perilaku sedentari yang perlu dibatasi.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Bagaimana cara mengisi waktu luang dengan lebih sehat selain duduk main HP?', opsi: ['Ganti dengan bersepeda santai, jalan jalan, atau olahraga ringan', 'Menambah durasi main HP di waktu luang', 'Tidur seharian penuh saat waktu luang'], benar: 0, penjelasan: 'Waktu luang sebenarnya kesempatan bagus untuk menambah aktivitas fisik harianmu, misalnya bersepeda santai atau olahraga ringan.' },
         { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Kenapa mengajak teman bisa membantu mengurangi kebiasaan duduk dan screen time?', opsi: ['Karena kegiatan bergerak jadi lebih mudah dan menyenangkan dilakukan bersama', 'Karena teman akan menyuruh kita berhenti bermain HP selamanya', 'Karena mengajak teman tidak ada pengaruhnya sama sekali'], benar: 0, penjelasan: 'Ajakan sederhana seperti mengajak main di luar bisa jadi langkah kecil yang efektif untuk saling membantu mengurangi waktu duduk dan screen time bersama.' },
-        { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Apa inti pesan dari materi mengurangi duduk dan screen time?', opsi: ['Bukan berhenti total, tapi menyeimbangkan waktu layar dengan aktivitas fisik', 'Harus berhenti main HP dan nonton TV selamanya', 'Duduk lama tidak berpengaruh apapun pada kesehatan'], benar: 0, penjelasan: 'Mengurangi duduk dan screen time bukan berarti harus berhenti total, yang penting adalah menjaga keseimbangan dengan aktivitas fisik setiap hari.' }
+        { topik: 'Kurangi Duduk dan Screen Time', pertanyaan: 'Apa inti pesan dari materi mengurangi duduk dan screen time?', opsi: ['Bukan berhenti total, tapi menyeimbangkan waktu layar dengan aktivitas fisik', 'Harus berhenti main HP dan nonton TV selamanya', 'Duduk lama tidak berpengaruh apapun pada kesehatan'], benar: 0, penjelasan: 'Mengurangi duduk dan screen time bukan berarti harus berhenti total, yang penting adalah menjaga keseimbangan dengan aktivitas fisik setiap hari.' },
+        // ===== Latihan Penerapan (soal skenario, di luar materi) =====
+        { topik: 'Latihan Penerapan', pertanyaan: 'Rani minum 2 gelas teh manis. Tiap gelas ditambah 2 sendok teh gula pasir (1 sendok teh sekitar 4 gram). Berapa gram gula yang dia tambahkan?', opsi: ['8 gram', '16 gram', '32 gram'], benar: 1, penjelasan: '2 gelas × 2 sendok teh × 4 gram = 16 gram gula, belum termasuk gula dari makanan lain.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Label minuman bertuliskan gula 9 gram per sajian dan 2 sajian per botol. Kalau satu botol dihabiskan, berapa gram gulanya?', opsi: ['9 gram', '18 gram', '11 gram'], benar: 1, penjelasan: 'Gula per sajian dikali jumlah sajian: 9 × 2 = 18 gram.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Minuman A (200 ml) gulanya 8 gram, minuman B (200 ml) gulanya 4 gram. Mana yang lebih baik dipilih?', opsi: ['Minuman A', 'Minuman B', 'Sama saja'], benar: 1, penjelasan: 'Takaran sajinya sama, jadi yang gulanya lebih rendah (B) lebih baik.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Sinta main HP sambil duduk dan sudah hampir 2 jam. Apa yang sebaiknya dia lakukan?', opsi: ['Lanjut duduk sampai gamenya selesai', 'Berdiri, regangkan tubuh, dan bergerak sebentar', 'Pindah rebahan sambil nonton TV'], benar: 1, penjelasan: 'Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Dimas ingin camilan saat istirahat sekolah. Mana pilihan yang paling baik?', opsi: ['Buah utuh', 'Donat cokelat', 'Permen'], benar: 0, penjelasan: 'Buah utuh masih punya serat, jadi gulanya diserap lebih pelan.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Temanmu mengajak beli boba setiap hari sepulang sekolah. Respons yang paling tepat?', opsi: ['Ikut setiap hari, asal bareng-bareng', 'Boleh sesekali, tapi bukan tiap hari, dan air putih tetap jadi minuman utama', 'Tidak boleh minum manis seumur hidup'], benar: 1, penjelasan: 'Minuman manis boleh sesekali, asal tidak jadi kebiasaan harian.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Pagi jalan kaki cepat 20 menit, siang main basket 20 menit, sore bersepeda 20 menit. Apakah target 60 menit sehari tercapai?', opsi: ['Tercapai, karena aktivitas boleh dicicil', 'Belum, harus sekaligus 60 menit', 'Belum, hanya olahraga berat yang dihitung'], benar: 0, penjelasan: '20 + 20 + 20 = 60 menit. Aktivitas fisik boleh dicicil sepanjang hari.' },
+        { topik: 'Latihan Penerapan', pertanyaan: 'Label: gula 5 gram per sajian, 5 sajian per kemasan. Kalau satu kemasan dihabiskan, berapa persen dari batas gula 50 gram per hari?', opsi: ['10%', '50%', '100%'], benar: 1, penjelasan: '5 × 5 = 25 gram, yaitu setengah (50%) dari batas 50 gram per hari.' }
     ];
     let kuisBagIndeks = [];
     // Mengacak urutan pilihan jawaban tiap soal ditampilkan, supaya posisi
@@ -2453,6 +2463,14 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         mainkanSfxNotifPoin();
         tampilkanToast(pesan);
     }
+    // Dipanggil dari kuis kilat & misi di halaman materi (lihat bagian
+    // "Progres Belajar" di akhir file) supaya belajar menambah Poin Sehat.
+    window.sobatSehatTambahPoin = function (jumlah, pesan) {
+        poinSehat = Math.max(0, poinSehat + jumlah);
+        perbaruiTampilanSkor();
+        tampilkanToastPoin(pesan || `+${jumlah} Poin Sehat!`);
+    };
+    window.sobatSehatSinkronProgres = jadwalkanSinkronProgresGame;
     // ===== Kocok dadu — SATU kurva gerak kontinu, SFX dijadwal dari kurva yang sama =====
     // Percobaan sebelumnya masih "patah-patah": dadu digerakkan lewat
     // BEBERAPA transisi CSS yang disambung-sambung (satu transisi per tik).
@@ -2772,7 +2790,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         if (dapatBonusStreak) {
             teksVerdict += ` 🔥 Bonus ${STREAK_KUIS_TARGET}x Benar Berturut-turut: +${BONUS_STREAK_KUIS_POIN} Poin Sehat!`;
         }
-        elEventFeedback.innerHTML = `<strong class="game-feedback-verdict">${teksVerdict}</strong> <span class="game-feedback-penjelasan">${escapeHtml(tile.penjelasan)}</span>`;
+        elEventFeedback.innerHTML = `<strong class="game-feedback-verdict">${teksVerdict}</strong> <span class="game-feedback-penjelasan">${escapeHtml(tile.penjelasan)}</span> <span class="game-feedback-sumber">${tile.topik === 'Latihan Penerapan' ? '📝 Latihan penerapan (di luar materi)' : '📖 Dari materi: ' + escapeHtml(tile.topik || '')}</span>`;
         elEventFeedback.className = `game-feedback ${benar ? 'feedback-benar' : 'feedback-salah'}`;
         elEventFeedback.classList.remove('hidden');
         tampilkanToastPoin(benar ? '✅ +10 Poin Sehat!' : '❌ -5 Poin Sehat');
@@ -2882,7 +2900,8 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             skorTertinggi: Number(localStorage.getItem(kunciAkunAktif(KUNCI_SKOR_TERTINGGI))) || 0,
             absenTerakhir: localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_TERAKHIR)),
             absenStreak: ambilStreakSaatIni(),
-            absenStreakRekor: Number(localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_STREAK_REKOR))) || 0
+            absenStreakRekor: Number(localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_STREAK_REKOR))) || 0,
+            progresBelajar: localStorage.getItem(kunciAkunAktif('sobatSehatProgresBelajar')) || null
         };
     }
     function jadwalkanSinkronProgresGame() {
@@ -2943,6 +2962,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             if (d.absenTerakhir) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_TERAKHIR), d.absenTerakhir);
             if (d.absenStreak !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK), String(d.absenStreak));
             if (d.absenStreakRekor !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK_REKOR), String(d.absenStreakRekor));
+            if (d.progresBelajar && typeof window.sobatSehatGabungProgres === 'function') window.sobatSehatGabungProgres(email, d.progresBelajar);
         }).catch(err => {
             console.warn('Gagal menarik progres game dari Firestore (cek Firestore Security Rules untuk koleksi "progresGame"):', err);
             // Peringatan kecil di layar (bukan cuma di console) supaya kelihatan
@@ -3549,3 +3569,236 @@ window.addEventListener('popstate', () => {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 
+
+// ===== Progres Belajar: kuis kilat, misi "Coba Hari Ini", kotak progres =====
+// Kuis kilat di akhir tiap materi/tips memberi Poin Sehat (sama dengan poin
+// di game). Poin hanya diberi SEKALI per kuis. Progres disimpan per akun di
+// localStorage dan ikut disinkronkan ke Firestore lewat progresGame.
+(function () {
+    const BASE = 'sobatSehatProgresBelajar';
+    const KELOMPOK = {
+        materi: { nama: 'Materi Edukasi', ids: ['materiDiabetesTipe2', 'materiMengenalGula', 'materiGulaKesehatan', 'materiBatasGulaLabel', 'materiAktivitasFisikDMT2', 'materiKebiasaanRemaja'] },
+        tips: { nama: 'Tips Sehat', ids: ['tipsMenuSehat', 'tipsCekLabel', 'tipsBatasiGula', 'tipsCamilanBekalSehat', 'tipsAktifBergerak', 'tipsKurangiScreenTime'] }
+    };
+    const PETA_MATERI = {
+        'kenali-diabetes-melitus-tipe-2': 'materiDiabetesTipe2', 'mengenal-gula': 'materiMengenalGula',
+        'gula-dan-kesehatan': 'materiGulaKesehatan', 'batas-gula-label': 'materiBatasGulaLabel',
+        'aktivitas-fisik-dmt2': 'materiAktivitasFisikDMT2', 'kebiasaan-makan-remaja': 'materiKebiasaanRemaja'
+    };
+    const PETA_TIPS = {
+        'menu-sehat': 'tipsMenuSehat', 'cek-label': 'tipsCekLabel', 'batasi-gula': 'tipsBatasiGula',
+        'camilan-bekal-sehat': 'tipsCamilanBekalSehat', 'aktif-bergerak': 'tipsAktifBergerak', 'kurangi-screen-time': 'tipsKurangiScreenTime'
+    };
+    const MISI = [
+        ['materiDiabetesTipe2', 'btnChallengeMateriDiabetes'], ['materiMengenalGula', 'btnChallengeMateriMengenal'],
+        ['materiGulaKesehatan', 'btnChallengeMateriKesehatan'], ['materiBatasGulaLabel', 'btnChallengeMateriGula'],
+        ['materiAktivitasFisikDMT2', 'btnChallengeAktivitasFisik'], ['materiKebiasaanRemaja', 'btnChallengeMateriRemaja']
+    ];
+    const POIN_BENAR_PERTAMA = 20, POIN_BENAR_ULANG = 10, POIN_BONUS_KELOMPOK = 30, POIN_MISI = 10;
+
+    function kunci(email) {
+        const e = email || ((typeof emailAktif !== 'undefined' && emailAktif) ? emailAktif : 'tamu');
+        return `${BASE}_${e}`;
+    }
+    function muat(email) {
+        try {
+            const d = JSON.parse(localStorage.getItem(kunci(email)));
+            if (d && typeof d === 'object') return { kuis: d.kuis || {}, misi: d.misi || {}, bonus: d.bonus || {} };
+        } catch (err) { /* data rusak: mulai baru */ }
+        return { kuis: {}, misi: {}, bonus: {} };
+    }
+    function simpan(d) {
+        try { localStorage.setItem(kunci(), JSON.stringify(d)); } catch (err) { /* penyimpanan penuh/dimatikan */ }
+        if (typeof window.sobatSehatSinkronProgres === 'function') window.sobatSehatSinkronProgres();
+    }
+    function selesai(d, id) { return !!(d.kuis[id] && d.kuis[id].poin > 0); }
+    function beriPoin(n, pesan) {
+        if (typeof window.sobatSehatTambahPoin === 'function' && typeof emailAktif !== 'undefined' && emailAktif) {
+            window.sobatSehatTambahPoin(n, pesan);
+        }
+    }
+    // Gabungkan progres dari cloud dengan yang ada di HP ini (ambil yang lebih maju).
+    window.sobatSehatGabungProgres = function (email, teksRemote) {
+        let r;
+        try { r = JSON.parse(teksRemote); } catch (err) { return; }
+        if (!r || typeof r !== 'object') return;
+        const l = muat(email);
+        Object.keys(r.kuis || {}).forEach(id => {
+            const a = l.kuis[id], b = r.kuis[id];
+            if (!a) { l.kuis[id] = b; return; }
+            if ((b.poin || 0) > (a.poin || 0)) l.kuis[id] = b;
+            else if (!(a.poin > 0) && (b.salah || 0) > (a.salah || 0)) l.kuis[id] = b;
+        });
+        Object.keys(r.misi || {}).forEach(id => {
+            const a = l.misi[id], b = r.misi[id];
+            if (!a || (b.selesai && !a.selesai)) l.misi[id] = b;
+        });
+        Object.keys(r.bonus || {}).forEach(k => { if (r.bonus[k]) l.bonus[k] = true; });
+        try { localStorage.setItem(kunci(email), JSON.stringify(l)); } catch (err) { /* abaikan */ }
+    };
+
+    // ----- Kuis kilat -----
+    function acak(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const k = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[k]] = [arr[k], arr[i]];
+        }
+        return arr;
+    }
+    function teksFeedback(el, teks) {
+        const f = el.querySelector('.kuis-kilat-feedback');
+        f.textContent = teks;
+        f.classList.remove('hidden');
+    }
+    function cekBonus(d) {
+        Object.keys(KELOMPOK).forEach(k => {
+            const g = KELOMPOK[k];
+            if (!d.bonus[k] && g.ids.every(id => selesai(d, id))) {
+                d.bonus[k] = true;
+                setTimeout(() => beriPoin(POIN_BONUS_KELOMPOK, `🏆 Semua ${g.nama} selesai! +${POIN_BONUS_KELOMPOK} Poin Sehat`), 1600);
+            }
+        });
+    }
+    function jawab(el, btn) {
+        const id = el.dataset.kuis;
+        const d = muat();
+        const e = d.kuis[id] || { poin: 0, salah: 0 };
+        if (e.poin > 0) return;
+        if (btn.dataset.benar === '1') {
+            const poin = (e.salah || 0) === 0 ? POIN_BENAR_PERTAMA : POIN_BENAR_ULANG;
+            d.kuis[id] = { poin, salah: e.salah || 0 };
+            btn.classList.add('opsi-benar');
+            el.querySelectorAll('.kuis-kilat-btn').forEach(b => { b.disabled = true; });
+            teksFeedback(el, `✅ Benar! ${el.dataset.penjelasan} (+${poin} Poin Sehat)`);
+            cekBonus(d);
+            simpan(d);
+            beriPoin(poin, `✅ +${poin} Poin Sehat dari belajar!`);
+            segarkan();
+        } else {
+            e.salah = (e.salah || 0) + 1;
+            d.kuis[id] = e;
+            simpan(d);
+            btn.classList.add('opsi-salah');
+            btn.disabled = true;
+            teksFeedback(el, `❌ Belum tepat. 💡 Baca lagi bagian “${el.dataset.petunjuk}”, lalu coba lagi.`);
+        }
+    }
+    function renderKuis(el, d) {
+        const e = d.kuis[el.dataset.kuis];
+        const tombol = el.querySelectorAll('.kuis-kilat-btn');
+        const f = el.querySelector('.kuis-kilat-feedback');
+        if (e && e.poin > 0) {
+            tombol.forEach(b => { b.disabled = true; b.classList.toggle('opsi-benar', b.dataset.benar === '1'); b.classList.remove('opsi-salah'); });
+            teksFeedback(el, `✅ Sudah selesai. ${el.dataset.penjelasan} (+${e.poin} Poin Sehat)`);
+        } else if (f && !f.classList.contains('hidden') && f.textContent.indexOf('Sudah selesai') === 0) {
+            // ganti akun: kuis ini belum selesai di akun yang baru
+            tombol.forEach(b => { b.disabled = false; b.classList.remove('opsi-benar', 'opsi-salah'); });
+            f.classList.add('hidden');
+        }
+    }
+
+    // ----- Misi "Coba Hari Ini" -----
+    function hariIni() {
+        const t = new Date();
+        return `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+    }
+    function renderMisi(d) {
+        MISI.forEach(([sid, btnId]) => {
+            const btn = document.getElementById(btnId);
+            if (!btn) return;
+            const card = btn.closest('.challenge-card');
+            const fb = card ? card.querySelector('.challenge-feedback') : null;
+            if (!card || !fb) return;
+            let lapor = card.querySelector('.misi-lapor');
+            const m = d.misi[sid];
+            if (!m) {
+                if (lapor) lapor.remove();
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = '✅ Misi diterima';
+            fb.classList.remove('hidden');
+            if (!lapor) {
+                lapor = document.createElement('div');
+                lapor.className = 'misi-lapor';
+                card.appendChild(lapor);
+            }
+            if (m.selesai) {
+                lapor.innerHTML = `<p class="misi-lapor-catatan">🏅 Misi selesai! +${POIN_MISI} Poin Sehat sudah kamu dapat.</p>`;
+            } else if (m.tgl === hariIni()) {
+                lapor.innerHTML = '<p class="misi-lapor-catatan">🌙 Kembali besok, lalu laporkan apakah kamu sudah melakukannya.</p>';
+            } else {
+                lapor.innerHTML = `<button type="button" class="btn-lanjut misi-lapor-btn">✅ SUDAH KULAKUKAN (+${POIN_MISI} Poin)</button>`;
+                lapor.querySelector('button').addEventListener('click', () => {
+                    const data = muat();
+                    if (!data.misi[sid] || data.misi[sid].selesai) return;
+                    data.misi[sid].selesai = true;
+                    simpan(data);
+                    beriPoin(POIN_MISI, `🏅 Misi selesai! +${POIN_MISI} Poin Sehat`);
+                    renderMisi(data);
+                });
+            }
+        });
+    }
+
+    // ----- Kotak progres & lencana pada kartu menu -----
+    function tandai(card, kelas, id, d) {
+        let b = card.querySelector('.' + kelas);
+        const ok = id && selesai(d, id);
+        if (ok && !b) {
+            b = document.createElement('span');
+            b.className = kelas;
+            b.textContent = '✅ Selesai';
+            card.appendChild(b);
+        } else if (!ok && b) {
+            b.remove();
+        }
+    }
+    function renderProgres(d) {
+        document.querySelectorAll('.progres-belajar').forEach(box => {
+            const k = box.dataset.kelompok;
+            const ids = k === 'semua' ? KELOMPOK.materi.ids.concat(KELOMPOK.tips.ids) : (KELOMPOK[k] || { ids: [] }).ids;
+            const total = ids.length;
+            if (!total) return;
+            const n = ids.filter(id => selesai(d, id)).length;
+            const judul = k === 'semua' ? '📈 Progres Belajarmu' : `📈 Progres ${KELOMPOK[k].nama}`;
+            let catatan;
+            if (k === 'semua') {
+                catatan = n === total ? '🎉 Hebat! Semua materi sudah selesai.' : 'Jawab kuis kilat di tiap materi untuk dapat Poin Sehat di game.';
+            } else {
+                catatan = d.bonus[k] ? '🏆 Bonus selesai semuanya sudah kamu dapat!' : `Selesaikan semuanya untuk bonus +${POIN_BONUS_KELOMPOK} Poin Sehat.`;
+            }
+            box.innerHTML = `<div class="progres-teks"><span>${judul}</span><span>${n} dari ${total}</span></div>` +
+                `<div class="progres-bar" role="progressbar" aria-label="${judul}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${n}"><div class="progres-isi" style="width:${Math.round(n / total * 100)}%"></div></div>` +
+                `<p class="progres-catatan">${catatan}</p>`;
+        });
+        document.querySelectorAll('.materi-card[data-materi]').forEach(c => tandai(c, 'materi-card-selesai', PETA_MATERI[c.dataset.materi], d));
+        document.querySelectorAll('.tips-card[data-tip]').forEach(c => tandai(c, 'tips-card-selesai', PETA_TIPS[c.dataset.tip], d));
+    }
+
+    function segarkan() {
+        const d = muat();
+        renderProgres(d);
+        document.querySelectorAll('.kuis-kilat').forEach(el => renderKuis(el, d));
+        renderMisi(d);
+    }
+    window.sobatSehatSegarkanProgres = segarkan;
+
+    document.querySelectorAll('.kuis-kilat').forEach(el => {
+        const opsi = el.querySelector('.kuis-kilat-opsi');
+        acak(Array.from(opsi.children)).forEach(b => opsi.appendChild(b));
+        opsi.querySelectorAll('.kuis-kilat-btn').forEach(btn => btn.addEventListener('click', () => jawab(el, btn)));
+    });
+    MISI.forEach(([sid, btnId]) => {
+        const btn = document.getElementById(btnId);
+        if (!btn) return;
+        btn.addEventListener('click', () => {
+            const d = muat();
+            if (d.misi[sid]) return;
+            d.misi[sid] = { tgl: hariIni(), selesai: false };
+            simpan(d);
+            renderMisi(d);
+        });
+    });
+    segarkan();
+})();

@@ -1,12 +1,13 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Sobat Sehat — Edukasi Pencegahan Diabetes Remaja</title>
+<!DOCTYPE html> <html lang="id"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Sobat Sehat — Edukasi Pencegahan Diabetes Remaja</title>
 <meta name="description" content="Sobat Sehat — media edukasi interaktif pencegahan diabetes untuk remaja, lengkap dengan game, kalkulator sehat, dan materi edukasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222b">
 <link rel="stylesheet" href="video-perkenalan.css?v=20261221g">
 <!-- Favicon inline (data URI) — biar browser nggak otomatis minta /favicon.ico
      dan gagal 404. Nggak perlu file gambar terpisah. -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%B2%3C/text%3E%3C/svg%3E">
 </head> <body>
+<a href="#kontenUtama" class="skip-link" onclick="event.preventDefault();document.getElementById('kontenUtama').focus();">Lewati ke konten utama</a>
     <script>
     // Terapkan tema secepat mungkin (sebelum javascript.js dimuat di bawah)
     // supaya tidak ada kedipan latar putih sesaat sebelum berubah gelap.
@@ -177,7 +178,7 @@
                 <button class="nav-item" data-target="tips">Tips Sehat</button> <button class="nav-item" data-target="tentang">Tentang Website</button>
                 <button class="nav-item" data-target="referensi">Referensi</button> </nav> </aside>
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
-        <div class="main">
+        <div class="main" id="kontenUtama" tabindex="-1">
             <div class="topbar"> <button id="btnMenuToggle" class="btn-menu-toggle" aria-label="Buka menu"> <span></span><span></span><span></span> </button> <span id="topbarUser"></span>
                 <button type="button" id="topbarPet" class="topbar-pet hidden" data-target="game" title="Pet belajarmu — ketuk untuk main Game" aria-label="Pet belajarmu"> <span id="topbarPetEmoji">🥚</span> <span id="topbarPetNama">Telur Phoenix</span> </button>
                 <button id="btnLogout" class="btn-logout">Logout</button> </div>
@@ -193,12 +194,13 @@
                 <div class="dash-video-block"> <h2 class="materi-section-title">🎬 Kenalan Dulu, Yuk!</h2>
                     <p class="materi-intro-text">Tonton video perkenalan pengembang dan website Sobat Sehat.</p>
                     <div class="dash-video-frame">
-                        <video id="videoPerkenalan" controls playsinline preload="metadata" poster="video-poster.jpg">
+                        <video id="videoPerkenalan" aria-label="Video perkenalan pengembang dan website Sobat Sehat" controls playsinline preload="metadata" poster="video-poster.jpg">
                             <source src="video-perkenalan.mp4" type="video/mp4">
                         </video>
                         <button type="button" id="btnPlayVideo" class="dash-video-play" aria-label="Putar video perkenalan">▶</button>
                     </div>
                     <p id="videoError" class="dash-video-error hidden">Video belum bisa dimuat. Pastikan file video-perkenalan.mp4 sudah diupload.</p> </div>
+                <div class="progres-belajar progres-dashboard" data-kelompok="semua"></div>
                 <div class="detail-block dash-feature-block"> <h2 class="materi-section-title">Apa yang Bisa Kamu Lakukan?</h2>
                     <p class="materi-intro-text" style="margin-bottom:20px;">Gunakan berbagai fitur di website ini untuk belajar, memahami, dan menerapkan informasi tentang gula dalam kehidupan sehari-hari.</p>
                     <div class="dash-feature-grid">
@@ -290,7 +292,7 @@
                 <div class="panel-event-overlay hidden" id="panelNamaPetOverlay"> <div class="panel-event panel-aturan panel-nama-pet"> <div class="panel-event-icon">✏️</div>
                         <h3 class="panel-event-judul" id="namaPetJudul">Beri Nama Pet-mu</h3>
                         <p class="panel-event-teks" id="namaPetInfoTeks">Nama ini akan dipakai di semua level evolusi pet-mu (misalnya "Telur Kobo", "Kobo Mungil", dst). <strong>Nama hanya bisa ditentukan satu kali untuk akun ini</strong>, jadi pilih baik-baik ya!</p>
-                        <div id="formNamaPetBaru"> <input type="text" class="input-nama-pet" id="inputNamaPetModal" maxlength="16" placeholder="Contoh: Kobo" autocomplete="off">
+                        <div id="formNamaPetBaru"> <input type="text" class="input-nama-pet" id="inputNamaPetModal" aria-label="Nama hewan peliharaan" maxlength="16" placeholder="Contoh: Kobo" autocomplete="off">
                             <p class="nama-pet-peringatan hidden" id="namaPetPeringatan">Nama tidak boleh kosong.</p> </div>
                         <div class="nama-pet-aksi" id="namaPetAksi"> <button type="button" class="btn-lanjut-event" id="btnSimpanNamaPet">Simpan Nama</button>
                             <button type="button" class="btn-lanjut-event btn-secondary-event" id="btnTutupNamaPet">Batal</button> </div>
@@ -317,7 +319,8 @@
                         <p class="materi-hero-desc">Pelajari berbagai hal tentang gula, makanan dan minuman, kesehatan tubuh, serta kebiasaan sehari-hari melalui materi yang sederhana dan mudah dipahami.</p>
                     </div> <div class="materi-hero-icons" aria-hidden="true"> <span>📚</span><span>🍬</span><span>🥤</span><span>🍎</span> <span>🦷</span><span>❤️</span><span>⚡</span><span>🎒</span> </div>
                 </div>
-                <div id="materiDaftar">
+                <div class="progres-belajar" data-kelompok="materi"></div>
+        <div id="materiDaftar">
                     <div class="materi-grid">
                         <button class="materi-card materi-card-c1" data-materi="kenali-diabetes-melitus-tipe-2"> <span class="materi-card-icon">🩺</span> <span class="materi-card-title">Kenali Diabetes Melitus Tipe 2</span>
                             <span class="materi-card-desc">Kenali apa itu Diabetes Melitus Tipe 2, kenapa bisa terjadi, dan kenapa remaja juga perlu peduli sejak sekarang.</span>
@@ -360,11 +363,11 @@
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🩺 Kenali Diabetes Melitus Tipe 2</h1>
                     <p class="detail-hero-subtitle">Yuk, kenalan dulu sama Diabetes Tipe 2 sebelum belajar mencegahnya.</p>
                     
-                    <div class="detail-hero-illustration"> <span>🩺</span><span>🍬</span><span>🩸</span><span>⏳</span><span>🧑‍🎓</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🩺</span><span>🍬</span><span>🩸</span><span>⏳</span><span>🧑‍🎓</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🤔 Apa Itu Diabetes Tipe 2?</h2>
 <p class="m1-inti">Gula di dalam darah terlalu tinggi, dan terjadi terus-menerus.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍚</span><span>Gula darah (glukosa) berasal dari makanan dan minuman</span></div><div class="mini-card"><span class="mini-card-icon">⚡</span><span>Glukosa adalah sumber tenaga tubuh</span></div><div class="mini-card"><span class="mini-card-icon">⚠️</span><span>Kalau menumpuk di darah, jadi masalah</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍚</span><span>Gula darah (glukosa) berasal dari makanan dan minuman</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚡</span><span>Glukosa adalah sumber tenaga tubuh</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚠️</span><span>Kalau menumpuk di darah, jadi masalah</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Nama lengkapnya Diabetes Melitus Tipe 2 (DMT2). Gula darah yang terlalu tinggi disebut <strong>hiperglikemia</strong>.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🔑 Kenapa Gula Bisa Menumpuk?</h2>
@@ -375,21 +378,21 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⏳ Apakah Bisa Sembuh?</h2>
 <p class="m1-inti">DMT2 berlangsung lama dan umumnya tidak bisa sembuh total. Tapi bisa dikendalikan dan dicegah!</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥗</span><span>Jaga pola makan</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Rajin bergerak</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Jaga berat badan</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥗</span><span>Jaga pola makan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏃</span><span>Rajin bergerak</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚖️</span><span>Jaga berat badan</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Penyakit yang berlangsung lama disebut <strong>kronis</strong>. Kalau dibiarkan, DMT2 bisa mengganggu mata, ginjal, jantung, dan saraf.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧒 Remaja Juga Bisa Kena</h2>
 <p class="m1-inti">Diabetes tipe 2 bukan cuma penyakit orang tua.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">📈</span><span>Kasus pada remaja naik 2–3 kali lipat dibanding sekitar 30 tahun lalu</span></div><div class="mini-card"><span class="mini-card-icon">🌍</span><span>Sekitar 41.600 kasus baru pada usia muda di dunia (2021)</span></div><div class="mini-card"><span class="mini-card-icon">🛋️</span><span>Salah satu penyebabnya: makan tinggi kalori dan kurang gerak</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📈</span><span>Kasus pada remaja naik 2–3 kali lipat dibanding sekitar 30 tahun lalu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🌍</span><span>Sekitar 41.600 kasus baru pada usia muda di dunia (2021)</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🛋️</span><span>Salah satu penyebabnya: makan tinggi kalori dan kurang gerak</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🌱 Mulai Cegah dari Sekarang</h2>
 <p class="m1-inti">Kebiasaanmu sekarang bisa terbawa sampai dewasa.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥤</span><span>Sering makan atau minum manis: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon">📱</span><span>Terlalu lama duduk: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon">✅</span><span>Makin cepat mulai hidup sehat, makin baik</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥤</span><span>Sering makan atau minum manis: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📱</span><span>Terlalu lama duduk: risiko naik</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">✅</span><span>Makin cepat mulai hidup sehat, makin baik</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Penelitian jangka panjang pada anak dan remaja menunjukkan kebiasaan ini berhubungan dengan risiko DMT2, bahkan sampai usia dewasa muda. Detailnya ada di halaman Referensi.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Pada DMT2, apa yang terjadi pada "pintu" sel tubuh?</p>
-<details><summary>Lihat jawaban</summary><p>🔒 Pintunya susah dibuka, jadi gula menumpuk di darah.</p></details>
+<div class="kuis-kilat" data-kuis="materiDiabetesTipe2" data-petunjuk="Kenapa Gula Bisa Menumpuk?" data-penjelasan="Pintunya susah dibuka, jadi gula menumpuk di darah."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Pintunya terbuka lebar, jadi semua gula masuk ke sel</button><button type="button" class="kuis-kilat-btn" data-benar="1">Pintunya susah dibuka, jadi gula menumpuk di darah</button><button type="button" class="kuis-kilat-btn" data-benar="0">Pintunya hilang, jadi tubuh berhenti membuat gula</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ceritakan ke satu temanmu, dengan bahasamu sendiri, apa itu resistensi insulin. Pakai analogi "kunci dan gembok" yang sudah kamu pelajari.</p>
@@ -417,7 +420,7 @@
 
                 <div class="detail-block"> <h2 class="detail-block-title">🔍 Gejala yang Perlu Diwaspadai</h2>
 <p class="m1-inti">Ingat 3P: sering pipis, sering haus, sering lapar.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚽</span><span><strong>Poliuria</strong>: sering buang air kecil, bahkan malam hari</span></div><div class="mini-card"><span class="mini-card-icon">🚰</span><span><strong>Polidipsia</strong>: sering haus walau sudah cukup minum</span></div><div class="mini-card"><span class="mini-card-icon">🍽️</span><span><strong>Polifagia</strong>: sering lapar atau banyak makan, tapi tetap lemas</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚽</span><span><strong>Poliuria</strong>: sering buang air kecil, bahkan malam hari</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚰</span><span><strong>Polidipsia</strong>: sering haus walau sudah cukup minum</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍽️</span><span><strong>Polifagia</strong>: sering lapar atau banyak makan, tapi tetap lemas</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🔄 Kenapa 3P Muncul Bersamaan?</h2>
 <p class="m1-inti">Gula menumpuk di darah, lalu tubuh bereaksi berantai.</p>
@@ -430,12 +433,12 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⚠️ Bahaya Kalau Dibiarkan</h2>
 <p class="m1-inti">Gula darah tinggi terus-menerus bisa merusak saraf dan pembuluh darah.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🦵</span><span><strong>Saraf</strong>: kesemutan, mati rasa, aliran darah tangan dan kaki terganggu</span></div><div class="mini-card"><span class="mini-card-icon">🩹</span><span><strong>Kaki</strong>: luka sulit sembuh, bisa berisiko diamputasi kalau infeksi memburuk</span></div><div class="mini-card"><span class="mini-card-icon">🫘</span><span><strong>Ginjal</strong>: rusak, jadi sulit menyaring darah</span></div><div class="mini-card"><span class="mini-card-icon">❤️</span><span><strong>Jantung</strong>: bekerja lebih berat dan bisa terganggu</span></div><div class="mini-card"><span class="mini-card-icon">🧠</span><span><strong>Stroke</strong>: aliran darah ke otak terganggu atau tersumbat</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🦵</span><span><strong>Saraf</strong>: kesemutan, mati rasa, aliran darah tangan dan kaki terganggu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🩹</span><span><strong>Kaki</strong>: luka sulit sembuh, bisa berisiko diamputasi kalau infeksi memburuk</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🫘</span><span><strong>Ginjal</strong>: rusak, jadi sulit menyaring darah</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">❤️</span><span><strong>Jantung</strong>: bekerja lebih berat dan bisa terganggu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧠</span><span><strong>Stroke</strong>: aliran darah ke otak terganggu atau tersumbat</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Kerusakan ini disebut <strong>komplikasi</strong>. Komplikasi bisa dicegah atau diperlambat dengan mengendalikan gula darah dan hidup sehat sejak dini.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Apa saja 3P itu?</p>
-<details><summary>Lihat jawaban</summary><p>🚽 Sering pipis, 🚰 sering haus, 🍽️ sering lapar.</p></details>
+<div class="kuis-kilat" data-kuis="materiMengenalGula" data-petunjuk="Gejala yang Perlu Diwaspadai" data-penjelasan="Sering pipis, sering haus, sering lapar."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Pusing, pegal, panas</button><button type="button" class="kuis-kilat-btn" data-benar="1">Sering pipis, sering haus, sering lapar</button><button type="button" class="kuis-kilat-btn" data-benar="0">Pilek, pucat, pening</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ingat-ingat kembali gejala 3P yang sudah kamu pelajari hari ini.</p>
@@ -461,20 +464,20 @@
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🌍 Membangun Kebiasaan Hidup Sehat Sejak Remaja</h1>
                     <p class="detail-hero-subtitle">Yuk, satukan Materi 1–5 jadi kebiasaan sehari-hari!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🌍</span><span>🔁</span><span>🥤</span><span>🚶</span><span>📱</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🌍</span><span>🔁</span><span>🥤</span><span>🚶</span><span>📱</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🧩 Gabungkan Semuanya</h2>
 <p class="m1-inti">Cegah DMT2 itu soal kebiasaan yang dilakukan terus, bukan sekali saja.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🩺</span><span><strong>Materi 1</strong>: apa itu DMT2</span></div><div class="mini-card"><span class="mini-card-icon">⚠️</span><span><strong>Materi 2</strong>: gejala 3P</span></div><div class="mini-card"><span class="mini-card-icon">🚫</span><span><strong>Materi 3</strong>: batasi gula</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span><strong>Materi 4</strong>: baca label</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span><strong>Materi 5</strong>: aktif bergerak</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🩺</span><span><strong>Materi 1</strong>: apa itu DMT2</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚠️</span><span><strong>Materi 2</strong>: gejala 3P</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚫</span><span><strong>Materi 3</strong>: batasi gula</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏷️</span><span><strong>Materi 4</strong>: baca label</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏃</span><span><strong>Materi 5</strong>: aktif bergerak</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🥗 Kebiasaan Makan dan Minum</h2>
 <p class="m1-inti">Pilih yang lebih sehat, mulai dari yang kecil.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">💧</span><span>Air putih jadi minuman utama. Bawa botol sendiri</span></div><div class="mini-card"><span class="mini-card-icon">🥦</span><span>Perbanyak sayur, buah, dan protein. Kurangi gorengan</span></div><div class="mini-card"><span class="mini-card-icon">🍎</span><span>Camilan: buah, kacang, atau yogurt tawar</span></div><div class="mini-card"><span class="mini-card-icon">🍱</span><span>Bawa bekal dari rumah</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Kurangi minuman dan jajanan manis</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span>Cek label sebelum membeli</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">💧</span><span>Air putih jadi minuman utama. Bawa botol sendiri</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥦</span><span>Perbanyak sayur, buah, dan protein. Kurangi gorengan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍎</span><span>Camilan: buah, kacang, atau yogurt tawar</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍱</span><span>Bawa bekal dari rumah</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍬</span><span>Kurangi minuman dan jajanan manis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏷️</span><span>Cek label sebelum membeli</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Batas gula bebas: maksimal 10% dari total energi harian, kurang lebih 50 gram atau 4 sendok makan.</p><p>Waspada gula tersembunyi di makanan yang terasa tidak manis. Kurangi juga camilan kemasan yang tinggi garam atau lemak.</p><p>Saat baca label, lihat takaran saji, jumlah sajian, dan gula per sajian.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏃 Kebiasaan Bergerak</h2>
 <p class="m1-inti">Bergerak minimal 60 menit sehari, dan jangan duduk kelamaan.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki dan naik tangga</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Latihan penguat otot dan tulang minimal 3 hari seminggu</span></div><div class="mini-card"><span class="mini-card-icon">⏱️</span><span>Jangan duduk lebih dari 2 jam sekaligus</span></div><div class="mini-card"><span class="mini-card-icon">📴</span><span>Batasi main HP untuk hiburan, hindari ngemil tanpa sadar</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span>Jalan kaki dan naik tangga</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚽</span><span>Latihan penguat otot dan tulang minimal 3 hari seminggu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⏱️</span><span>Jangan duduk lebih dari 2 jam sekaligus</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📴</span><span>Batasi main HP untuk hiburan, hindari ngemil tanpa sadar</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">📲 Jangan Asal Ikut Tren</h2>
 <p class="m1-inti">Yang viral belum tentu sehat. Cek dulu gulanya!</p>
@@ -486,7 +489,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Minuman utama yang paling baik saat haus apa?</p>
-<details><summary>Lihat jawaban</summary><p>💧 Air putih.</p></details>
+<div class="kuis-kilat" data-kuis="materiKebiasaanRemaja" data-petunjuk="Kebiasaan Makan dan Minum" data-penjelasan="Air putih."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Soda</button><button type="button" class="kuis-kilat-btn" data-benar="0">Teh manis</button><button type="button" class="kuis-kilat-btn" data-benar="1">Air putih</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Yuk, coba lihat kebiasaanmu sendiri hari ini.</p>
@@ -511,16 +514,16 @@
                 <div class="detail-hero gk-hero"> <h1 class="detail-hero-title">🚫 Gula, Makanan, dan Minuman yang Perlu Dibatasi</h1>
                     <p class="detail-hero-subtitle">Yuk, kenali gula di makanan dan minumanmu!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🍬</span><span>🥤</span><span>🍩</span><span>🍫</span><span>🍎</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🍬</span><span>🥤</span><span>🍩</span><span>🍫</span><span>🍎</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🍬 Apa Itu Gula?</h2>
 <p class="m1-inti">Gula memberi rasa manis dan tenaga. Ada yang alami, ada yang sengaja ditambahkan.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍎</span><span><strong>Alami</strong>: ada di buah, sayur, dan susu</span></div><div class="mini-card"><span class="mini-card-icon">🥄</span><span><strong>Tambahan</strong>: sengaja dimasukkan supaya lebih manis</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍎</span><span><strong>Alami</strong>: ada di buah, sayur, dan susu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥄</span><span><strong>Tambahan</strong>: sengaja dimasukkan supaya lebih manis</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Gula termasuk karbohidrat. Gula bukan cuma gula pasir di dapur.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">➕ Gula Tambahan</h2>
 <p class="m1-inti">Gula yang sengaja dimasukkan ke makanan atau minuman.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🏭</span><span>Oleh pabrik, pada produk kemasan</span></div><div class="mini-card"><span class="mini-card-icon">🧑‍🍳</span><span>Oleh penjual, misalnya es teh atau boba</span></div><div class="mini-card"><span class="mini-card-icon">🏠</span><span>Oleh kamu sendiri, saat menyeduh teh atau kopi</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏭</span><span>Oleh pabrik, pada produk kemasan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧑‍🍳</span><span>Oleh penjual, misalnya es teh atau boba</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏠</span><span>Oleh kamu sendiri, saat menyeduh teh atau kopi</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🍯 Gula Bebas</h2>
 <p class="m1-inti">Gula tambahan + gula dari madu, sirup, dan jus buah.</p>
@@ -529,7 +532,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🍭 Yang Perlu Dibatasi</h2>
 <p class="m1-inti">Tidak harus berhenti total. Cukup batasi jumlah dan seringnya.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span>Teh manis</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span>Soda</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span>Boba/minuman kekinian</span></div><div class="mini-card"><span class="mini-card-icon">🧃</span><span>Minuman kemasan manis</span></div><div class="mini-card"><span class="mini-card-icon">🍰</span><span>Kue/roti manis</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Permen</span></div><div class="mini-card"><span class="mini-card-icon">🍫</span><span>Cokelat</span></div><div class="mini-card"><span class="mini-card-icon">🍦</span><span>Es krim</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍵</span><span>Teh manis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥤</span><span>Soda</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧋</span><span>Boba/minuman kekinian</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧃</span><span>Minuman kemasan manis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍰</span><span>Kue/roti manis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍬</span><span>Permen</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍫</span><span>Cokelat</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍦</span><span>Es krim</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🍎 Buah Utuh Lebih Baik</h2>
 <p class="m1-inti">Buah segar lebih baik daripada permen atau cokelat.</p>
@@ -548,7 +551,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Mana yang termasuk gula bebas: jus buah atau buah utuh?</p>
-<details><summary>Lihat jawaban</summary><p>🥤 Jus buah. Buah utuh tidak termasuk.</p></details>
+<div class="kuis-kilat" data-kuis="materiGulaKesehatan" data-petunjuk="Gula Bebas" data-penjelasan="Jus buah termasuk gula bebas. Buah utuh tidak."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Buah utuh</button><button type="button" class="kuis-kilat-btn" data-benar="1">Jus buah</button><button type="button" class="kuis-kilat-btn" data-benar="0">Dua-duanya</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba ingat-ingat lagi makanan dan minuman manis yang sudah kamu konsumsi hari ini atau kemarin.</p>
@@ -574,11 +577,11 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🏷️ Batas Konsumsi Gula dan Cara Membaca Label</h1>
                     <p class="detail-hero-subtitle">Yuk, kenali batas gula dan cara baca label!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🏷️</span><span>🧮</span><span>📦</span><span>🥤</span><span>✅</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🏷️</span><span>🧮</span><span>📦</span><span>🥤</span><span>✅</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">📏 Berapa Batas Gula Sehari?</h2>
 <p class="m1-inti">Maksimal 50 gram atau 4 sendok makan gula per orang per hari.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥄</span><span>Anjuran Kementerian Kesehatan RI: gula tambahan maksimal <strong>50 gram</strong></span></div><div class="mini-card"><span class="mini-card-icon">🌐</span><span>WHO: gula bebas maksimal <strong>10%</strong> dari total energi harian</span></div><div class="mini-card"><span class="mini-card-icon">🌟</span><span>Di bawah 5% lebih baik lagi</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥄</span><span>Anjuran Kementerian Kesehatan RI: gula tambahan maksimal <strong>50 gram</strong></span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🌐</span><span>WHO: gula bebas maksimal <strong>10%</strong> dari total energi harian</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🌟</span><span>Di bawah 5% lebih baik lagi</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Tubuh bisa dapat tenaga dari nasi, roti, kentang, buah, dan sayur tanpa gula tambahan.</p><p>Gula berlebihan terus-menerus bisa berisiko membuat gigi berlubang, berat badan naik, dan diabetes tipe 2.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">❗ Itu Batas, Bukan Target</h2>
@@ -591,7 +594,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏷️ Cek Label: Informasi Nilai Gizi</h2>
 <p class="m1-inti">Lihat 3 hal: gula, takaran saji, dan jumlah sajian.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍬</span><span><strong>Gula</strong>: berapa gram</span></div><div class="mini-card"><span class="mini-card-icon">📏</span><span><strong>Takaran saji</strong>: ukuran satu porsi</span></div><div class="mini-card"><span class="mini-card-icon">📦</span><span><strong>Jumlah sajian</strong>: ada berapa porsi dalam satu kemasan</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍬</span><span><strong>Gula</strong>: berapa gram</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📏</span><span><strong>Takaran saji</strong>: ukuran satu porsi</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📦</span><span><strong>Jumlah sajian</strong>: ada berapa porsi dalam satu kemasan</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Label ini biasanya berupa tabel di belakang atau samping kemasan. Aturannya dari BPOM.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⚠️ Awas Tertipu!</h2>
@@ -607,7 +610,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Label: gula 6 gram, 2 sajian. Kalau dihabiskan, berapa gulanya?</p>
-<details><summary>Lihat jawaban</summary><p>6 × 2 = <strong>12 gram</strong>.</p></details>
+<div class="kuis-kilat" data-kuis="materiBatasGulaLabel" data-petunjuk="Awas Tertipu!" data-penjelasan="6 × 2 = 12 gram."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">8 gram</button><button type="button" class="kuis-kilat-btn" data-benar="1">12 gram</button><button type="button" class="kuis-kilat-btn" data-benar="0">3 gram</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Coba praktikkan langsung apa yang sudah kamu pelajari hari ini.</p>
@@ -634,11 +637,11 @@
                 <div class="detail-hero sm-hero"> <h1 class="detail-hero-title">🏃 Aktivitas Fisik untuk Mencegah DMT2</h1>
                     <p class="detail-hero-subtitle">Yuk, cegah DMT2 dengan bergerak!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span><span>🪜</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span><span>🪜</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🏃 Apa Itu Aktivitas Fisik?</h2>
 <p class="m1-inti">Semua gerakan tubuh yang memakai tenaga. Tidak harus olahraga!</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span><strong>Aktivitas fisik</strong>: semua gerak, misalnya jalan kaki atau menyapu</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span><strong>Olahraga</strong>: gerak yang direncanakan dan teratur, misalnya latihan futsal atau les renang</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span><strong>Aktivitas fisik</strong>: semua gerak, misalnya jalan kaki atau menyapu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏸</span><span><strong>Olahraga</strong>: gerak yang direncanakan dan teratur, misalnya latihan futsal atau les renang</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Semua olahraga termasuk aktivitas fisik, tapi tidak semua aktivitas fisik adalah olahraga.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🩺 Kenapa Harus Bergerak?</h2>
@@ -648,16 +651,16 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⏱️ Berapa Lama?</h2>
 <p class="m1-inti">Minimal 60 menit setiap hari.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">⏱️</span><span><strong>60 menit</strong> per hari: gerak sedang sampai berat</span></div><div class="mini-card"><span class="mini-card-icon">💪</span><span><strong>3 hari</strong> per minggu: latihan penguat otot dan tulang</span></div><div class="mini-card"><span class="mini-card-icon">🔁</span><span>Rutin lebih penting daripada sesekali</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⏱️</span><span><strong>60 menit</strong> per hari: gerak sedang sampai berat</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">💪</span><span><strong>3 hari</strong> per minggu: latihan penguat otot dan tulang</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🔁</span><span>Rutin lebih penting daripada sesekali</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Ini anjuran WHO untuk usia 5–17 tahun.</p><p>Gerak ringan yang rutin setiap hari jauh lebih bermanfaat daripada olahraga berat yang cuma sesekali.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎽 Pilih yang Kamu Suka</h2>
 <p class="m1-inti">Pilih gerakan yang seru buatmu.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Futsal</span></div><div class="mini-card"><span class="mini-card-icon">🏀</span><span>Basket</span></div><div class="mini-card"><span class="mini-card-icon">🏐</span><span>Voli</span></div><div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang</span></div><div class="mini-card"><span class="mini-card-icon">🤸</span><span>Bermain aktif bersama teman</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚽</span><span>Futsal</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏀</span><span>Basket</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏐</span><span>Voli</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏊</span><span>Berenang</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🤸</span><span>Bermain aktif bersama teman</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏠 Di Rumah dan Sekolah Juga Bisa</h2>
 <p class="m1-inti">Kegiatan sehari-hari juga dihitung bergerak.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki ke sekolah atau warung</span></div><div class="mini-card"><span class="mini-card-icon">🪜</span><span>Naik tangga, bukan lift</span></div><div class="mini-card"><span class="mini-card-icon">🧹</span><span>Menyapu atau mengepel</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span>Jalan kaki ke sekolah atau warung</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🪜</span><span>Naik tangga, bukan lift</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧹</span><span>Menyapu atau mengepel</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🪑 Jangan Duduk Kelamaan</h2>
 <p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.</p>
@@ -666,7 +669,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Berapa menit kamu dianjurkan bergerak setiap hari?</p>
-<details><summary>Lihat jawaban</summary><p>⏱️ Minimal <strong>60 menit</strong>.</p></details>
+<div class="kuis-kilat" data-kuis="materiAktivitasFisikDMT2" data-petunjuk="Berapa Lama?" data-penjelasan="Minimal 60 menit sehari, dan boleh dicicil."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">15 menit</button><button type="button" class="kuis-kilat-btn" data-benar="0">30 menit</button><button type="button" class="kuis-kilat-btn" data-benar="1">Minimal 60 menit</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Coba Hari Ini!</h2>
                     <p class="detail-block-text">Yuk, praktikkan langsung salah satu bentuk aktivitas fisik sederhana.</p>
@@ -731,10 +734,10 @@
                     <p class="hasil-mini-note">IMT dihitung dengan rumus WHO: berat badan (kg) ÷ [tinggi badan (m)]². Kebutuhan karbohidrat dihitung sebesar 45–65% dari kebutuhan energi harian (AMDR WHO / AKG Kemenkes RI), 1 gram karbohidrat ≈ 4 kkal. Karena tubuh remaja masih tumbuh, kategori IMT ini adalah acuan umum dewasa — untuk hasil yang lebih tepat, IMT remaja idealnya dibandingkan dengan kurva IMT-menurut-umur (IMT/U).</p>
                     <div class="hasil-imt-remaja-box hidden" id="hasilImtRemajaBox"> <h3 class="hasil-imt-remaja-title">🧒 Khusus Kamu yang Berusia Remaja</h3>
                         <p class="detail-block-text">Karena tubuh remaja masih tumbuh, hasil IMT tidak dibaca sama seperti orang dewasa. Untuk usia 5–18 tahun, hasil IMT dibandingkan dengan standar IMT menurut umur (IMT/U) dari Kementerian Kesehatan RI:</p>
-                        <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon">📉</span><span>Gizi kurang: &lt; −2 SD</span></div>
-                            <div class="mini-card"><span class="mini-card-icon">✅</span><span>Gizi baik (normal): −2 SD sampai +1 SD</span></div>
-                            <div class="mini-card"><span class="mini-card-icon">⚠️</span><span>Gizi lebih (overweight): +1 SD sampai +2 SD</span></div>
-                            <div class="mini-card"><span class="mini-card-icon">🔴</span><span>Obesitas: &gt; +2 SD</span></div> </div>
+                        <div class="mini-card-grid"> <div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📉</span><span>Gizi kurang: &lt; −2 SD</span></div>
+                            <div class="mini-card"><span class="mini-card-icon" aria-hidden="true">✅</span><span>Gizi baik (normal): −2 SD sampai +1 SD</span></div>
+                            <div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚠️</span><span>Gizi lebih (overweight): +1 SD sampai +2 SD</span></div>
+                            <div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🔴</span><span>Obesitas: &gt; +2 SD</span></div> </div>
                         <p class="hasil-imt-remaja-catatan">Kategori pastimu (berapa SD) perlu dibaca dari grafik IMT/U resmi sesuai usia &amp; jenis kelamin — angka IMT di atas hanya titik awal untuk kamu bandingkan.</p> </div>
                     <div class="gula-visual"> <p class="gula-visual-label">Batas konsumsi gula harianmu</p> <div class="gula-bar-track"> <div id="gulaBarFill" class="gula-bar-fill"></div> </div>
                         <p id="gulaWhoSendok" class="gula-visual-sendok">≈ 0 sendok teh</p>
@@ -771,7 +774,8 @@
                         <p class="tips-hero-subtitle">Yuk mulai dari kebiasaan kecil untuk membantu menjaga konsumsi gula tetap sehat!</p>
                         <p class="tips-hero-desc">Setelah mengetahui batas konsumsi gula harianmu, sekarang saatnya menerapkannya dalam kehidupan sehari-hari.</p> </div>
                     <div class="tips-hero-illustration">🌱</div> </div>
-                <div class="tips-grid">
+                <div class="progres-belajar" data-kelompok="tips"></div>
+        <div class="tips-grid">
                     <button class="tips-card" data-tip="menu-sehat"> <span class="tips-card-icon">🥤</span> <span class="tips-card-title">Pilih Minuman yang Lebih Sehat</span>
                         <span class="tips-card-desc">Mulai dari kebiasaan minum sehari-hari, dari air putih sampai minuman manis yang perlu dibatasi.</span> <span class="tips-card-cta">Lihat Tips →</span> </button>
                     <button class="tips-card" data-tip="cek-label"> <span class="tips-card-icon">🛒</span> <span class="tips-card-title">Cek Label Sebelum Membeli</span>
@@ -798,15 +802,15 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🥤 Pilih Minuman yang Lebih Sehat</h1>
                     <p class="detail-hero-subtitle">Minumanmu menentukan banyaknya gula yang masuk!</p>
                     
-                    <div class="detail-hero-illustration"> <span>💧</span><span>🍵</span><span>🥤</span><span>🧋</span><span>📦</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>💧</span><span>🍵</span><span>🥤</span><span>🧋</span><span>📦</span> </div> </div>
                 <div class="detail-block"> <h2 class="detail-block-title">💧 Air Putih Nomor Satu</h2>
 <p class="m1-inti">Jadikan air putih minuman utama setiap hari.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚫</span><span>Tanpa gula dan kalori tambahan</span></div><div class="mini-card"><span class="mini-card-icon">🎒</span><span>Bawa botol minum dari rumah</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Menjaga cairan tubuh, apalagi saat berkeringat</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚫</span><span>Tanpa gula dan kalori tambahan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🎒</span><span>Bawa botol minum dari rumah</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚖️</span><span>Menjaga cairan tubuh, apalagi saat berkeringat</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Remaja usia 10–18 tahun butuh sekitar 1.850–2.150 ml cairan per hari. Air putih cara paling mudah memenuhinya.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🥤 Kurangi Minuman Manis</h2>
 <p class="m1-inti">Boleh sesekali, asal tidak setiap hari.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh manis</strong>: kurangi gulanya pelan-pelan, sesekali teh tawar</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda</strong>: jangan jadi minuman harian</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span><strong>Boba/kekinian</strong>: sesekali saja</span></div><div class="mini-card"><span class="mini-card-icon">📦</span><span><strong>Kemasan manis</strong>: cek labelnya dulu</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍵</span><span><strong>Teh manis</strong>: kurangi gulanya pelan-pelan, sesekali teh tawar</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥤</span><span><strong>Soda</strong>: jangan jadi minuman harian</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧋</span><span><strong>Boba/kekinian</strong>: sesekali saja</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📦</span><span><strong>Kemasan manis</strong>: cek labelnya dulu</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Soda umumnya tinggi gula dan kalori, tapi rendah zat gizi lain.</p><p>Sirup, bubble, atau saus karamel menambah gula pada boba. Jus kemasan juga bisa mengandung gula tambahan walau tidak terlalu manis.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏷️ Sebelum Beli, Cek Gulanya</h2>
@@ -819,7 +823,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Kalau haus, minuman apa yang sebaiknya dipilih dulu?</p>
-<details><summary>Lihat jawaban</summary><p>💧 Air putih.</p></details>
+<div class="kuis-kilat" data-kuis="tipsMenuSehat" data-petunjuk="Air Putih Nomor Satu" data-penjelasan="Air putih."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Boba</button><button type="button" class="kuis-kilat-btn" data-benar="1">Air putih</button><button type="button" class="kuis-kilat-btn" data-benar="0">Jus kemasan</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsMenuSehat" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaCekLabel" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
@@ -832,7 +836,7 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🛒 Cek Label Sebelum Membeli</h1>
                     <p class="detail-hero-subtitle">Sebelum beli, baca dulu labelnya!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🛒</span><span>🏷️</span><span>🔍</span><span>📊</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🛒</span><span>🏷️</span><span>🔍</span><span>📊</span> </div> </div>
                 <div class="detail-block"> <h2 class="detail-block-title">📋 4 Langkah Sebelum Membeli</h2>
 <p class="m1-inti">Cari, lihat, cek, lalu bandingkan.</p>
 <div class="m1-alur"><strong>Langkahnya:</strong><span>🔍 Cari label gizi</span> → <span>🍬 Lihat gula per sajian</span> → <span>📦 Cek jumlah sajian</span> → <span>⚖️ Pilih gula lebih rendah</span></div>
@@ -890,12 +894,12 @@
                     <p class="detail-highlight">🧠 Takaran saji beda? Samakan dulu ukurannya.</p> </div>
                 <div class="detail-block"> <h2 class="detail-block-title">🧃 Contoh Sehari-hari</h2>
 <p class="m1-inti">Minuman kemasan bisa menyimpan banyak gula.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh botol</strong> (350–500 ml): sekitar 20–29 g gula</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda kaleng</strong>: di atas 20 g</span></div><div class="mini-card"><span class="mini-card-icon">🧃</span><span><strong>Jus kemasan</strong>: ada vitamin, tapi gulanya bisa tinggi</span></div><div class="mini-card"><span class="mini-card-icon">🥛</span><span><strong>Susu kental manis</strong> (30 g): sekitar 14–16 g gula</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍵</span><span><strong>Teh botol</strong> (350–500 ml): sekitar 20–29 g gula</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥤</span><span><strong>Soda kaleng</strong>: di atas 20 g</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧃</span><span><strong>Jus kemasan</strong>: ada vitamin, tapi gulanya bisa tinggi</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥛</span><span><strong>Susu kental manis</strong> (30 g): sekitar 14–16 g gula</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Angka ini perkiraan. Tiap merek berbeda, jadi label di kemasanmu yang paling akurat.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Gula 7 g per sajian, isi 4 sajian. Berapa total gulanya?</p>
-<details><summary>Lihat jawaban</summary><p>7 × 4 = <strong>28 gram</strong>.</p></details>
+<div class="kuis-kilat" data-kuis="tipsCekLabel" data-petunjuk="4 Langkah Sebelum Membeli" data-penjelasan="7 × 4 = 28 gram."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">11 gram</button><button type="button" class="kuis-kilat-btn" data-benar="1">28 gram</button><button type="button" class="kuis-kilat-btn" data-benar="0">7 gram</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCekLabel" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaBatasiGula" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
@@ -908,16 +912,16 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🚫 Batasi Makanan dan Minuman Tinggi Gula</h1>
                     <p class="detail-hero-subtitle">Gula juga ngumpet di banyak camilan, lho!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🧋</span><span>🍪</span><span>🍬</span><span>🍦</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🧋</span><span>🍪</span><span>🍬</span><span>🍦</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🧋 Minuman Manis: Jangan Sering-Sering</h2>
 <p class="m1-inti">Bukan cuma pilih yang rendah gula, tapi kurangi juga seringnya.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍵</span><span><strong>Teh manis</strong>: jangan tiap hari</span></div><div class="mini-card"><span class="mini-card-icon">🥤</span><span><strong>Soda</strong>: 1 kaleng bisa lebih dari 39 g gula</span></div><div class="mini-card"><span class="mini-card-icon">🧋</span><span><strong>Boba</strong>: 1 porsi sekitar 38 g gula</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍵</span><span><strong>Teh manis</strong>: jangan tiap hari</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥤</span><span><strong>Soda</strong>: 1 kaleng bisa lebih dari 39 g gula</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧋</span><span><strong>Boba</strong>: 1 porsi sekitar 38 g gula</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Angka ini perkiraan, karena tiap merek dan resep berbeda. Angka boba berasal dari penelitian di jurnal Food Science &amp; Nutrition.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🍩 Camilan Manis Juga Dihitung</h2>
 <p class="m1-inti">Kue, permen, dan es krim juga banyak gulanya.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥐</span><span>1 roti manis: sekitar 12–13 g</span></div><div class="mini-card"><span class="mini-card-icon">🍩</span><span>2 donat cokelat: sekitar 24 g</span></div><div class="mini-card"><span class="mini-card-icon">🍦</span><span>1 es krim cone: sekitar 22 g</span></div><div class="mini-card"><span class="mini-card-icon">🍬</span><span>Permen dan cokelat: kecil, tapi gampang habis banyak</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥐</span><span>1 roti manis: sekitar 12–13 g</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍩</span><span>2 donat cokelat: sekitar 24 g</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍦</span><span>1 es krim cone: sekitar 22 g</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍬</span><span>Permen dan cokelat: kecil, tapi gampang habis banyak</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Topping atau isian bisa menambah gula lagi.</p><p>Kementerian Kesehatan RI menganjurkan konsumsi permen dan cokelat dikurangi.</p><p>Jangan simpan stok permen di meja belajar.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🥄 Gula yang Kamu Tambah Sendiri</h2>
@@ -931,7 +935,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Teh manis dengan 3 sendok teh gula, kira-kira berapa gram gulanya?</p>
-<details><summary>Lihat jawaban</summary><p>3 × 4 = <strong>12 gram</strong>.</p></details>
+<div class="kuis-kilat" data-kuis="tipsBatasiGula" data-petunjuk="Gula yang Kamu Tambah Sendiri" data-penjelasan="1 sendok teh sekitar 4 gram, jadi 3 × 4 = 12 gram."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">3 gram</button><button type="button" class="kuis-kilat-btn" data-benar="1">12 gram</button><button type="button" class="kuis-kilat-btn" data-benar="0">30 gram</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsBatasiGula" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaCamilanBekalSehat" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
@@ -944,21 +948,21 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🍱 Pilih Camilan dan Bekal yang Lebih Sehat</h1>
                     <p class="detail-hero-subtitle">Camilan dan bekalmu menentukan banyaknya gula yang masuk!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🍎</span><span>🥜</span><span>🍱</span><span>🎒</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🍎</span><span>🥜</span><span>🍱</span><span>🎒</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🍎 Camilan Pilihan: Buah Utuh</h2>
 <p class="m1-inti">Buah utuh masih punya serat, jadi gulanya diserap pelan.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍏</span><span><strong>Buah utuh</strong> lebih baik daripada jus kemasan</span></div><div class="mini-card"><span class="mini-card-icon">🏷️</span><span><strong>Camilan kemasan</strong>: pilih yang gulanya paling rendah</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍏</span><span><strong>Buah utuh</strong> lebih baik daripada jus kemasan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏷️</span><span><strong>Camilan kemasan</strong>: pilih yang gulanya paling rendah</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Menurut WHO, gula alami di buah utuh tidak termasuk "gula bebas".</p><p>Kementerian Kesehatan RI menyebut mengganti camilan manis dengan sayur dan buah sebagai cara mudah membatasi gula, garam, dan lemak.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🥜 Bosan Buah? Coba Kacang</h2>
 <p class="m1-inti">Kacang membuat gula darah naik pelan-pelan.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🥜</span><span>Kacang tanah, kacang hijau, atau edamame</span></div><div class="mini-card"><span class="mini-card-icon">🫘</span><span>Pilih yang direbus atau dipanggang, tanpa tambahan gula, garam, atau minyak berlebih</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥜</span><span>Kacang tanah, kacang hijau, atau edamame</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🫘</span><span>Pilih yang direbus atau dipanggang, tanpa tambahan gula, garam, atau minyak berlebih</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Sifat "naik pelan-pelan" ini disebut <strong>indeks glikemik rendah</strong>. Pisang lokal juga termasuk.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🍱 Bawa Bekal dari Rumah</h2>
 <p class="m1-inti">Bawa bekal membuat kamu tidak gampang jajan sembarangan.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🍙</span><span>Nasi atau roti gandum + telur, ayam, atau tempe tahu</span></div><div class="mini-card"><span class="mini-card-icon">🍌</span><span>Pisang, apel, atau jeruk</span></div><div class="mini-card"><span class="mini-card-icon">💧</span><span>Sebotol air putih</span></div><div class="mini-card"><span class="mini-card-icon">🥜</span><span>Segenggam kacang tanpa gula</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍙</span><span>Nasi atau roti gandum + telur, ayam, atau tempe tahu</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🍌</span><span>Pisang, apel, atau jeruk</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">💧</span><span>Sebotol air putih</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🥜</span><span>Segenggam kacang tanpa gula</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Dengan bekal, kamu sendiri yang mengatur isi, porsi, dan gulanya.</p><p>Sebuah kajian pada anak sekolah menemukan makin sering bawa bekal, makin jarang jajan sembarangan.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">👫 Beda dari Teman? Tidak Masalah</h2>
@@ -970,7 +974,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Mana camilan yang lebih baik: buah utuh atau donat?</p>
-<details><summary>Lihat jawaban</summary><p>🍎 Buah utuh, karena masih punya serat.</p></details>
+<div class="kuis-kilat" data-kuis="tipsCamilanBekalSehat" data-petunjuk="Camilan Pilihan: Buah Utuh" data-penjelasan="Buah utuh, karena masih punya serat."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Donat</button><button type="button" class="kuis-kilat-btn" data-benar="1">Buah utuh</button><button type="button" class="kuis-kilat-btn" data-benar="0">Sama saja</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsCamilanBekalSehat" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaAktifBergerak" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
@@ -983,17 +987,17 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">🏃 Biasakan Aktif Bergerak</h1>
                     <p class="detail-hero-subtitle">Aktif bergerak bantu gula darah tetap terkontrol!</p>
                     
-                    <div class="detail-hero-illustration"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>🏃</span><span>🚴</span><span>🏸</span><span>🏊</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">⏱️ Bergerak Setiap Hari</h2>
 <p class="m1-inti">Target: 60 menit sehari. Boleh dicicil!</p>
 <div class="m1-alur"><strong>Contoh:</strong><span>🚶 Jalan ke sekolah</span> → <span>🤸 Main saat istirahat</span> → <span>🏸 Olahraga sore</span></div>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🔑</span><span>Insulin bekerja lebih baik</span></div><div class="mini-card"><span class="mini-card-icon">❤️</span><span>Jantung dan paru lebih kuat</span></div><div class="mini-card"><span class="mini-card-icon">😊</span><span>Stres berkurang, hati lebih ringan</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🔑</span><span>Insulin bekerja lebih baik</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">❤️</span><span>Jantung dan paru lebih kuat</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">😊</span><span>Stres berkurang, hati lebih ringan</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Anjuran WHO untuk usia 5–17 tahun: gerak sedang sampai berat, rata-rata 60 menit per hari. Lebih dari itu juga baik.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏅 Pilih yang Paling Kamu Suka</h2>
 <p class="m1-inti">Mulai dari satu atau dua olahraga favoritmu.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon">⚽</span><span>Futsal atau bola</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon">🏊</span><span>Berenang</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span>Jalan kaki</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚴</span><span>Bersepeda</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏃</span><span>Jogging</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚽</span><span>Futsal atau bola</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏸</span><span>Bulu tangkis</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏊</span><span>Berenang</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🏫 Di Sekolah</h2>
 <p class="m1-inti">PJOK dan ekskul olahraga itu kesempatan gratis untuk bergerak.</p>
@@ -1001,11 +1005,11 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">👫 Ajak Teman</h2>
 <p class="m1-inti">Bergerak bareng lebih seru dan lebih awet.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🔁</span><span>Saling mengingatkan</span></div><div class="mini-card"><span class="mini-card-icon">🗓️</span><span>Buat jadwal, misalnya main bareng 2 kali seminggu</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🔁</span><span>Saling mengingatkan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🗓️</span><span>Buat jadwal, misalnya main bareng 2 kali seminggu</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🪜 Kesempatan Kecil Juga Dihitung</h2>
 <p class="m1-inti">Naik tangga, jalan kaki, dan beres-beres rumah itu olahraga kecil.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🪜</span><span>Pilih tangga daripada lift</span></div><div class="mini-card"><span class="mini-card-icon">👣</span><span>Kemenkes RI: minimal 10.000 langkah sehari</span></div><div class="mini-card"><span class="mini-card-icon">🧹</span><span>Menyapu, mencuci piring, rapikan kamar</span></div><div class="mini-card"><span class="mini-card-icon">🚏</span><span>Turun satu halte lebih awal, lalu jalan</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🪜</span><span>Pilih tangga daripada lift</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">👣</span><span>Kemenkes RI: minimal 10.000 langkah sehari</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧹</span><span>Menyapu, mencuci piring, rapikan kamar</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚏</span><span>Turun satu halte lebih awal, lalu jalan</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">📱 Jangan Duduk Kelamaan</h2>
 <p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus. Selingi dengan berdiri atau bergerak.</p>
@@ -1014,7 +1018,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Harus sekaligus 60 menit, atau boleh dicicil?</p>
-<details><summary>Lihat jawaban</summary><p>✅ Boleh dicicil sepanjang hari.</p></details>
+<div class="kuis-kilat" data-kuis="tipsAktifBergerak" data-petunjuk="Bergerak Setiap Hari" data-penjelasan="Boleh dicicil sepanjang hari."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Harus sekaligus, kalau tidak sia-sia</button><button type="button" class="kuis-kilat-btn" data-benar="1">Boleh dicicil sepanjang hari</button><button type="button" class="kuis-kilat-btn" data-benar="0">Cukup 10 menit saja</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsAktifBergerak" class="closing-link-kembali">↩ Tips Sehat</button>
                         <div class="closing-buttons-row"> <button id="btnSelanjutnyaKurangiScreenTime" class="btn-lanjut">Selanjutnya →</button> </div> </div> </div>
@@ -1027,31 +1031,31 @@
                 <div class="detail-hero"> <h1 class="detail-hero-title">📵 Kurangi Duduk dan Screen Time</h1>
                     <p class="detail-hero-subtitle">Kurangi duduk lama dan main layar, yuk!</p>
                     
-                    <div class="detail-hero-illustration"> <span>📱</span><span>🪑</span><span>📺</span><span>⏱️</span> </div> </div>
+                    <div class="detail-hero-illustration" aria-hidden="true"> <span>📱</span><span>🪑</span><span>📺</span><span>⏱️</span> </div> </div>
 
                 <div class="detail-block"> <h2 class="detail-block-title">🪑 Apa Itu Perilaku Sedentari?</h2>
 <p class="m1-inti">Terlalu lama duduk atau berbaring dengan sedikit gerak.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">📚</span><span>Duduk lama saat belajar</span></div><div class="mini-card"><span class="mini-card-icon">📱</span><span>Main HP</span></div><div class="mini-card"><span class="mini-card-icon">📺</span><span>Nonton TV</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📚</span><span>Duduk lama saat belajar</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📱</span><span>Main HP</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">📺</span><span>Nonton TV</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>WHO menganjurkan anak dan remaja membatasi perilaku sedentari, terutama waktu layar untuk hiburan.</p><p>Ingat kunci dan gembok di Materi 1? Makin lama duduk dan main layar, makin besar kemungkinan sel jadi kurang peka insulin (resistensi insulin).</p><p>Duduk itu tidak buruk. Yang perlu dijaga adalah lamanya duduk tanpa jeda dan seberapa sering terjadi.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⚠️ Kenapa Berbahaya?</h2>
 <p class="m1-inti">Waktu layar yang berlebihan bisa memengaruhi gula darah, berat badan, dan tidur.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">💉</span><span>Risiko resistensi insulin naik</span></div><div class="mini-card"><span class="mini-card-icon">⚖️</span><span>Risiko berat badan berlebih naik</span></div><div class="mini-card"><span class="mini-card-icon">😴</span><span>Tidur terganggu</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">💉</span><span>Risiko resistensi insulin naik</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⚖️</span><span>Risiko berat badan berlebih naik</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">😴</span><span>Tidur terganggu</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Penelitian pada remaja di Surabaya dan Sidoarjo menemukan risiko resistensi insulin naik sekitar <strong>4 kali lipat</strong> pada kelompok dengan waktu layar 3–6 jam per hari, dibanding kelompok dengan waktu layar kurang dari 2 jam per hari (anjuran WHO).</p><p>Semakin lama waktu layar harian, semakin tinggi risiko kelebihan berat badan dan obesitas pada remaja.</p><p>Cahaya layar yang terlalu lama bisa mengganggu hormon pengatur tidur, sehingga kualitas tidur menurun.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">📱 Batas Waktu Layar</h2>
 <p class="m1-inti">Hiburan di layar maksimal 2 jam sehari, di luar kebutuhan belajar.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">⏳</span><span>Pantau lewat fitur "screen time" di HP</span></div><div class="mini-card"><span class="mini-card-icon">🔕</span><span>Matikan notifikasi yang tidak penting</span></div><div class="mini-card"><span class="mini-card-icon">🌙</span><span>Jangan main HP sampai larut malam</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⏳</span><span>Pantau lewat fitur "screen time" di HP</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🔕</span><span>Matikan notifikasi yang tidak penting</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🌙</span><span>Jangan main HP sampai larut malam</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Menonton TV juga termasuk waktu layar. WHO menyebut menonton televisi sebagai salah satu contoh utama perilaku sedentari pada anak dan remaja.</p><p>Nonton TV sesekali boleh. Selingi dengan bergerak, misalnya saat jeda iklan.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">⏱️ Jangan Duduk Kelamaan</h2>
 <p class="m1-inti">Jangan duduk lebih dari 2 jam sekaligus.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🧍</span><span>Berdiri dan regangkan tubuh</span></div><div class="mini-card"><span class="mini-card-icon">🚶</span><span>Jalan singkat di sekitar rumah atau kelas</span></div><div class="mini-card"><span class="mini-card-icon">⏰</span><span>Pasang pengingat di HP</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🧍</span><span>Berdiri dan regangkan tubuh</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚶</span><span>Jalan singkat di sekitar rumah atau kelas</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">⏰</span><span>Pasang pengingat di HP</span></div></div>
 <details><summary>Baca selengkapnya</summary><p>Duduk lama tanpa jeda tetap kurang baik, walaupun kamu sudah cukup berolahraga.</p><p>Kementerian Kesehatan RI menganjurkan remaja tidak duduk lebih dari 2 jam sekaligus, misalnya saat belajar, mengerjakan tugas, atau main HP.</p></details>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🎯 Isi Waktu Luang dengan Gerak</h2>
 <p class="m1-inti">Boleh bersantai, tapi pilih yang membuat badan tetap bergerak.</p>
-<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon">🚴</span><span>Bersepeda santai atau jalan-jalan</span></div><div class="mini-card"><span class="mini-card-icon">🏸</span><span>Bulu tangkis atau berenang</span></div><div class="mini-card"><span class="mini-card-icon">🎨</span><span>Beres-beres kamar sambil dengar musik</span></div></div>
+<div class="mini-card-grid"><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🚴</span><span>Bersepeda santai atau jalan-jalan</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🏸</span><span>Bulu tangkis atau berenang</span></div><div class="mini-card"><span class="mini-card-icon" aria-hidden="true">🎨</span><span>Beres-beres kamar sambil dengar musik</span></div></div>
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">👫 Ajak Teman</h2>
 <p class="m1-inti">Ajakan sederhana "yuk main di luar" itu langkah kecil yang efektif.</p>
@@ -1063,7 +1067,7 @@
 </div>
 <div class="detail-block"> <h2 class="detail-block-title">🧠 Kuis Kilat</h2>
 <p class="m1-inti">Berapa lama paling lama duduk sekaligus?</p>
-<details><summary>Lihat jawaban</summary><p>⏱️ Tidak lebih dari <strong>2 jam</strong>. Setelah itu berdiri dan bergerak.</p></details>
+<div class="kuis-kilat" data-kuis="tipsKurangiScreenTime" data-petunjuk="Jangan Duduk Kelamaan" data-penjelasan="Tidak lebih dari 2 jam. Setelah itu berdiri dan bergerak."><div class="kuis-kilat-opsi"><button type="button" class="kuis-kilat-btn" data-benar="0">Sampai 5 jam</button><button type="button" class="kuis-kilat-btn" data-benar="1">Tidak lebih dari 2 jam</button><button type="button" class="kuis-kilat-btn" data-benar="0">Tidak ada batasnya</button></div><p class="kuis-kilat-feedback hidden" role="status" aria-live="polite"></p></div>
 </div>
 <div class="detail-block"> <div class="closing-nav"> <button id="btnKembaliTipsKurangiScreenTime" class="closing-link-kembali">↩ Tips Sehat</button> </div> </div>
                 <p class="sumber-info">Sumber informasi: World Health Organization (WHO) dan penelitian ilmiah terkait screen time, resistensi insulin, dan perilaku sedentari pada remaja.</p>
@@ -1165,7 +1169,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
     <script src="firebase-config.js"></script>
-    <script src="javascript.js?v=20261221q"></script>
+    <script src="javascript.js?v=20261222b"></script>
     <script src="sfx.js?v=20260828"></script>
     <script src="video-perkenalan.js?v=20261221b"></script>
     <script>

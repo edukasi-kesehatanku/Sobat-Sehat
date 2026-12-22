@@ -3018,3 +3018,28 @@ Untuk pengguna yang mengaktifkan pengaturan "kurangi animasi" di perangkatnya (b
 .detail-block .m1-alur span { padding: 8px 14px; border: 2px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); }
 .detail-block details { margin-top: 12px; color: var(--color-heading); line-height: 1.7; }
 .detail-block summary { cursor: pointer; font-weight: 700; color: var(--color-accent); }
+
+/* ===== Aksesibilitas ===== */
+.skip-link { position: absolute; left: 8px; top: -60px; z-index: 10000; padding: 10px 16px; border-radius: var(--radius-md); background: var(--color-accent); color: #fff; font-weight: 700; text-decoration: none; }
+.skip-link:focus { top: 8px; }
+#kontenUtama:focus { outline: none; }
+summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3px; border-radius: 4px; }
+
+/* ===== Kuis kilat interaktif & progres belajar ===== */
+.kuis-kilat-opsi { display: grid; gap: 10px; margin-top: 4px; }
+.kuis-kilat-btn { width: 100%; padding: 12px 14px; text-align: left; font: inherit; font-weight: 600; color: var(--color-heading); background: var(--color-surface); border: 2px solid var(--color-border); border-radius: var(--radius-md); cursor: pointer; }
+.kuis-kilat-btn:disabled { cursor: default; }
+.kuis-kilat-btn.opsi-benar { border-color: #27ae60; background: rgba(39, 174, 96, 0.15); }
+.kuis-kilat-btn.opsi-salah { border-color: #e74c3c; background: rgba(231, 76, 60, 0.12); opacity: 0.8; }
+.kuis-kilat-feedback { margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-heading); line-height: 1.6; font-weight: 600; }
+.progres-belajar { margin: 0 auto 20px; padding: 14px 16px; border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-heading); box-shadow: var(--shadow-sm); }
+.progres-belajar:empty { display: none; }
+.progres-teks { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 700; }
+.progres-bar { height: 12px; border-radius: 999px; background: var(--color-border); overflow: hidden; }
+.progres-isi { height: 100%; width: 0; border-radius: 999px; background: var(--color-accent); transition: width 0.4s; }
+.progres-catatan { margin: 8px 0 0; font-size: 0.9rem; opacity: 0.85; }
+.materi-card-selesai, .tips-card-selesai { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(39, 174, 96, 0.18); color: #27ae60; font-size: 0.8rem; font-weight: 700; }
+.misi-lapor { margin-top: 10px; }
+.misi-lapor-catatan { margin: 8px 0 0; font-weight: 600; }
+
+.game-feedback-sumber { display: block; margin-top: 6px; font-size: 0.85rem; opacity: 0.8; }
