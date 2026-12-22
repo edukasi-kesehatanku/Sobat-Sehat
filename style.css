@@ -3376,3 +3376,7 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
 .papan-toast.papan-toast-poin { top: calc(16px + env(safe-area-inset-top, 0px)); transform: translate(-50%, 0); animation: toastPoinMasuk 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), toastPoinKeluar 0.3s ease 1.7s forwards; }
 @keyframes toastPoinMasuk { from { opacity: 0; transform: translate(-50%, -150%); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toastPoinKeluar { to { opacity: 0; transform: translate(-50%, -150%); } }
+/* HP: ikon & lingkaran kotak papan diperkecil supaya motif kotak terlihat (pion tidak diubah) */
+@media (max-width: 560px) {
+  .papan-tile .papan-tile-icon { width: 1.5rem; height: 1.5rem; font-size: 0.95rem; }
+}
