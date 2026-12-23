@@ -3471,7 +3471,7 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   #kalkulatorStep1 .btn-gender-icon { width: 60px; height: 60px; font-size: 2rem; margin-bottom: 8px; }
 }
 @media (orientation: landscape) and (max-height: 540px) {
-  .sidebar:not(.sidebar-collapsed):not(.sidebar-open) { width: 170px; }
+  
   #game .game-title { font-size: 1.1rem; margin: 4px 0; }
   #game .game-subtitle { margin: 2px 0; font-size: 0.75rem; }
   #game .game-intro { padding: 8px 10px; margin-bottom: 8px; }
@@ -3596,4 +3596,15 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   #game .papan-grid .papan-tengah { gap: 6px; padding: 4px; min-width: 0; min-height: 0; }
   #game .papan-tengah .dadu-scene { --dadu-size: clamp(30px, 10dvh, 40px); flex: 0 0 auto; margin: 6px auto 12px; }
   #game .papan-tengah .btn-kocok-dadu { flex: 0 0 auto; width: auto; max-width: 90%; min-height: 34px; margin: 0; padding: 6px 14px; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+}
+
+/* HP miring: menu bergeser mulus seperti saat HP tegak, dan pion seukuran kotak */
+@media (orientation: landscape) and (max-height: 540px) {
+  .dashboard { position: relative; }
+  .sidebar { position: fixed; top: 0; left: 0; width: 230px; height: 100dvh; max-height: 100dvh; z-index: 1000; transform: translateX(-100%); transition: transform 0.3s ease-in-out; box-shadow: 4px 0 24px rgba(0, 0, 0, 0.25); }
+  .sidebar.sidebar-open { transform: translateX(0); }
+  .sidebar-overlay { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.45); z-index: 999; }
+  .sidebar-overlay.active { display: block; opacity: 1; }
+  #game .papan-grid .papan-token { width: 22px; height: 22px; font-size: 0.8rem; border-width: 1px; box-sizing: border-box; }
+  #game .papan-grid .papan-token::after { width: 12px; height: 3px; bottom: -4px; }
 }

@@ -622,11 +622,11 @@ if (btnGoogleLogin) {
 navItems.forEach(item => {
     item.addEventListener('click', () => {
         aktifkanSection(item.dataset.target, { scroll: true });
-        if (isMobileWidth() || window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches) tutupSidebar(); // di HP, menu ditutup otomatis setelah memilih
+        if (isMobileWidth()) tutupSidebar(); // di HP, menu ditutup otomatis setelah memilih
     });
 });
 function isMobileWidth() {
-    return window.innerWidth <= 768;
+    return window.innerWidth <= 768 || window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches;
 }
 function bukaSidebar() {
     if (isMobileWidth()) {
@@ -658,14 +658,11 @@ function toggleSidebar() {
 }
 if (btnMenuToggle) btnMenuToggle.addEventListener('click', toggleSidebar);
 if (sidebarOverlay) sidebarOverlay.addEventListener('click', tutupSidebar);
-// HP dimiringkan: menu disembunyikan dulu supaya isi halaman lega (garis tiga untuk membuka)
-const layarMiringHP = window.matchMedia('(orientation: landscape) and (max-height: 540px)');
-function aturMenuLayarMiring() {
-    if (!sidebar || isMobileWidth()) return;
-    sidebar.classList.toggle('sidebar-collapsed', layarMiringHP.matches);
-}
-aturMenuLayarMiring();
-layarMiringHP.addEventListener('change', aturMenuLayarMiring);
+// Saat HP diputar, menu kembali tertutup
+window.matchMedia('(orientation: landscape) and (max-height: 540px)').addEventListener('change', () => {
+    sidebar.classList.remove('sidebar-open', 'sidebar-collapsed');
+    if (sidebarOverlay) sidebarOverlay.classList.remove('active');
+});
 let touchStartX = 0;
 let touchStartY = 0;
 document.addEventListener('touchstart', (e) => {
