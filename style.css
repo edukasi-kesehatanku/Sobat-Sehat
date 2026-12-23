@@ -3541,3 +3541,11 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
 .misi-kotak .lb li.sela { justify-content: center; background: none; margin: 0; padding: 0; }
 .nama-input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 2px solid #e67e22; font: inherit; text-align: center; }
 .nama-galat { color: #e74c3c; font-weight: 700; font-size: 0.8rem; min-height: 1em; }
+/* HP: 4 tombol menu game jadi susunan 2 x 2 yang berjarak */
+@media (max-width: 560px) {
+  :has(> #btnAturanMain) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; row-gap: 12px; justify-items: center; }
+  :has(> #btnAturanMain) > :not(button) { grid-column: 1 / -1; }
+  :has(> #btnAturanMain) > button { width: 100%; max-width: 160px; margin: 0; padding: 10px 6px; justify-content: center; }
+  :has(> #btnAturanMain) > button:nth-of-type(odd) { justify-self: end; }
+  :has(> #btnAturanMain) > button:nth-of-type(even) { justify-self: start; }
+}
