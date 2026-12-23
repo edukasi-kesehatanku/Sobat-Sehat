@@ -3608,3 +3608,12 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   #game .papan-grid .papan-token { width: 22px; height: 22px; font-size: 0.8rem; border-width: 1px; box-sizing: border-box; }
   #game .papan-grid .papan-token::after { width: 12px; height: 3px; bottom: -4px; }
 }
+/* Video perkenalan (tegak 9:16): ukuran kecil di HP, layar penuh hanya saat diminta */
+@media (max-width: 768px) {
+  .dash-video-block .dash-video-frame { width: min(70%, calc(55vh * 9 / 16)); max-width: none; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  .dash-video-block .dash-video-frame { width: calc(78vh * 9 / 16); min-width: 150px; max-width: none; }
+  .dash-video-block .dash-video-play { width: 52px; height: 52px; font-size: 20px; }
+}
+.dash-video-frame video:fullscreen { width: 100%; height: 100%; object-fit: contain; }

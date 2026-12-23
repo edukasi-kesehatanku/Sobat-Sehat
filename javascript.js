@@ -2808,7 +2808,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
                 btnLanjutEvent.classList.remove('hidden');
                 btnLanjutEvent.onclick = () => tutupEvent();
             } else {
-                elEventJudul.textContent = 'Kuis Waktunya!';
+                elEventJudul.textContent = 'Waktunya Kuis!';
                 elEventTeks.textContent = soal.pertanyaan;
                 soal.opsi.forEach((teksOpsi, i) => {
                     const btnOpsi = document.createElement('button');
