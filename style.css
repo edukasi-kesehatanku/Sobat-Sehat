@@ -3588,3 +3588,12 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   #game .papan-grid .papan-tile-label { font-size: 0.46rem; line-height: 1.05; letter-spacing: 0; padding-left: 1px; padding-right: 1px; max-width: 100%; }
   #game .papan-grid .papan-tile-icon { width: 1.2rem; height: 1.2rem; font-size: 0.8rem; }
 }
+/* HP miring: kotak papan cukup ikon, dadu dan tombol ikut ukuran papan */
+@media (orientation: landscape) and (max-height: 540px) {
+  #game .papan-container { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  #game .papan-grid .papan-tile-label { display: none; }
+  #game .papan-grid .papan-tile-icon { width: 1.6rem; height: 1.6rem; font-size: 1.05rem; margin: 0; }
+  #game .papan-grid .papan-tengah { gap: 6px; padding: 4px; min-width: 0; min-height: 0; }
+  #game .papan-tengah .dadu-scene { --dadu-size: clamp(30px, 10dvh, 40px); flex: 0 0 auto; margin: 6px auto 12px; }
+  #game .papan-tengah .btn-kocok-dadu { flex: 0 0 auto; width: auto; max-width: 90%; min-height: 34px; margin: 0; padding: 6px 14px; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+}
