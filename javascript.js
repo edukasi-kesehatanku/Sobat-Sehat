@@ -2529,6 +2529,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     // "Progres Belajar" di akhir file) supaya belajar menambah Poin Sehat.
     window.sobatSehatTambahPoin = function (jumlah, pesan) {
         poinSehat = Math.max(0, poinSehat + jumlah);
+        window.sobatSehatCatatMinggu?.(jumlah);
         perbaruiTampilanSkor();
         tampilkanToastPoin(pesan || `+${jumlah} Poin Sehat!`);
     };
@@ -2696,6 +2697,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
                 poinSehat += 10;
                 perbaruiTampilanSkor();
                 tampilkanToastPoin('🎉 Keliling papan! +10 Poin Sehat');
+                window.sobatSehatCatatMinggu?.(10);
                 window.sobatSehatCatatPoinGame?.(10);
             }
             langkahkanPemain(sisaLangkah - 1);
@@ -2758,6 +2760,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             elEventIkon.textContent = hidupSehatAcak.ikon;
             elEventTeks.textContent = hidupSehatAcak.teks;
             poinSehat = Math.max(0, poinSehat + tile.poin);
+            window.sobatSehatCatatMinggu?.(tile.poin);
             window.sobatSehatCatatPoinGame?.(tile.poin);
             perbaruiTampilanSkor();
             tampilkanToastPoin(`${tile.ikon} ${tile.poin >= 0 ? '+' : ''}${tile.poin} Poin Sehat!`);
@@ -2774,6 +2777,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             elEventFeedback.className = 'game-feedback feedback-benar';
             elEventFeedback.classList.remove('hidden');
             tampilkanToastPoin('📌 +5 Poin Sehat!');
+            window.sobatSehatCatatMinggu?.(5);
             window.sobatSehatCatatPoinGame?.(5);
             mulaiJedaLanjut(faktaAcak.teks, tutupEvent);
         } else if (tile.tipe === 'bonus' || tile.tipe === 'jebakan') {
@@ -2829,6 +2833,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             semuaBtn[tile.benar].classList.add('opsi-benar');
         }
         poinSehat = Math.max(0, poinSehat + (benar ? 10 : -5));
+        if (benar) window.sobatSehatCatatMinggu?.(10);
         if (benar) window.sobatSehatCatatPoinGame?.(10);
 
         let dapatBonusStreak = false;
@@ -2836,6 +2841,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             streakKuisBenar++;
             if (streakKuisBenar >= STREAK_KUIS_TARGET) {
                 poinSehat += BONUS_STREAK_KUIS_POIN;
+                window.sobatSehatCatatMinggu?.(BONUS_STREAK_KUIS_POIN);
                 dapatBonusStreak = true;
                 streakKuisBenar = 0; // reset supaya bisa dapat bonus lagi di rentetan berikutnya
             }
@@ -3157,6 +3163,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         }
         jadwalkanSinkronProgresGame();
         poinSehat += 10;
+        window.sobatSehatCatatMinggu?.(10);
         // ===== Bonus Absen Penuh 7 Hari =====
         // Tiap kelipatan 7 hari beruntun (7, 14, 21, ...) siswa dapat bonus
         // +20 Poin Sehat TAMBAHAN di luar +10 poin absen harian biasa.
@@ -3166,6 +3173,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         const dapatBonusMingguan = streakBaru > 0 && streakBaru % BONUS_ABSEN_KELIPATAN_HARI === 0;
         if (dapatBonusMingguan) {
             poinSehat += BONUS_ABSEN_POIN;
+            window.sobatSehatCatatMinggu?.(BONUS_ABSEN_POIN);
             tambahKesempatanGantiNama();
         }
         perbaruiTampilanSkor();
@@ -4257,7 +4265,7 @@ document.addEventListener('click', e => {
 
 // ===== SINKRON AKUN untuk kuis, misi, telur/stiker/pion (ikut koleksi progresGame) =====
 (function () {
-    const NAMA = ['kuisSobat', 'misiHarian', 'telurKejutan'];
+    const NAMA = ['kuisSobat', 'misiHarian', 'telurKejutan', 'peringkatSaya'];
     const baca = teks => { try { return JSON.parse(teks) || null; } catch (e) { return null; } };
     // Hanya data yang memang ada yang dikirim, jadi HP baru yang masih kosong tidak menimpa data di akun.
     window.sobatSehatDataTambahan = email => {
@@ -4266,6 +4274,10 @@ document.addEventListener('click', e => {
         return hasil;
     };
     const gabung = {
+        peringkatSaya: (a, b) => {
+            if (a.minggu !== b.minggu) { const t = a.minggu > b.minggu ? a : b; return { ...t, nama: t.nama || a.nama || b.nama }; }
+            return { minggu: a.minggu, poin: Math.max(a.poin, b.poin), nama: a.nama || b.nama };
+        },
         kuisSobat: (a, b) => {
             const h = { ...a };
             Object.keys(b).forEach(k => { h[k] = h[k] ? { pilih: b[k].pilih, dibuka: !!(h[k].dibuka || b[k].dibuka) } : b[k]; });
@@ -4298,4 +4310,103 @@ document.addEventListener('click', e => {
         window.sobatSehatVersiData = (window.sobatSehatVersiData || 0) + 1;
         if (perluKirim) window.sobatSehatSinkron?.();
     };
+})();
+
+// ===== PERINGKAT MINGGUAN: 10 besar, reset tiap Senin =====
+(function () {
+    const email = () => (typeof emailAktif !== 'undefined' && emailAktif) || '';
+    const minggu = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.toLocaleDateString('sv'); };
+    const kunci = () => 'peringkatSaya_' + email();
+    const muat = () => {
+        let d;
+        try { d = JSON.parse(localStorage.getItem(kunci())); } catch (e) {}
+        d = d || { minggu: minggu(), poin: 0, nama: '' };
+        return d.minggu === minggu() ? d : { minggu: minggu(), poin: 0, nama: d.nama };
+    };
+    const simpan = d => { localStorage.setItem(kunci(), JSON.stringify(d)); window.sobatSehatSinkron?.(); };
+    // Hanya akun Google (terverifikasi Firebase Auth) yang bisa masuk peringkat
+    const akun = () => {
+        const u = typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser;
+        return u && u.email && u.email.toLowerCase() === email().toLowerCase() ? u : null;
+    };
+    const daftar = () => firebase.firestore().collection('peringkat').doc(minggu()).collection('pemain');
+    const pion = () => { try { return JSON.parse(localStorage.getItem('telurKejutan_' + email())).pion || '🧑‍🎓'; } catch (e) { return '🧑‍🎓'; } };
+
+    // --- Saringan nama ---
+    const rapat = t => t.toLowerCase().replace(/[4@]/g, 'a').replace(/[1!]/g, 'i').replace(/3/g, 'e').replace(/0/g, 'o').replace(/[5$]/g, 's').replace(/7/g, 't').replace(/9/g, 'g').replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1');
+    // Ditolak walau cuma jadi bagian nama
+    const DI_MANA_SAJA = 'anjing anjg anying anjir anjay bangsat bajingan brengsek kontol kntl memek ngentot ngentod entot jancok jancuk dancok pukimak puki kimak pantek pepek jembut pelacur lonte perek bencong goblok goblog gblk tolol bungul kampret keparat bedebah ngewe coli bokep colmek sange bugil telanjang fuck shit bitch pusy porn nigga bastard'.split(' ').map(rapat);
+    // Ditolak hanya kalau berdiri sebagai satu kata (supaya nama biasa tidak ikut tertolak)
+    const SATU_KATA = 'asu tai taik babi bego idiot setan iblis monyet kunyuk sinting gila budek cacat mampus sialan bacot cok cuk asw ajg bgst njir njing matamu ndasmu kehed pilat butuh burit pantat peler itil toket tetek titit silit sex seks dick cum'.split(' ').map(rapat);
+    const kasar = nama => {
+        const utuh = rapat(nama);
+        return DI_MANA_SAJA.some(k => utuh.includes(k)) || nama.split(/\s+/).map(rapat).concat(utuh).some(k => SATU_KATA.includes(k));
+    };
+    const periksaNama = nama => {
+        if (nama.length < 3 || nama.length > 10) return 'Nama harus 3 sampai 10 karakter.';
+        if (!/^[A-Za-z0-9 ]+$/.test(nama)) return 'Pakai huruf, angka, atau spasi saja.';
+        return kasar(nama) ? '⚠️ Nama ini tidak bisa dipakai. Pilih nama yang sopan ya.' : '';
+    };
+    const aman = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+    function kirim() {
+        const u = akun(), d = muat();
+        if (!u || !d.nama || periksaNama(d.nama)) return;
+        daftar().doc(u.uid).set({ nama: d.nama, poin: d.poin, pion: pion() }).catch(e => console.warn('Peringkat gagal disimpan:', e));
+    }
+    let tunda;
+    window.sobatSehatCatatMinggu = n => {
+        if (!(n > 0) || !email()) return;
+        const d = muat(); d.poin += n; simpan(d);
+        clearTimeout(tunda); tunda = setTimeout(kirim, 1000);
+    };
+
+    const layar = document.createElement('div');
+    layar.className = 'misi-layar hidden';
+    document.body.appendChild(layar);
+    let berhenti;
+    const tutup = () => { layar.classList.add('hidden'); berhenti?.(); berhenti = null; };
+    const bingkai = isi => { layar.innerHTML = `<div class="misi-kotak"><h3>🏆 Peringkat Minggu Ini</h3><p>Reset tiap Senin</p>${isi}<button type="button" data-aksi="tutup">Tutup</button></div>`; };
+    const formNama = () => bingkai(`<p>Tulis nama panggilanmu (3–10 karakter). Jangan pakai nama lengkap.</p><input class="nama-input" maxlength="10" value="${aman(muat().nama)}"><p class="nama-galat"></p><button type="button" data-aksi="simpan">Simpan nama</button>`);
+
+    function papan() {
+        const u = akun();
+        berhenti?.();
+        bingkai('<p>Memuat…</p>');
+        kirim();
+        berhenti = daftar().orderBy('poin', 'desc').limit(100).onSnapshot(snap => {
+            const semua = snap.docs.map(x => ({ id: x.id, ...x.data() }));
+            const baris = (p, i) => `<li class="${p.id === u.uid ? 'saya' : ''}"><b>${['🥇', '🥈', '🥉'][i] || i + 1}</b><i>${aman(p.pion || '🧑‍🎓')}</i><span>${aman(p.nama)}</span><em>${Number(p.poin) || 0}</em></li>`;
+            const posisi = semua.findIndex(p => p.id === u.uid);
+            let isi = semua.slice(0, 10).map(baris).join('');
+            if (posisi >= 10) isi += '<li class="sela">•••</li>' + baris(semua[posisi], posisi);
+            bingkai(`<ul class="lb">${isi || '<li class="sela">Belum ada pemain minggu ini.</li>'}</ul><button type="button" data-aksi="ganti">✏️ Ganti nama</button>`);
+        }, () => bingkai('<p>Peringkat belum bisa dibuka. Cek koneksi atau Firestore Rules.</p>'));
+    }
+
+    layar.addEventListener('click', e => {
+        const aksi = e.target === layar ? 'tutup' : e.target.closest('[data-aksi]')?.dataset.aksi;
+        if (aksi === 'tutup') tutup();
+        if (aksi === 'ganti') { berhenti?.(); berhenti = null; formNama(); }
+        if (aksi === 'simpan') {
+            const nama = layar.querySelector('.nama-input').value.trim().replace(/\s+/g, ' ');
+            const galat = periksaNama(nama);
+            if (galat) { layar.querySelector('.nama-galat').textContent = galat; return; }
+            const d = muat(); d.nama = nama; simpan(d);
+            papan();
+        }
+    });
+    const aturan = document.getElementById('btnAturanMain');
+    if (!aturan) return;
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'btn-aturan-main btn-misi';
+    tombol.textContent = '🏆 Peringkat';
+    tombol.addEventListener('click', () => {
+        layar.classList.remove('hidden');
+        if (!akun()) bingkai('<p>Peringkat hanya untuk yang login dengan <b>akun Google</b>.</p>');
+        else if (!muat().nama) formNama();
+        else papan();
+    });
+    aturan.parentElement.appendChild(tombol);
 })();

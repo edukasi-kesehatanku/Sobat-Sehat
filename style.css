@@ -3532,3 +3532,12 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   0%, 100% { box-shadow: 0 3px 0 #b85f0e, 0 0 0 0 rgba(230,126,34,0.65); }
   50% { box-shadow: 0 3px 0 #b85f0e, 0 0 0 9px rgba(230,126,34,0); }
 }
+
+/* Peringkat mingguan */
+.lb { list-style: none; padding: 0; margin: 8px 0; }
+.misi-kotak .lb li { display: flex; align-items: center; gap: 10px; padding: 6px 10px; margin-bottom: 5px; border-radius: 10px; background: rgba(127,140,141,0.18); font-size: 0.85rem; }
+.lb b { width: 24px; } .lb i { font-style: normal; font-size: 1.1rem; } .lb span { flex: 1; text-align: left; font-weight: 700; } .lb em { font-style: normal; font-weight: 800; color: #e67e22; }
+.misi-kotak .lb li.saya { border: 2px solid #e67e22; }
+.misi-kotak .lb li.sela { justify-content: center; background: none; margin: 0; padding: 0; }
+.nama-input { width: 100%; box-sizing: border-box; padding: 10px; border-radius: 10px; border: 2px solid #e67e22; font: inherit; text-align: center; }
+.nama-galat { color: #e74c3c; font-weight: 700; font-size: 0.8rem; min-height: 1em; }
