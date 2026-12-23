@@ -4387,6 +4387,15 @@ document.addEventListener('click', e => {
     layar.addEventListener('click', e => {
         const aksi = e.target === layar ? 'tutup' : e.target.closest('[data-aksi]')?.dataset.aksi;
         if (aksi === 'tutup') tutup();
+        if (aksi === 'google') {
+            const galat = t => { const el = layar.querySelector('.nama-galat'); if (el) el.textContent = t; };
+            firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider())
+                .then(() => {
+                    if (!akun()) { galat('Pilih akun Google dengan email yang sama: ' + email()); return; }
+                    if (muat().nama) papan(); else formNama();
+                })
+                .catch(() => galat('Belum berhasil. Coba lagi, atau Logout lalu masuk dengan tombol Google.'));
+        }
         if (aksi === 'ganti') { berhenti?.(); berhenti = null; formNama(); }
         if (aksi === 'simpan') {
             const nama = layar.querySelector('.nama-input').value.trim().replace(/\s+/g, ' ');
@@ -4404,7 +4413,7 @@ document.addEventListener('click', e => {
     tombol.textContent = '🏆 Peringkat';
     tombol.addEventListener('click', () => {
         layar.classList.remove('hidden');
-        if (!akun()) bingkai('<p>Peringkat hanya untuk yang login dengan <b>akun Google</b>.</p>');
+        if (!akun()) bingkai('<p>Peringkat perlu <b>akun Google</b> yang aktif di perangkat ini.</p><button type="button" data-aksi="google">Masuk dengan Google</button><p class="nama-galat"></p>');
         else if (!muat().nama) formNama();
         else papan();
     });
