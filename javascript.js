@@ -2696,6 +2696,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
                 poinSehat += 10;
                 perbaruiTampilanSkor();
                 tampilkanToastPoin('🎉 Keliling papan! +10 Poin Sehat');
+                window.sobatSehatCatatPoinGame?.(10);
             }
             langkahkanPemain(sisaLangkah - 1);
         });
@@ -2757,6 +2758,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             elEventIkon.textContent = hidupSehatAcak.ikon;
             elEventTeks.textContent = hidupSehatAcak.teks;
             poinSehat = Math.max(0, poinSehat + tile.poin);
+            window.sobatSehatCatatPoinGame?.(tile.poin);
             perbaruiTampilanSkor();
             tampilkanToastPoin(`${tile.ikon} ${tile.poin >= 0 ? '+' : ''}${tile.poin} Poin Sehat!`);
             mulaiJedaLanjut(hidupSehatAcak.teks, tutupEvent);
@@ -2772,6 +2774,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             elEventFeedback.className = 'game-feedback feedback-benar';
             elEventFeedback.classList.remove('hidden');
             tampilkanToastPoin('📌 +5 Poin Sehat!');
+            window.sobatSehatCatatPoinGame?.(5);
             mulaiJedaLanjut(faktaAcak.teks, tutupEvent);
         } else if (tile.tipe === 'bonus' || tile.tipe === 'jebakan') {
             // Fallback placeholder selagi BONUS_KEJADIAN/JEBAKAN_KEJADIAN masih kosong.
@@ -2826,6 +2829,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             semuaBtn[tile.benar].classList.add('opsi-benar');
         }
         poinSehat = Math.max(0, poinSehat + (benar ? 10 : -5));
+        if (benar) window.sobatSehatCatatPoinGame?.(10);
 
         let dapatBonusStreak = false;
         if (benar) {
@@ -2859,6 +2863,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         if (dapatBonusStreak) {
             mainkanSfxPencapaian();
             window.setTimeout(() => {
+                window.sobatSehatCatatPoinGame?.(BONUS_STREAK_KUIS_POIN);
                 tampilkanToastPoin(`🔥 ${STREAK_KUIS_TARGET}x Benar Berturut-turut! +${BONUS_STREAK_KUIS_POIN} Poin Sehat Bonus!`);
             }, 700);
         }
@@ -2963,7 +2968,8 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             absenTerakhir: localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_TERAKHIR)),
             absenStreak: ambilStreakSaatIni(),
             absenStreakRekor: Number(localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_STREAK_REKOR))) || 0,
-            progresBelajar: localStorage.getItem(kunciAkunAktif('sobatSehatProgresBelajar')) || null
+            progresBelajar: localStorage.getItem(kunciAkunAktif('sobatSehatProgresBelajar')) || null,
+            ...window.sobatSehatDataTambahan?.(emailAktif)
         };
     }
     function jadwalkanSinkronProgresGame() {
@@ -2977,6 +2983,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     // mau ditinggalkan/ditutup — supaya progres yang baru saja didapat (misal
     // abis kocok dadu lalu langsung tutup browser di HP) tidak keburu hilang
     // karena jeda 800ms di atas belum sempat jalan.
+    window.sobatSehatSinkron = jadwalkanSinkronProgresGame;
     function segerakanSinkronProgresGame() {
         if (!emailAktif || typeof db === 'undefined') return;
         clearTimeout(_timerSinkronProgresGame);
@@ -3024,6 +3031,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             if (d.absenTerakhir) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_TERAKHIR), d.absenTerakhir);
             if (d.absenStreak !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK), String(d.absenStreak));
             if (d.absenStreakRekor !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK_REKOR), String(d.absenStreakRekor));
+            window.sobatSehatGabungTambahan?.(email, d);
             if (d.progresBelajar && typeof window.sobatSehatGabungProgres === 'function') window.sobatSehatGabungProgres(email, d.progresBelajar);
         }).catch(err => {
             console.warn('Gagal menarik progres game dari Firestore (cek Firestore Security Rules untuk koleksi "progresGame"):', err);
@@ -3898,7 +3906,7 @@ window.addEventListener('popstate', () => {
     const papan = tombol && tombol.closest('.papan-container');
     if (!papan) return;
     const KUNCI = 'sobatSehatLatarPapan';
-    const urutan = ['polos', 'jalur', 'rasi', 'bulu', 'evolusi', 'daun', 'detak', 'lembut', 'kawung', 'megamendung', 'parang'];
+    const urutan = ['polos', 'jalur', 'rasi', 'bulu', 'evolusi', 'daun', 'detak', 'lembut', 'kawung', 'megamendung', 'parang', 'tetes', 'buah', 'sarang', 'angkasa'];
     let latar = 'polos';
     try {
         const tersimpan = localStorage.getItem(KUNCI);
@@ -3925,3 +3933,369 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
         terbuka = kini;
     }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
 });
+
+// ===== KUIS SOBAT SEHAT: jawab hari ini, hasil dibuka besok =====
+(function () {
+    // [soal, jawaban benar, pengecoh 1, pengecoh 2, penjelasan]
+    const SOAL = [
+        ['Di organ mana cadangan gula disimpan dalam bentuk glikogen, selain di otot?', 'Hati', 'Paru-paru', 'Lambung', 'Hati menyimpan glikogen dan melepasnya saat tubuh butuh.'],
+        ['Hari Diabetes Sedunia diperingati setiap tanggal?', '14 November', '7 April', '1 Desember', '14 November dipilih untuk mengenang kelahiran Frederick Banting, salah satu penemu insulin.'],
+        ['Apa simbol internasional untuk diabetes?', 'Lingkaran biru', 'Pita merah', 'Hati hijau', 'Lingkaran biru melambangkan persatuan melawan diabetes.'],
+        ['Berapa jam tidur yang dianjurkan untuk remaja usia 13 sampai 18 tahun?', '8 sampai 10 jam', '4 sampai 5 jam', '12 sampai 14 jam', 'Kurang tidur dapat mengganggu cara tubuh mengatur gula darah.'],
+        ['Dalam Isi Piringku, setengah piring makan diisi dengan?', 'Sayur dan buah', 'Nasi saja', 'Lauk saja', 'Setengahnya sayur dan buah, setengahnya makanan pokok dan lauk.'],
+        ['Berapa batas garam harian yang dianjurkan Kemenkes?', '1 sendok teh', '1 sendok makan', '4 sendok makan', 'Sekitar 5 gram garam per orang per hari.'],
+        ['Berapa batas minyak atau lemak harian yang dianjurkan Kemenkes?', '5 sendok makan', '10 sendok makan', '15 sendok makan', 'Sekitar 67 gram per orang per hari.'],
+        ['Di daftar komposisi, mana yang termasuk nama lain gula?', 'Maltosa', 'Natrium benzoat', 'Lesitin', 'Maltosa adalah jenis gula, sering ada di biskuit dan minuman.'],
+        ['Bahan yang ditulis paling depan di daftar komposisi biasanya?', 'Jumlahnya paling banyak', 'Paling sehat', 'Paling mahal', 'Komposisi umumnya diurutkan dari yang terbanyak.'],
+        ['Sukrosa lebih dikenal sebagai?', 'Gula pasir', 'Garam dapur', 'Tepung', 'Gula pasir sebagian besar berisi sukrosa.'],
+        ['Gula yang secara alami ada di dalam susu disebut?', 'Laktosa', 'Fruktosa', 'Maltosa', 'Laktosa adalah gula alami susu.'],
+        ['Fruktosa secara alami banyak ditemukan pada?', 'Buah-buahan', 'Daging', 'Minyak goreng', 'Fruktosa sering disebut gula buah.'],
+        ['Huruf C pertama pada CERDIK berarti?', 'Cek kesehatan berkala', 'Cuci piring', 'Cepat makan', 'CERDIK adalah panduan Kemenkes untuk mencegah penyakit tidak menular.'],
+        ['Huruf E pada CERDIK berarti?', 'Enyahkan asap rokok', 'Enak dimakan', 'Ekstra gula', 'Menjauhi asap rokok termasuk cara mencegah penyakit.'],
+        ['Huruf K pada CERDIK berarti?', 'Kelola stres', 'Kurang minum', 'Kerja lembur', 'Stres yang dikelola baik membantu menjaga kesehatan.'],
+        ['Mana faktor risiko diabetes yang tidak bisa kita ubah?', 'Riwayat keluarga', 'Kebiasaan jajan', 'Waktu bergerak', 'Kalau ada riwayat keluarga, kebiasaan sehat jadi makin penting.'],
+        ['Kulit leher yang menggelap dan menebal bisa menjadi tanda?', 'Resistensi insulin', 'Kurang vitamin C', 'Terlalu banyak minum', 'Namanya akantosis nigrikans. Periksakan untuk memastikan.'],
+        ['Pemeriksaan HbA1c menggambarkan rata-rata gula darah selama kira-kira?', '2 sampai 3 bulan', '1 jam', '10 tahun', 'HbA1c melihat gula yang menempel pada sel darah merah.'],
+        ['Sebelum tes gula darah puasa, biasanya kita berpuasa minimal?', '8 jam', '1 jam', '48 jam', 'Selama itu air putih umumnya masih boleh.'],
+        ['Pada diabetes tipe 1, apa yang terjadi?', 'Sel penghasil insulin dirusak sistem imun', 'Tubuh kelebihan insulin', 'Tulang kekurangan gula', 'Tipe 1 berbeda dengan tipe 2 dan memerlukan insulin.'],
+        ['Diabetes gestasional muncul pada masa?', 'Kehamilan', 'Balita', 'Lansia saja', 'Biasanya membaik setelah melahirkan, tetapi perlu dipantau.'],
+        ['Hormon yang menaikkan gula darah saat terlalu rendah adalah?', 'Glukagon', 'Melatonin', 'Insulin', 'Glukagon bekerja berlawanan dengan insulin.'],
+        ['GERMAS adalah singkatan dari?', 'Gerakan Masyarakat Hidup Sehat', 'Gerakan Makan Manis', 'Gemar Masak Sendiri', 'GERMAS mengajak warga membiasakan hidup sehat.'],
+        ['Mana yang seratnya lebih tinggi?', 'Nasi merah', 'Nasi putih', 'Sirup', 'Nasi merah masih punya lapisan kulit ari yang berserat.'],
+        ['Sel beta yang membuat insulin berada di kumpulan sel bernama?', 'Pulau Langerhans', 'Pulau Komodo', 'Alveolus', 'Pulau Langerhans ada di dalam pankreas.'],
+        ['Siapa salah satu penemu insulin?', 'Frederick Banting', 'Isaac Newton', 'Alexander Graham Bell', 'Banting bersama timnya menemukan insulin pada 1921.'],
+        ['Penumpukan lemak di bagian mana paling berkaitan dengan risiko diabetes?', 'Perut', 'Telapak tangan', 'Daun telinga', 'Lemak perut berkaitan erat dengan resistensi insulin.'],
+        ['Kurang tidur sering membuat nafsu makan?', 'Meningkat', 'Hilang selamanya', 'Tidak pernah berubah', 'Kurang tidur memengaruhi hormon lapar.'],
+        ['Mana contoh sumber protein nabati?', 'Tempe', 'Permen', 'Mentega', 'Tempe kaya protein dan juga mengandung serat.'],
+        ['Mitos atau fakta: orang bertubuh kurus pasti bebas dari diabetes tipe 2.', 'Mitos', 'Fakta', 'Fakta, kalau masih remaja', 'Orang kurus juga bisa terkena, misalnya karena keturunan atau kurang gerak.']
+    ];
+    const hariIni = () => { const d = new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+    const kunci = () => 'kuisSobat_' + ((typeof emailAktif !== 'undefined' && emailAktif) || 'tamu');
+    const muat = () => { try { return JSON.parse(localStorage.getItem(kunci())) || {}; } catch (e) { return {}; } };
+    const simpan = d => { try { localStorage.setItem(kunci(), JSON.stringify(d)); } catch (e) {} window.sobatSehatSinkron?.(); };
+    // Urutan diacak tiap putaran 30 hari: semua soal keluar sekali dulu, baru diacak ulang.
+    // Acakannya tetap untuk tanggal & akun yang sama, jadi refresh tidak mengganti soal.
+    const soal = h => {
+        let benih = Math.floor(h / SOAL.length) + 1;
+        for (const c of kunci()) benih = (Math.imul(benih, 31) + c.charCodeAt(0)) >>> 0;
+        const urut = SOAL.map((_, i) => i);
+        for (let i = urut.length - 1; i > 0; i--) {
+            benih = (Math.imul(benih, 1664525) + 1013904223) >>> 0;
+            const j = Math.floor(benih / 4294967296 * (i + 1));
+            [urut[i], urut[j]] = [urut[j], urut[i]];
+        }
+        return SOAL[urut[h % SOAL.length]];
+    };
+    let kartu, terakhir;
+
+    function tampil() {
+        const h = hariIni(), d = muat();
+        const lama = Object.keys(d).map(Number).filter(k => k < h && !d[k].dibuka).sort((a, b) => a - b)[0];
+        let isi = '<h3>🧠 Kuis Sobat Sehat</h3><p class="kss-sub">Jawab hari ini, cek hasilnya besok!</p>';
+        if (lama !== undefined) {
+            const s = soal(lama);
+            isi += `<p class="kss-sub">Jawabanmu sebelumnya sudah bisa dibuka:</p><p class="kss-soal">${s[0]}</p><button type="button" data-buka="${lama}">🔓 Buka hasil</button>`;
+        } else if (d[h]) {
+            isi += d[h].dibuka ? '' : `<p class="kss-soal">Jawabanmu: <b>${soal(h)[1 + d[h].pilih]}</b></p><p class="kss-sub">⏳ Tersimpan. Hasilnya dibuka besok ya!</p>`;
+        } else {
+            const s = soal(h);
+            isi += `<p class="kss-soal">${s[0]}</p>` + [0, 1, 2].map(i => (i + h) % 3).map(i => `<button type="button" data-pilih="${i}">${s[1 + i]}</button>`).join('');
+        }
+        kartu.innerHTML = isi;
+    }
+
+    function klik(e) {
+        const t = e.target.closest('button');
+        if (!t) return;
+        const d = muat();
+        if (t.dataset.pilih !== undefined) {
+            d[hariIni()] = d[hariIni()] || { pilih: Number(t.dataset.pilih) };
+            simpan(d); tampil();
+            return;
+        }
+        if (t.dataset.lanjut !== undefined) { tampil(); return; }
+        const k = Number(t.dataset.buka), s = soal(k);
+        if (!d[k] || d[k].dibuka) return;
+        d[k].dibuka = true; simpan(d);
+        const benar = d[k].pilih === 0;
+        kartu.innerHTML = `<h3>${benar ? '🎉 Benar!' : '💪 Belum tepat'}</h3><p class="kss-soal">${s[0]}</p><p class="kss-soal">Jawaban: <b>${s[1]}</b></p><p class="kss-sub">${s[4]}</p><button type="button" data-lanjut>Lanjut</button>`;
+        if (benar && typeof emailAktif !== 'undefined' && emailAktif && window.sobatSehatTambahPoin) window.sobatSehatTambahPoin(25, '+25 Poin Sehat dari Kuis Sobat Sehat!');
+    }
+
+    function pasang() {
+        const absen = document.querySelector('.game-absen-panel .absen-card') || document.querySelector('.absen-card');
+        if (!absen) return;
+        if (!kartu) {
+            kartu = document.createElement('div');
+            kartu.className = 'kss-card';
+            kartu.addEventListener('click', klik);
+            absen.after(kartu);
+        }
+        const tanda = kunci() + hariIni() + (window.sobatSehatVersiData || 0);
+        if (tanda !== terakhir) { terakhir = tanda; tampil(); }
+    }
+    pasang();
+    setInterval(pasang, 1500); // ikut ganti saat ganti akun atau ganti hari
+
+    // ===== PESAN PET: sapaan harian + bocoran topik kuis besok =====
+    // Urutan petunjuk HARUS sama dengan urutan SOAL di atas.
+    const PETUNJUK = ['tempat simpanan gula', 'sebuah tanggal penting', 'sebuah simbol', 'jam tidurmu', 'isi piring makanmu', 'garam', 'minyak dan lemak', 'nama samaran gula', 'daftar komposisi', 'gula di dapur', 'gula dalam susu', 'gula dalam buah', 'huruf C pada CERDIK', 'huruf E pada CERDIK', 'huruf K pada CERDIK', 'keluarga', 'kulit leher', 'sebuah tes darah', 'berpuasa sebelum tes', 'diabetes tipe 1', 'diabetes pada ibu', 'sebuah hormon', 'singkatan GERMAS', 'serat', 'pulau di dalam tubuh', 'seorang penemu', 'lemak tubuh', 'tidur dan rasa lapar', 'protein nabati', 'mitos atau fakta'];
+    const SAPAAN = ['Hai! Sudah minum air putih?', 'Aku senang kamu datang!', 'Yuk, gerak sebentar bareng aku!', 'Sudah makan sayur hari ini?', 'Istirahatkan matamu dari layar, ya.', 'Kamu hebat sudah mampir lagi!', 'Jangan duduk terlalu lama, ya.', 'Manisnya cukup dari senyummu saja.', 'Coba cek label sebelum jajan, ya.', 'Malam ini tidur cukup, yuk!'];
+    function pesanPet() {
+        const pet = document.querySelector('.game-absen-panel .pet-card') || document.querySelector('.pet-card');
+        if (!pet) return;
+        let balon = pet.querySelector('.pet-pesan');
+        if (!balon) {
+            balon = document.createElement('p');
+            balon.className = 'pet-pesan';
+            pet.prepend(balon);
+        }
+        const h = hariIni();
+        const teks = `${SAPAAN[h % SAPAAN.length]} <span>🔮 Kuis besok soal <b>${PETUNJUK[SOAL.indexOf(soal(h + 1))]}</b>.</span>`;
+        if (balon.dataset.teks !== teks) { balon.dataset.teks = teks; balon.innerHTML = teks; }
+    }
+    pesanPet();
+    setInterval(pesanPet, 1500);
+})();
+
+// ===== 3 MISI HARI INI: kuis, baca 1 materi/tips, minum air putih → peti bonus =====
+(function () {
+    const tanggal = () => new Date().toLocaleDateString('sv');
+    const email = () => (typeof emailAktif !== 'undefined' && emailAktif) || 'tamu';
+    const kunci = () => 'misiHarian_' + email();
+    const muat = () => {
+        let d;
+        try { d = JSON.parse(localStorage.getItem(kunci())); } catch (e) {}
+        return d && d.tgl === tanggal() ? d : { tgl: tanggal() };
+    };
+    const simpan = d => { try { localStorage.setItem(kunci(), JSON.stringify(d)); } catch (e) {} window.sobatSehatSinkron?.(); };
+    const sudahKuis = () => {
+        const n = new Date(), h = Math.round(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+        try { return !!(JSON.parse(localStorage.getItem('kuisSobat_' + email())) || {})[h]; } catch (e) { return false; }
+    };
+    const aturan = document.getElementById('btnAturanMain');
+    if (!aturan) return;
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'btn-aturan-main btn-misi';
+    aturan.after(tombol);
+    const layar = document.createElement('div');
+    layar.className = 'misi-layar hidden';
+    document.body.appendChild(layar);
+
+    const TARGET_GAME = 40;
+    const misiGame = () => { // acak per hari & akun, tetap sama seharian
+        let x = 0;
+        for (const c of tanggal() + email()) x = (Math.imul(x, 31) + c.charCodeAt(0)) >>> 0;
+        return (Math.imul(x, 2654435761) >>> 31) === 1;
+    };
+    const misiKedua = d => misiGame() ? (d.game || 0) >= TARGET_GAME : !!d.baca;
+    window.sobatSehatCatatPoinGame = n => {
+        if (!(n > 0)) return;
+        const d = muat(); d.game = (d.game || 0) + n; simpan(d);
+    };
+
+    function tampil() {
+        const d = muat(), m = [sudahKuis(), misiKedua(d), !!d.air], n = m.filter(Boolean).length;
+        const label = `🎯 Misi ${n}/3${n === 3 && !d.klaim ? ' 🎁' : ''}`;
+        // bandingkan lewat data-label: emoji di tombol diubah jadi gambar, jadi textContent tidak bisa dipakai
+        if (tombol.dataset.label !== label) { tombol.dataset.label = label; tombol.textContent = label; }
+        if (layar.classList.contains('hidden')) return;
+        const teks = ['Jawab Kuis Sobat Sehat', misiGame() ? `Main game, kumpulkan ${TARGET_GAME} poin (${Math.min(d.game || 0, TARGET_GAME)}/${TARGET_GAME})` : 'Buka 1 materi atau tips', 'Minum air putih hari ini'];
+        const isi = '<div class="misi-kotak"><h3>🎯 3 Misi Hari Ini</h3><ul>' +
+            teks.map((t, i) => `<li>${m[i] ? '✅' : '⬜'} ${t}</li>`).join('') + '</ul>' +
+            (d.air ? '' : '<button type="button" data-aksi="air">💧 Aku sudah minum air putih</button>') +
+            (d.klaim ? '<p>Peti hari ini sudah dibuka. Sampai besok!</p>' : `<button type="button" data-aksi="peti" ${n < 3 ? 'disabled' : ''}>🎁 Buka peti +20 Poin</button>`) +
+            '<button type="button" data-aksi="tutup">Tutup</button></div>';
+        if (layar.dataset.isi !== isi) { layar.dataset.isi = isi; layar.innerHTML = isi; }
+    }
+    tombol.addEventListener('click', () => { layar.classList.remove('hidden'); tampil(); });
+    layar.addEventListener('click', e => {
+        const aksi = e.target === layar ? 'tutup' : e.target.closest('button')?.dataset.aksi;
+        const d = muat();
+        if (aksi === 'tutup') layar.classList.add('hidden');
+        if (aksi === 'air') { d.air = true; simpan(d); }
+        if (aksi === 'peti' && !d.klaim && misiKedua(d) && d.air && sudahKuis()) {
+            if (email() === 'tamu' || !window.sobatSehatTambahPoin) return;
+            d.klaim = true; simpan(d);
+            window.sobatSehatTambahPoin(20, '+20 Poin Sehat dari Peti Misi!');
+        }
+        tampil();
+    });
+    // Misi baca: tercatat saat kartu materi atau tips dibuka
+    document.addEventListener('click', e => {
+        if (!e.target.closest('.materi-card, .tips-card[data-tip]')) return;
+        const d = muat(); d.baca = true; simpan(d); tampil();
+    }, true);
+    tampil();
+    setInterval(tampil, 1500);
+})();
+
+// ===== TELUR KEJUTAN: tiap absen telur makin retak, absen ke-3 menetas jadi stiker =====
+(function () {
+    const BIASA = ['🐣', '🐢', '🐰', '🐸', '🐝', '🐬', '🦊', '🐼'];
+    const LANGKA = ['🦄', '🐉', '🦚', '🌟'];
+    const SEMUA = BIASA.concat(LANGKA);
+    const kunci = () => 'telurKejutan_' + ((typeof emailAktif !== 'undefined' && emailAktif) || 'tamu');
+    const muat = () => {
+        try { const d = JSON.parse(localStorage.getItem(kunci())); if (d) return d; } catch (e) {}
+        return { n: 0, tgl: '', koleksi: [] };
+    };
+    const simpan = d => { try { localStorage.setItem(kunci(), JSON.stringify(d)); } catch (e) {} window.sobatSehatSinkron?.(); };
+    const ikon = document.getElementById('absenIconApi');
+    if (!ikon) return;
+    const telur = document.createElement('button');
+    telur.type = 'button';
+    telur.className = 'telur';
+    telur.title = 'Lihat koleksi stiker';
+    ikon.before(telur);
+    ikon.classList.add('hidden');
+    const layar = document.createElement('div');
+    layar.className = 'misi-layar hidden';
+    document.body.appendChild(layar);
+
+    const HADIAH = [[3, 30], [6, 60], [9, 90], [12, 150]]; // [jumlah stiker, poin]
+    function buka(judul) {
+        const d = muat(), punya = d.koleksi.length;
+        const kado = HADIAH.map(([n, p]) => {
+            const diambil = (d.klaim || []).includes(n);
+            return `<button type="button" class="kado" style="left:${n / SEMUA.length * 100}%" data-hadiah="${n}" ${diambil || punya < n ? 'disabled' : ''}><b>${diambil ? '✅' : '🎁'}</b><small>${n}</small></button>`;
+        }).join('');
+        const grid = SEMUA.map(st => {
+            const ada = d.koleksi.includes(st), pakai = d.pion === st;
+            return `<span class="${ada ? '' : 'siluet'}${LANGKA.includes(st) ? ' langka' : ''}"><i>${st}</i>` +
+                (ada ? `<button type="button" class="pakai${pakai ? ' dipakai' : ''}" data-pion="${st}">${pakai ? 'Lepaskan' : 'Gunakan'}</button>` : '') + '</span>';
+        }).join('');
+        layar.innerHTML = `<div class="misi-kotak"><h3>${judul}</h3><p>3 kali absen = 1 stiker</p><p><b>${punya}/${SEMUA.length}</b></p>` +
+            `<div class="koleksi-bar"><div style="width:${punya / SEMUA.length * 100}%"></div>${kado}</div>` +
+            `<div class="stiker-grid">${grid}</div><button type="button" data-aksi="tutup">Tutup</button></div>`;
+        layar.classList.remove('hidden');
+    }
+    // Stiker yang dipilih menggantikan pion bawaan di papan
+    function pasangPion() {
+        const token = document.getElementById('papanToken');
+        if (!token) return;
+        const pilih = muat().pion || '🧑‍🎓';
+        if (token.dataset.pion === pilih || (!token.dataset.pion && pilih === '🧑‍🎓')) return;
+        token.dataset.pion = pilih;
+        token.textContent = pilih;
+    }
+    pasangPion();
+    setInterval(pasangPion, 500);
+    layar.addEventListener('click', e => {
+        const st = e.target.closest('[data-pion]')?.dataset.pion;
+        if (!st) return;
+        const d = muat();
+        if (!d.koleksi.includes(st)) return;
+        d.pion = d.pion === st ? '' : st;
+        d.pionWaktu = Date.now();
+        simpan(d);
+        pasangPion();
+        buka('🧸 Koleksi Stiker');
+    });
+    telur.addEventListener('click', () => buka('🧸 Koleksi Stiker'));
+    const aturan = document.getElementById('btnAturanMain');
+    if (aturan) {
+        const menu = document.createElement('button');
+        menu.type = 'button';
+        menu.className = 'btn-aturan-main btn-misi';
+        menu.textContent = '🧸 Koleksi';
+        menu.addEventListener('click', () => buka('🧸 Koleksi Stiker'));
+        aturan.after(menu);
+    }
+    layar.addEventListener('click', e => {
+        if (e.target === layar || e.target.closest('[data-aksi="tutup"]')) { layar.classList.add('hidden'); return; }
+        const n = Number(e.target.closest('[data-hadiah]')?.dataset.hadiah);
+        if (!n) return;
+        const d = muat(), hadiah = HADIAH.find(h => h[0] === n);
+        d.klaim = d.klaim || [];
+        if (d.klaim.includes(n) || d.koleksi.length < n) return;
+        if (typeof emailAktif === 'undefined' || !emailAktif || !window.sobatSehatTambahPoin) return;
+        d.klaim.push(n); simpan(d);
+        window.sobatSehatTambahPoin(hadiah[1], `+${hadiah[1]} Poin Sehat dari Koleksi Stiker!`);
+        buka('🧸 Koleksi Stiker');
+    });
+
+    function periksa() {
+        const d = muat(), hari = new Date().toLocaleDateString('sv');
+        const tombolAbsen = document.querySelector('.absen-card .btn-absen');
+        if (tombolAbsen && tombolAbsen.textContent.includes('Sudah Absen') && d.tgl !== hari) {
+            d.tgl = hari;
+            d.n += 1;
+            if (d.n >= 3) {
+                const belum = a => a.filter(s => !d.koleksi.includes(s));
+                const langka = Math.random() < 0.2;
+                let pilihan = belum(langka ? LANGKA : BIASA);
+                if (!pilihan.length) pilihan = belum(SEMUA);
+                const baru = pilihan[Math.floor(Math.random() * pilihan.length)];
+                d.n = 0;
+                if (baru) d.koleksi.push(baru);
+                simpan(d);
+                if (baru) buka(`🎉 Menetas! ${baru} ${LANGKA.includes(baru) ? 'Stiker LANGKA!' : 'Stiker baru'}`);
+            }
+            simpan(d);
+        }
+        const tampilan = ['🥚|Telur baru', '🥚|Mulai retak, 2 absen lagi', '🐣|Hampir menetas, 1 absen lagi'][d.n];
+        if (telur.dataset.isi !== tampilan) {
+            const [gambar, ket] = tampilan.split('|');
+            telur.dataset.isi = tampilan;
+            telur.innerHTML = `<span class="telur-gambar">${gambar}</span><small>${ket}</small>`;
+        }
+    }
+    periksa();
+    setInterval(periksa, 1500);
+})();
+
+// Tombol pindah Absen / Telur di jendela info (tombol ? panel Absen)
+document.addEventListener('click', e => {
+    const tombol = e.target.closest('.info-tab button, #btnAbsenInfo');
+    if (!tombol) return;
+    const pilih = tombol.dataset.tab || 'tabAbsen';
+    document.querySelectorAll('.info-tab button').forEach(b => b.classList.toggle('aktif', b.dataset.tab === pilih));
+    ['tabAbsen', 'tabTelur'].forEach(id => document.getElementById(id)?.classList.toggle('hidden', id !== pilih));
+}, true);
+
+// ===== SINKRON AKUN untuk kuis, misi, telur/stiker/pion (ikut koleksi progresGame) =====
+(function () {
+    const NAMA = ['kuisSobat', 'misiHarian', 'telurKejutan'];
+    const baca = teks => { try { return JSON.parse(teks) || null; } catch (e) { return null; } };
+    // Hanya data yang memang ada yang dikirim, jadi HP baru yang masih kosong tidak menimpa data di akun.
+    window.sobatSehatDataTambahan = email => {
+        const hasil = {};
+        NAMA.forEach(n => { const v = localStorage.getItem(`${n}_${email}`); if (v) hasil[n] = v; });
+        return hasil;
+    };
+    const gabung = {
+        kuisSobat: (a, b) => {
+            const h = { ...a };
+            Object.keys(b).forEach(k => { h[k] = h[k] ? { pilih: b[k].pilih, dibuka: !!(h[k].dibuka || b[k].dibuka) } : b[k]; });
+            return h;
+        },
+        misiHarian: (a, b) => {
+            if (a.tgl !== b.tgl) return a.tgl > b.tgl ? a : b;
+            return { tgl: a.tgl, baca: a.baca || b.baca, air: a.air || b.air, klaim: a.klaim || b.klaim, game: Math.max(a.game || 0, b.game || 0) };
+        },
+        telurKejutan: (a, b) => {
+            const baru = a.tgl === b.tgl ? (a.koleksi.length + a.n / 3 >= b.koleksi.length + b.n / 3 ? a : b) : (a.tgl > b.tgl ? a : b);
+            const pion = (a.pionWaktu || 0) >= (b.pionWaktu || 0) ? a : b;
+            return {
+                n: baru.n, tgl: baru.tgl,
+                koleksi: [...new Set([...a.koleksi, ...b.koleksi])],
+                klaim: [...new Set([...(a.klaim || []), ...(b.klaim || [])])],
+                pion: pion.pion || '', pionWaktu: pion.pionWaktu || 0
+            };
+        }
+    };
+    window.sobatSehatGabungTambahan = (email, data) => {
+        let perluKirim = false;
+        NAMA.forEach(n => {
+            const awan = baca(data[n]), kunci = `${n}_${email}`, lokal = baca(localStorage.getItem(kunci));
+            if (!awan) { if (lokal) perluKirim = true; return; }
+            const hasil = JSON.stringify(lokal ? gabung[n](lokal, awan) : awan);
+            localStorage.setItem(kunci, hasil);
+            if (hasil !== data[n]) perluKirim = true;
+        });
+        window.sobatSehatVersiData = (window.sobatSehatVersiData || 0) + 1;
+        if (perluKirim) window.sobatSehatSinkron?.();
+    };
+})();

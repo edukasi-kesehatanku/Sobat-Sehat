@@ -1,7 +1,7 @@
 <!DOCTYPE html> <html lang="id"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Sobat Sehat — Edukasi Pencegahan Diabetes Remaja</title>
 <meta name="description" content="Sobat Sehat — media edukasi interaktif pencegahan diabetes untuk remaja, lengkap dengan game, kalkulator sehat, dan materi edukasi.">
 <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222zw">
+<link rel="stylesheet" href="style.css?v=20261223t">
 <link rel="stylesheet" href="video-perkenalan.css?v=20261221g">
 <!-- Favicon inline (data URI) — biar browser nggak otomatis minta /favicon.ico
      dan gagal 404. Nggak perlu file gambar terpisah. -->
@@ -203,19 +203,19 @@
                 <div class="detail-block dash-feature-block"> <h2 class="materi-section-title">Apa yang Bisa Kamu Lakukan?</h2>
                     <p class="materi-intro-text" style="margin-bottom:20px;">Gunakan berbagai fitur di website ini untuk belajar, memahami, dan menerapkan informasi tentang gula dalam kehidupan sehari-hari.</p>
                     <div class="dash-feature-grid">
-                        <button class="tips-card dash-feature-card" data-target="materi"> <span class="dash-feature-step">1</span> <span class="tips-card-icon">📖</span> <span class="tips-card-title">Belajar</span>
+                        <button class="tips-card dash-feature-card" data-target="materi"> <span class="dash-motif" aria-hidden="true"></span> <span class="dash-feature-step">1</span> <span class="tips-card-icon">📖</span> <span class="tips-card-title">Belajar</span>
                             <span class="tips-card-desc">Kenali gula dan berbagai hal penting tentang konsumsi gula melalui materi edukasi.</span> <span class="tips-card-cta">JELAJAHI MATERI →</span>
                         </button>
                         <span class="dash-feature-arrow" aria-hidden="true">→</span>
-                        <button class="tips-card dash-feature-card" data-target="kalkulator"> <span class="dash-feature-step">2</span> <span class="tips-card-icon">🧮</span> <span class="tips-card-title">Hitung</span>
+                        <button class="tips-card dash-feature-card" data-target="kalkulator"> <span class="dash-motif" aria-hidden="true"></span> <span class="dash-feature-step">2</span> <span class="tips-card-icon">🧮</span> <span class="tips-card-title">Hitung</span>
                             <span class="tips-card-desc">Gunakan kalkulator untuk mengetahui perkiraan batas konsumsi gula harian berdasarkan data yang kamu masukkan.</span>
                             <span class="tips-card-cta">COBA KALKULATOR →</span> </button>
                         <span class="dash-feature-arrow" aria-hidden="true">→</span>
-                        <button class="tips-card dash-feature-card" data-target="tips"> <span class="dash-feature-step">3</span> <span class="tips-card-icon">💡</span> <span class="tips-card-title">Terapkan</span>
+                        <button class="tips-card dash-feature-card" data-target="tips"> <span class="dash-motif" aria-hidden="true"></span> <span class="dash-feature-step">3</span> <span class="tips-card-icon">💡</span> <span class="tips-card-title">Terapkan</span>
                             <span class="tips-card-desc">Temukan tips sederhana yang dapat membantu membangun kebiasaan memilih makanan dan minuman dengan lebih sadar.</span>
                             <span class="tips-card-cta">LIHAT TIPS →</span> </button>
                         <span class="dash-feature-arrow" aria-hidden="true">→</span>
-                        <button class="tips-card dash-feature-card" data-target="game"> <span class="dash-feature-step">4</span> <span class="tips-card-icon">🎲</span> <span class="tips-card-title">Main</span>
+                        <button class="tips-card dash-feature-card" data-target="game"> <span class="dash-motif" aria-hidden="true"></span> <span class="dash-feature-step">4</span> <span class="tips-card-icon">🎲</span> <span class="tips-card-title">Main</span>
                             <span class="tips-card-desc">Uji pemahamanmu sambil main game papan seru, kumpulkan Poin Sehat, dan kembangkan pet-mu.</span>
                             <span class="tips-card-cta">MAIN GAME →</span> </button>
                     </div> </div>
@@ -264,9 +264,12 @@
                             </div>
                             <div class="absen-tabung" id="absenTabung" title="Progres menuju bonus +20 Poin Sehat tiap 7 hari absen penuh"> <span class="absen-tabung-hadiah" id="absenTabungHadiah">🎁</span> <div class="absen-tabung-track"> <div class="absen-tabung-fill" id="absenTabungFill"></div> </div> <span class="absen-tabung-label" id="absenTabungLabel">0/7</span> </div> </div> </aside> </div>
                 <div class="panel-event-overlay hidden" id="panelAbsenInfoOverlay"> <div class="panel-event panel-aturan panel-pet-info"> <span class="panel-event-icon panel-event-icon-streak streak-tier-emoji streak-tier-7" aria-hidden="true"></span>
-                        <h3 class="panel-event-judul">Cara Kerja Streak Absen</h3>
-                        <p class="panel-event-teks">Absen tiap hari tanpa putus bikin Streak Absen-mu naik terus (+10 Poin Sehat tiap absen). Kalau sampai kelewatan satu hari, streak-nya balik ke 0. Tiap kali kamu absen penuh 7 hari beruntun (hari ke-7, 14, 21, dan seterusnya), kamu dapat bonus tambahan +20 Poin Sehat di luar poin absen harian. Makin panjang streak-mu, ikon api 🔥 di kartu ini bakal berubah warna dan makin besar sesuai capaian berikut:</p>
-                        <ul class="pet-evolusi-list" id="absenTierList"></ul>
+                        <div class="info-tab"> <button type="button" class="aktif" data-tab="tabAbsen">📅 Absen</button> <button type="button" data-tab="tabTelur">🥚 Telur</button> </div>
+                        <div id="tabAbsen"> <h3 class="panel-event-judul">Cara Kerja Streak Absen</h3>
+                        <p class="panel-event-teks">Absen tiap hari: <b>+10 Poin</b>. Tiap 7 hari beruntun: bonus <b>+20 Poin</b>. Bolos sehari, streak kembali ke 0. Makin panjang streak, api 🔥 makin keren:</p>
+                        <ul class="pet-evolusi-list" id="absenTierList"></ul> </div>
+                        <div id="tabTelur" class="hidden"> <h3 class="panel-event-judul">Cara Kerja Telur Stiker</h3>
+                        <p class="panel-event-teks">🥚 Tiap absen, telur maju 1 langkah. Absen ke-3 menetas jadi stiker.<br>🧸 Ada 12 stiker (4 langka) di menu Koleksi.<br>🎁 Ambil kado poin di 3, 6, 9, dan 12 stiker.<br>🎲 Stiker yang didapat bisa jadi pion.<br>Bolos tidak menghanguskan telur.</p> </div>
                         <button type="button" class="btn-lanjut-event" id="btnTutupAbsenInfo">Mengerti →</button> </div> </div>
                 <div class="panel-event-overlay hidden" id="panelAbsenFaktaOverlay"> <div class="panel-event panel-absen-fakta"> <div class="panel-event-icon" id="absenFaktaIkon">💡</div>
                         <h3 class="panel-event-judul">Fakta Sehat Sebelum Absen</h3>
@@ -277,21 +280,12 @@
                         <p class="game-feedback hidden" id="eventFeedback"></p> <button type="button" class="btn-lanjut-event hidden" id="btnLanjutEvent">Lanjut →</button> </div> </div>
                 <div class="panel-event-overlay hidden" id="panelAturanOverlay"> <div class="panel-event panel-aturan"> <div class="panel-event-icon">📖</div>
                         <h3 class="panel-event-judul">Aturan Main</h3> <ul class="aturan-list">
-                            <li><span class="aturan-ikon" aria-hidden="true">🎲</span><strong>Kocok Dadu</strong><span>Tekan tombol, token jalan sesuai angka dadu (1-6).</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">❓</span><strong>Kuis</strong><span>Benar +10, salah -5 Poin Sehat. Ada penjelasannya.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🔥</span><strong>Bonus Kuis Beruntun</strong><span>5 jawaban benar berturut-turut: +20 Poin Sehat.</span><details class="ref-guna"><summary>Selengkapnya</summary><p>Progresnya terlihat di kotak "🔥 Bonus" pada baris skor. Kalau ada jawaban salah, hitungan balik ke 0.</p></details></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">📌</span><strong>Fakta</strong><span>Baca info singkat, dapat +5 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">💧</span><strong>Bonus</strong><span>Kebiasaan baik, token maju beberapa langkah.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🍩</span><strong>Jebakan</strong><span>Kebiasaan kurang sehat, token mundur beberapa langkah.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🩺</span><strong>Hidup Sehat</strong><span>4 kotak sudut: +10 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🏁</span><strong>Mulai</strong><span>Tiap keliling penuh papan: +10 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">📅</span><strong>Absen Harian</strong><span>Klik "Absen Sekarang" di panel kanan sekali sehari: +10 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🎁</span><strong>Bonus Absen 7 Hari</strong><span>Absen 7 hari tanpa putus: +20 Poin Sehat dan 1x ganti nama pet.</span><details class="ref-guna"><summary>Selengkapnya</summary><p>Berlaku di hari ke-7, 14, 21, dan seterusnya. Nama pertama gratis, ganti nama berikutnya hanya lewat bonus ini. Kalau terlewat satu hari, streak balik ke 0.</p></details></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">📚</span><strong>Kuis Kilat di Materi</strong><span>Benar di percobaan pertama +10, setelah sempat salah +5 Poin Sehat.</span><details class="ref-guna"><summary>Selengkapnya</summary><p>Ada di Materi Edukasi dan Tips Sehat. Jawaban salah tidak mengurangi poin, dan poin tiap kuis hanya diberikan sekali.</p></details></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🎯</span><strong>Misi "Coba Hari Ini"</strong><span>Terima misi, lalu laporkan besok kalau sudah dilakukan: +10 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🎓</span><strong>Bonus Selesai Materi</strong><span>Selesaikan semua kuis kilat Materi Edukasi: +20. Semua Tips Sehat: +20 Poin Sehat.</span></li>
-                            <li><span class="aturan-ikon" aria-hidden="true">🏆</span><strong>Skor Tertinggi</strong><span>Tersimpan otomatis di perangkat kamu.</span></li>
-                        </ul> <button type="button" class="btn-lanjut-event" id="btnTutupAturan">Mengerti →</button> </div> </div>
+                            <li><span class="aturan-ikon" aria-hidden="true">🎲</span><strong>Main Papan</strong><span>Kocok dadu: kuis, fakta, kotak hidup sehat, dan keliling papan.</span></li>
+                            <li><span class="aturan-ikon" aria-hidden="true">📅</span><strong>Harian</strong><span>Absen, Kuis Sobat Sehat, dan peti dari 3 Misi.</span></li>
+                            <li><span class="aturan-ikon" aria-hidden="true">📚</span><strong>Belajar</strong><span>Kuis kilat, misi "Coba Hari Ini", dan menamatkan materi atau tips.</span></li>
+                            <li><span class="aturan-ikon" aria-hidden="true">🧸</span><strong>Koleksi</strong><span>Kumpulkan stiker dari telur, lalu ambil kadonya.</span></li>
+                        </ul>
+                        <details class="ref-guna aturan-rinci"><summary>Lihat rincian poin</summary><ul><li>Kuis kotak: <b>benar +10, salah -5</b></li><li>5 kuis benar beruntun: <b>+20</b></li><li>Fakta: <b>+5</b></li><li>Kotak Hidup Sehat: <b>+10</b></li><li>Keliling papan: <b>+10</b></li><li>Absen harian: <b>+10</b></li><li>Absen 7 hari penuh: <b>+20 dan 1x ganti nama pet</b></li><li>Kuis Sobat Sehat (dibuka besok): <b>benar +25</b></li><li>Peti 3 Misi: <b>+20</b></li><li>Kuis kilat materi/tips: <b>+10, atau +5 setelah salah</b></li><li>Misi "Coba Hari Ini": <b>+10</b></li><li>Tamat semua materi / semua tips: <b>masing-masing +20</b></li><li>Kado 3 / 6 / 9 / 12 stiker: <b>+30 / +60 / +90 / +150</b></li></ul><p>Kotak Bonus memajukan token, kotak Jebakan memundurkannya.</p></details> <button type="button" class="btn-lanjut-event" id="btnTutupAturan">Mengerti →</button> </div> </div>
                 <div class="panel-event-overlay hidden" id="panelNamaPetOverlay"> <div class="panel-event panel-aturan panel-nama-pet"> <div class="panel-event-icon">✏️</div>
                         <h3 class="panel-event-judul" id="namaPetJudul">Beri Nama Pet-mu</h3>
                         <p class="panel-event-teks" id="namaPetInfoTeks">Nama ini akan dipakai di semua level evolusi pet-mu (misalnya "Telur Kobo", "Kobo Mungil", dst). <strong>Nama hanya bisa ditentukan satu kali untuk akun ini</strong>, jadi pilih baik-baik ya!</p>
@@ -1155,7 +1149,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
     <script src="firebase-config.js"></script>
-    <script src="javascript.js?v=20261222zj"></script>
+    <script src="javascript.js?v=20261223u"></script>
     <script src="sfx.js?v=20260828"></script>
     <script src="video-perkenalan.js?v=20261221b"></script>
     <script>
