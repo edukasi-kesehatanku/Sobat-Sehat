@@ -4513,3 +4513,14 @@ document.addEventListener('click', e => {
     tombol.addEventListener('click', () => { if (email()) tampil(false); });
     aturan.parentElement.appendChild(tombol);
 })();
+
+// Gambar komplikasi (Materi 2): ketuk untuk membuka sensor, ketuk lagi untuk menutup
+document.querySelectorAll('.gbr-sensor').forEach((btn) => {
+    btn.addEventListener('click', () => {
+        const terbuka = btn.classList.toggle('terbuka');
+        btn.setAttribute('aria-pressed', String(terbuka));
+    });
+    btn.querySelector('img').addEventListener('error', () => {
+        btn.querySelector('.gbr-tutup').textContent = 'Gambar belum bisa dimuat';
+    });
+});

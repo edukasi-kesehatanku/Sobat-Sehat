@@ -3617,3 +3617,15 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   .dash-video-block .dash-video-play { width: 52px; height: 52px; font-size: 20px; }
 }
 .dash-video-frame video:fullscreen { width: 100%; height: 100%; object-fit: contain; }
+
+/* Gambar komplikasi (Materi 2): buram sampai diketuk */
+.gbr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.gbr-kartu { margin: 0; padding: 10px; border-radius: 12px; background: var(--color-surface-2); }
+.gbr-judul { font-weight: 700; color: var(--color-heading); margin-bottom: 8px; font-size: 0.9rem; }
+.gbr-sensor { position: relative; display: block; width: 100%; height: 200px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: #1a252f; cursor: pointer; }
+.gbr-sensor img { width: 100%; height: 100%; object-fit: contain; display: block; filter: blur(22px); transform: scale(1.15); }
+.gbr-sensor.terbuka img { filter: none; transform: none; background: #fff; }
+.gbr-tutup { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: var(--color-accent); color: #fff; font-weight: 700; font-size: 0.8rem; }
+.gbr-sensor.terbuka .gbr-tutup { display: none; }
+.gbr-teks { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-muted); }
+@media (orientation: landscape) and (max-height: 540px) { .gbr-sensor { height: 60vh; } }
