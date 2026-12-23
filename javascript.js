@@ -622,7 +622,7 @@ if (btnGoogleLogin) {
 navItems.forEach(item => {
     item.addEventListener('click', () => {
         aktifkanSection(item.dataset.target, { scroll: true });
-        if (isMobileWidth()) tutupSidebar(); // di HP, menu ditutup otomatis setelah memilih
+        if (isMobileWidth() || window.matchMedia('(orientation: landscape) and (max-height: 540px)').matches) tutupSidebar(); // di HP, menu ditutup otomatis setelah memilih
     });
 });
 function isMobileWidth() {
@@ -658,6 +658,14 @@ function toggleSidebar() {
 }
 if (btnMenuToggle) btnMenuToggle.addEventListener('click', toggleSidebar);
 if (sidebarOverlay) sidebarOverlay.addEventListener('click', tutupSidebar);
+// HP dimiringkan: menu disembunyikan dulu supaya isi halaman lega (garis tiga untuk membuka)
+const layarMiringHP = window.matchMedia('(orientation: landscape) and (max-height: 540px)');
+function aturMenuLayarMiring() {
+    if (!sidebar || isMobileWidth()) return;
+    sidebar.classList.toggle('sidebar-collapsed', layarMiringHP.matches);
+}
+aturMenuLayarMiring();
+layarMiringHP.addEventListener('change', aturMenuLayarMiring);
 let touchStartX = 0;
 let touchStartY = 0;
 document.addEventListener('touchstart', (e) => {
@@ -4265,7 +4273,7 @@ document.addEventListener('click', e => {
 
 // ===== SINKRON AKUN untuk kuis, misi, telur/stiker/pion (ikut koleksi progresGame) =====
 (function () {
-    const NAMA = ['kuisSobat', 'misiHarian', 'telurKejutan', 'peringkatSaya'];
+    const NAMA = ['kuisSobat', 'misiHarian', 'telurKejutan', 'peringkatSaya', 'raporMingguan'];
     const baca = teks => { try { return JSON.parse(teks) || null; } catch (e) { return null; } };
     // Hanya data yang memang ada yang dikirim, jadi HP baru yang masih kosong tidak menimpa data di akun.
     window.sobatSehatDataTambahan = email => {
@@ -4274,6 +4282,11 @@ document.addEventListener('click', e => {
         return hasil;
     };
     const gabung = {
+        raporMingguan: (a, b) => {
+            if (a.minggu !== b.minggu) return a.minggu > b.minggu ? a : b;
+            const satu = k => [...new Set([...(a[k] || []), ...(b[k] || [])])];
+            return { minggu: a.minggu, absen: satu('absen'), peti: satu('peti'), stikerAwal: Math.min(a.stikerAwal, b.stikerAwal), poin: Math.max(a.poin || 0, b.poin || 0), stiker: Math.max(a.stiker || 0, b.stiker || 0), lalu: a.lalu || b.lalu };
+        },
         peringkatSaya: (a, b) => {
             if (a.minggu !== b.minggu) { const t = a.minggu > b.minggu ? a : b; return { ...t, nama: t.nama || a.nama || b.nama }; }
             return { minggu: a.minggu, poin: Math.max(a.poin, b.poin), nama: a.nama || b.nama };
@@ -4374,14 +4387,27 @@ document.addEventListener('click', e => {
         berhenti?.();
         bingkai('<p>Memuat…</p>');
         kirim();
+        // Juara minggu lalu: poin tertinggi di koleksi minggu sebelumnya
+        const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7 - 7);
+        let juara = null, segarkan = null;
+        firebase.firestore().collection('peringkat').doc(d.toLocaleDateString('sv')).collection('pemain').orderBy('poin', 'desc').limit(1).get()
+            .then(q => { const x = q.docs[0]; if (x) { juara = { id: x.id, ...x.data() }; segarkan?.(); } })
+            .catch(() => {});
+        let terbaru;
         berhenti = daftar().orderBy('poin', 'desc').limit(100).onSnapshot(snap => {
+            terbaru = snap;
+            segarkan = () => gambar(terbaru);
+            segarkan();
+        }, () => bingkai('<p>Peringkat belum bisa dibuka. Cek koneksi atau Firestore Rules.</p>'));
+        function gambar(snap) {
+            if (layar.classList.contains('hidden') || layar.querySelector('.nama-input')) return;
             const semua = snap.docs.map(x => ({ id: x.id, ...x.data() }));
-            const baris = (p, i) => `<li class="${p.id === u.uid ? 'saya' : ''}"><b>${['🥇', '🥈', '🥉'][i] || i + 1}</b><i>${aman(p.pion || '🧑‍🎓')}</i><span>${aman(p.nama)}</span><em>${Number(p.poin) || 0}</em></li>`;
+            const baris = (p, i) => `<li class="${p.id === u.uid ? 'saya' : ''}"><b>${['🥇', '🥈', '🥉'][i] || i + 1}</b><i>${aman(p.pion || '🧑‍🎓')}</i><span>${aman(p.nama)}${juara && p.id === juara.id ? ' 👑' : ''}</span><em>${Number(p.poin) || 0}</em></li>`;
             const posisi = semua.findIndex(p => p.id === u.uid);
             let isi = semua.slice(0, 10).map(baris).join('');
             if (posisi >= 10) isi += '<li class="sela">•••</li>' + baris(semua[posisi], posisi);
-            bingkai(`<ul class="lb">${isi || '<li class="sela">Belum ada pemain minggu ini.</li>'}</ul><button type="button" data-aksi="ganti">✏️ Ganti nama</button>`);
-        }, () => bingkai('<p>Peringkat belum bisa dibuka. Cek koneksi atau Firestore Rules.</p>'));
+            bingkai(`${juara ? `<p>👑 Juara minggu lalu: <b>${aman(juara.nama)}</b></p>` : ''}<ul class="lb">${isi || '<li class="sela">Belum ada pemain minggu ini.</li>'}</ul><button type="button" data-aksi="ganti">✏️ Ganti nama</button>`);
+        }
     }
 
     layar.addEventListener('click', e => {
@@ -4417,5 +4443,76 @@ document.addEventListener('click', e => {
         else if (!muat().nama) formNama();
         else papan();
     });
+    aturan.parentElement.appendChild(tombol);
+})();
+
+// ===== RAPOR MINGGUAN =====
+(function () {
+    const email = () => (typeof emailAktif !== 'undefined' && emailAktif) || '';
+    const baca = n => { try { return JSON.parse(localStorage.getItem(`${n}_${email()}`)) || {}; } catch (e) { return {}; } };
+    const senin = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; };
+
+    function catat() {
+        const minggu = senin().toLocaleDateString('sv'), hari = new Date().toLocaleDateString('sv');
+        const punya = (baca('telurKejutan').koleksi || []).length;
+        let r = baca('raporMingguan');
+        const lama = JSON.stringify(r);
+        if (r.minggu !== minggu) {
+            const { lalu, ...kemarin } = r;
+            r = { minggu, absen: [], peti: [], stikerAwal: punya, lalu: r.minggu ? kemarin : null };
+        }
+        const tambah = k => { if (!r[k].includes(hari)) r[k].push(hari); };
+        const absen = document.querySelector('.absen-card .btn-absen');
+        if (absen && absen.textContent.includes('Sudah Absen')) tambah('absen');
+        const misi = baca('misiHarian');
+        if (misi.tgl === hari && misi.klaim) tambah('peti');
+        const p = baca('peringkatSaya');
+        if (p.minggu === minggu) r.poin = Math.max(r.poin || 0, p.poin || 0);
+        r.stiker = Math.max(r.stiker || 0, punya - r.stikerAwal);
+        if (JSON.stringify(r) !== lama) {
+            localStorage.setItem(`raporMingguan_${email()}`, JSON.stringify(r));
+            window.sobatSehatSinkron?.();
+        }
+        return r;
+    }
+    setInterval(() => { if (email()) catat(); }, 3000);
+
+    // Kuis dihitung dari tanggal soalnya dijawab; benar baru ketahuan setelah hasilnya dibuka
+    function kuisBenar(minggu) {
+        const [t, b, h] = minggu.split('-').map(Number), awal = Math.round(Date.UTC(t, b - 1, h) / 864e5), k = baca('kuisSobat');
+        return Object.keys(k).filter(x => x >= awal && x < awal + 7 && k[x].dibuka && k[x].pilih === 0).length;
+    }
+    function saran(r, kuis) {
+        if (r.absen.length < 5) return 'Coba absen lebih rutin, targetkan 5 hari.';
+        if (kuis < 4) return 'Jawab Kuis Sobat Sehat tiap hari, lalu buka hasilnya besok.';
+        if (r.peti.length < 3) return 'Selesaikan 3 Misi Harian minimal 3 kali.';
+        return 'Keren! Pertahankan kebiasaan sehatmu minggu depan.';
+    }
+
+    const layar = document.createElement('div');
+    layar.className = 'misi-layar hidden';
+    document.body.appendChild(layar);
+    function tampil(lihatLalu) {
+        const kini = catat(), r = lihatLalu ? kini.lalu : kini, kuis = kuisBenar(r.minggu);
+        const baris = [['📅', 'Hari absen', `${r.absen.length}/7`], ['🧠', 'Kuis benar', kuis], ['🎁', 'Peti misi', r.peti.length], ['🧸', 'Stiker baru', r.stiker || 0], ['⭐', 'Poin didapat', r.poin || 0]];
+        layar.innerHTML = `<div class="misi-kotak"><h3>📊 Rapor ${lihatLalu ? 'Minggu Lalu' : 'Minggu Ini'}</h3><ul class="lb">` +
+            baris.map(([i, n, v]) => `<li><i>${i}</i><span>${n}</span><em>${v}</em></li>`).join('') +
+            `</ul><p class="rapor-saran">💡 ${saran(r, kuis)}</p>` +
+            (kini.lalu ? `<button type="button" data-lalu="${lihatLalu ? '' : '1'}">${lihatLalu ? 'Lihat minggu ini' : 'Lihat minggu lalu'}</button>` : '') +
+            '<button type="button" data-aksi="tutup">Tutup</button></div>';
+        layar.classList.remove('hidden');
+    }
+    layar.addEventListener('click', e => {
+        const t = e.target.closest('button');
+        if (e.target === layar || t?.dataset.aksi === 'tutup') layar.classList.add('hidden');
+        else if (t && t.dataset.lalu !== undefined) tampil(!!t.dataset.lalu);
+    });
+    const aturan = document.getElementById('btnAturanMain');
+    if (!aturan) return;
+    const tombol = document.createElement('button');
+    tombol.type = 'button';
+    tombol.className = 'btn-aturan-main btn-misi';
+    tombol.textContent = '📊 Rapor';
+    tombol.addEventListener('click', () => { if (email()) tampil(false); });
     aturan.parentElement.appendChild(tombol);
 })();

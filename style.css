@@ -3471,7 +3471,7 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   #kalkulatorStep1 .btn-gender-icon { width: 60px; height: 60px; font-size: 2rem; margin-bottom: 8px; }
 }
 @media (orientation: landscape) and (max-height: 540px) {
-  .sidebar:not(.collapsed):not(.closed) { width: 170px; }
+  .sidebar:not(.sidebar-collapsed):not(.sidebar-open) { width: 170px; }
   #game .game-title { font-size: 1.1rem; margin: 4px 0; }
   #game .game-subtitle { margin: 2px 0; font-size: 0.75rem; }
   #game .game-intro { padding: 8px 10px; margin-bottom: 8px; }
@@ -3548,4 +3548,43 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
   :has(> #btnAturanMain) > button { width: 100%; max-width: 160px; margin: 0; padding: 10px 6px; justify-content: center; }
   :has(> #btnAturanMain) > button:nth-of-type(odd) { justify-self: end; }
   :has(> #btnAturanMain) > button:nth-of-type(even) { justify-self: start; }
+}
+
+/* Rapor mingguan */
+.rapor-saran { font-size: 0.82rem; font-weight: 600; line-height: 1.45; }
+@media (max-width: 560px) {
+  :has(> #btnAturanMain) > button:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; }
+}
+
+/* ===== Perbaikan HP miring: menu samping + tata letak Game ===== */
+@media (orientation: landscape) and (max-height: 540px) {
+  .sidebar .sidebar-brand { padding: 4px 16px; }
+  .sidebar .sidebar-logo { max-height: 44px; }
+  .sidebar .sidebar-title { padding: 0 16px 6px; margin-bottom: 4px; font-size: 1rem; }
+  .sidebar .nav-item { padding-top: 9px; padding-bottom: 9px; font-size: 0.85rem; white-space: normal; }
+  .main { min-width: 0; padding: 8px 12px; }
+  .main .topbar, .main .breadcrumb { position: static; }
+  .main .topbar { margin: 0 0 4px; }
+  #game .breadcrumb { margin: 0 0 6px; padding-top: 0; padding-bottom: 0; }
+  #game .breadcrumb + .detail-block { display: none; }
+  .btn-toggle-musik { width: 34px !important; height: 34px !important; min-width: 0; font-size: 0.9rem; }
+
+  /* papan di kiri (ikut menempel), info dan Pet di kanan */
+  #game .game-layout { display: grid; grid-template-columns: minmax(0, calc(100dvh - 46px)) minmax(0, 1fr); gap: 0 12px; align-items: start; max-width: none; }
+  #game .game-wrap { display: contents; }
+  #game .papan-container { grid-column: 1; grid-row: 1 / span 4; position: sticky; top: 4px; width: 100%; box-sizing: border-box; margin: 0; padding: 46px 8px 8px; }
+  #game .papan-container .btn-motif-papan { top: 6px; width: 34px; height: 34px; }
+  #game .papan-grid { width: 100%; max-width: calc(100dvh - 70px); gap: 3px; }
+  #game .game-intro, #game .game-skor-bar, #game .game-hint, #game .game-absen-panel { grid-column: 2; min-width: 0; }
+  #game .game-intro { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px; }
+  #game .game-intro .dash-hero-badge, #game .game-subtitle { display: none; }
+  #game .game-title { width: 100%; margin: 0; text-align: center; }
+  #game .game-intro > button { width: auto; margin: 0; padding: 6px 10px; font-size: 0.75rem; }
+  #game .game-skor-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #game .game-absen-panel { width: 100%; max-width: none; box-sizing: border-box; margin: 8px 0 0; }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  #game .papan-grid .papan-tile { padding-left: 0; padding-right: 0; }
+  #game .papan-grid .papan-tile-label { font-size: 0.46rem; line-height: 1.05; letter-spacing: 0; padding-left: 1px; padding-right: 1px; max-width: 100%; }
+  #game .papan-grid .papan-tile-icon { width: 1.2rem; height: 1.2rem; font-size: 0.8rem; }
 }
