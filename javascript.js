@@ -4146,8 +4146,8 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
 
 // ===== TELUR KEJUTAN: tiap absen telur makin retak, absen ke-3 menetas jadi stiker =====
 (function () {
-    const BIASA = ['🐣', '🐢', '🐰', '🐸', '🐝', '🐬', '🦊', '🐼'];
-    const LANGKA = ['🦄', '🐉', '🦚', '🌟'];
+    const BIASA = ['🐣', '🐢', '🐰', '🐸', '🐝', '🐬', '🦊', '🐼', '🪿', '🫏', '🐦‍⬛', '🦭'];
+    const LANGKA = ['🦄', '🐉', '🦚', '🌟', '🐦‍🔥', '\u{1FACD}', '\u{1FACE}', '\u{1FABC}'];
     const SEMUA = BIASA.concat(LANGKA);
     const kunci = () => 'telurKejutan_' + ((typeof emailAktif !== 'undefined' && emailAktif) || 'tamu');
     const muat = () => {
@@ -4168,20 +4168,39 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
     document.body.appendChild(layar);
 
     const HADIAH = [[3, 30], [6, 60], [9, 90], [12, 150]]; // [jumlah stiker, poin]
+    let pilih = ''; // stiker yang sedang diketuk di menu Koleksi
+    function perbaruiPilihan() {
+        const d = muat();
+        layar.querySelectorAll('[data-stiker]').forEach(k => {
+            k.classList.toggle('terpilih', k.dataset.stiker === pilih);
+            k.classList.toggle('terpakai', k.dataset.stiker === d.pion);
+            k.setAttribute('aria-pressed', k.dataset.stiker === pilih);
+        });
+        const tombol = layar.querySelector('.pakai');
+        if (!tombol) return;
+        tombol.dataset.pion = pilih;
+        tombol.classList.toggle('dipakai', d.pion === pilih);
+        tombol.textContent = d.pion === pilih ? 'Lepaskan' : 'Gunakan';
+    }
     function buka(judul) {
         const d = muat(), punya = d.koleksi.length;
+        if (!d.koleksi.includes(pilih)) pilih = d.koleksi.includes(d.pion) ? d.pion : (d.koleksi[0] || '');
         const kado = HADIAH.map(([n, p]) => {
             const diambil = (d.klaim || []).includes(n);
             return `<button type="button" class="kado" style="left:${n / SEMUA.length * 100}%" data-hadiah="${n}" ${diambil || punya < n ? 'disabled' : ''}><b>${diambil ? '✅' : '🎁'}</b><small>${n}</small></button>`;
         }).join('');
         const grid = SEMUA.map(st => {
-            const ada = d.koleksi.includes(st), pakai = d.pion === st;
-            return `<span class="${ada ? '' : 'siluet'}${LANGKA.includes(st) ? ' langka' : ''}"><i>${st}</i>` +
-                (ada ? `<button type="button" class="pakai${pakai ? ' dipakai' : ''}" data-pion="${st}">${pakai ? 'Lepaskan' : 'Gunakan'}</button>` : '') + '</span>';
+            const ada = d.koleksi.includes(st);
+            return `<span class="${ada ? '' : 'siluet'}${LANGKA.includes(st) ? ' langka' : ''}"` +
+                (ada ? ` data-stiker="${st}" role="button" tabindex="0"` : '') + `><i>${st}</i></span>`;
         }).join('');
         layar.innerHTML = `<div class="misi-kotak"><h3>${judul}</h3><p>3 kali absen = 1 stiker</p><p><b>${punya}/${SEMUA.length}</b></p>` +
             `<div class="koleksi-bar"><div style="width:${punya / SEMUA.length * 100}%"></div>${kado}</div>` +
-            `<div class="stiker-grid">${grid}</div><button type="button" data-aksi="tutup">Tutup</button></div>`;
+            `<div class="stiker-grid">${grid}</div><div class="koleksi-aksi">${punya ? '<button type="button" class="pakai"></button>' : ''}` +
+            `<button type="button" data-aksi="tutup">Tutup</button></div></div>`;
+        perbaruiPilihan();
+        // Ubah emoji jadi Twemoji saat itu juga (jangan tunggu observer), supaya siluet tidak berganti bentuk
+        window.twemoji?.parse(layar, { folder: 'svg', ext: '.svg', className: 'emoji' });
         layar.classList.remove('hidden');
     }
     // Stiker yang dipilih menggantikan pion bawaan di papan
@@ -4204,8 +4223,18 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
         d.pionWaktu = Date.now();
         simpan(d);
         pasangPion();
-        buka('🧸 Koleksi Stiker');
+        perbaruiPilihan();
     });
+    // Ketuk stiker yang sudah dimiliki untuk memilihnya
+    const pilihStiker = e => {
+        const kotak = e.target.closest('[data-stiker]');
+        if (!kotak) return;
+        e.preventDefault();
+        pilih = kotak.dataset.stiker;
+        perbaruiPilihan();
+    };
+    layar.addEventListener('click', pilihStiker);
+    layar.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') pilihStiker(e); });
     telur.addEventListener('click', () => buka('🧸 Koleksi Stiker'));
     const aturan = document.getElementById('btnAturanMain');
     if (aturan) {
