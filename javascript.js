@@ -2971,6 +2971,10 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     // lalu ditarik lagi & ditulis ke localStorage begitu akun login di device
     // manapun — supaya progresnya konsisten di semua device.
     let _timerSinkronProgresGame = null;
+    // Cegah perangkat berdata lama menimpa Firestore: menulis hanya setelah
+    // data cloud berhasil ditarik, dan hanya kalau data lokal memang berubah.
+    let _emailSudahDitarik = '';
+    let _jejakProgres = '';
     function kumpulkanProgresGameLokal() {
         return {
             namaPet: localStorage.getItem(kunciAkunAktif(KUNCI_NAMA_PET_BASE)),
@@ -3002,10 +3006,17 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     function segerakanSinkronProgresGame() {
         if (!emailAktif || typeof db === 'undefined') return;
         clearTimeout(_timerSinkronProgresGame);
+        if (_emailSudahDitarik !== emailAktif) return;
         const dataProgres = kumpulkanProgresGameLokal();
+        const jejak = JSON.stringify(dataProgres);
+        if (jejak === _jejakProgres) return;
+        _jejakProgres = jejak;
         dataProgres.diperbaruiPada = firebase.firestore.FieldValue.serverTimestamp();
         db.collection('progresGame').doc(emailAktif).set(dataProgres, { merge: true })
-            .catch(err => console.warn('Gagal menyimpan progres game ke Firestore (cek Firestore Security Rules untuk koleksi "progresGame"):', err));
+            .catch(err => {
+                _jejakProgres = ''; // gagal: coba kirim lagi di kesempatan berikutnya
+                console.warn('Gagal menyimpan progres game ke Firestore (cek Firestore Security Rules untuk koleksi "progresGame"):', err);
+            });
     }
     // "visibilitychange" ke hidden lebih diandalkan daripada "beforeunload" di HP,
     // karena browser mobile sering langsung membekukan/mematikan tab begitu app
@@ -3024,6 +3035,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         }
     });
     window.addEventListener('pagehide', segerakanSinkronProgresGame);
+    window.addEventListener('online', tarikUlangProgresSaatTabAktif);
     window.addEventListener('beforeunload', segerakanSinkronProgresGame);
     function tarikUlangProgresSaatTabAktif() {
         if (!emailAktif || typeof db === 'undefined') return;
@@ -3034,7 +3046,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     function muatProgresDariFirestore(email) {
         if (!email || typeof db === 'undefined') return Promise.resolve();
         return db.collection('progresGame').doc(email).get().then((snap) => {
-            if (!snap.exists) return;
+            if (!snap.exists) { _emailSudahDitarik = email; _jejakProgres = ''; return; }
             const d = snap.data();
             const kunciUntuk = (base) => `${base}_${email}`;
             if (d.namaPet) localStorage.setItem(kunciUntuk(KUNCI_NAMA_PET_BASE), d.namaPet);
@@ -3047,8 +3059,15 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             if (d.absenTerakhir) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_TERAKHIR), d.absenTerakhir);
             if (d.absenStreak !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK), String(d.absenStreak));
             if (d.absenStreakRekor !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK_REKOR), String(d.absenStreakRekor));
-            window.sobatSehatGabungTambahan?.(email, d);
+            const perluKirim = window.sobatSehatGabungTambahan?.(email, d);
             if (d.progresBelajar && typeof window.sobatSehatGabungProgres === 'function') window.sobatSehatGabungProgres(email, d.progresBelajar);
+            _emailSudahDitarik = email;
+            if (email === emailAktif) {
+                const lokal = kumpulkanProgresGameLokal();
+                const belajarBeda = (lokal.progresBelajar || null) !== (d.progresBelajar || null);
+                _jejakProgres = (perluKirim || belajarBeda) ? '' : JSON.stringify(lokal);
+                if (perluKirim || belajarBeda) jadwalkanSinkronProgresGame();
+            }
         }).catch(err => {
             console.warn('Gagal menarik progres game dari Firestore (cek Firestore Security Rules untuk koleksi "progresGame"):', err);
             // Peringatan kecil di layar (bukan cuma di console) supaya kelihatan
@@ -4366,7 +4385,7 @@ document.addEventListener('click', e => {
             if (hasil !== data[n]) perluKirim = true;
         });
         window.sobatSehatVersiData = (window.sobatSehatVersiData || 0) + 1;
-        if (perluKirim) window.sobatSehatSinkron?.();
+        return perluKirim;
     };
 })();
 
