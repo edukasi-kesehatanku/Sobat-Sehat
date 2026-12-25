@@ -3634,3 +3634,20 @@ summary:focus-visible { outline: 2px solid var(--color-info); outline-offset: 3p
 .gbr-sensor.terbuka .gbr-tutup { display: none; }
 .gbr-teks { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.5; color: var(--color-text-muted); }
 @media (orientation: landscape) and (max-height: 540px) { .gbr-sensor { height: 60vh; } }
+
+/* ===== UCAPAN SELAMAT STIKER BARU ===== */
+.selamat-layar { position: fixed; inset: 0; z-index: 100000; display: flex; overflow: auto; padding: 16px; background: rgba(15, 20, 35, 0.92); color: #fff; text-align: center; }
+.selamat-isi { margin: auto; width: 100%; max-width: 320px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.selamat-isi h3, .selamat-isi p { margin: 0; color: #fff; }
+.selamat-isi h3 { font-size: 1.6rem; }
+.selamat-panggung { position: relative; width: min(260px, 45vh); aspect-ratio: 1; display: grid; place-items: center; }
+.selamat-sinar { position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 215, 80, 0.75) 0 10deg, transparent 10deg 30deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 70%); mask: radial-gradient(circle, #000 20%, transparent 70%); animation: selamat-putar 10s linear infinite; }
+.selamat-stiker { position: relative; font-size: 5.5rem; line-height: 1; filter: drop-shadow(0 0 18px #fff3b0); animation: selamat-muncul 0.6s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.selamat-isi button { width: 100%; padding: 10px; border: 0; border-radius: 12px; font: inherit; font-weight: 700; cursor: pointer; background: #e67e22; color: #fff; }
+.selamat-isi button[data-selamat="tutup"] { background: transparent; border: 1px solid rgba(255, 255, 255, 0.5); }
+@keyframes selamat-putar { to { transform: rotate(360deg); } }
+@keyframes selamat-muncul { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .selamat-sinar, .selamat-stiker { animation: none; } }
+.selamat-stiker img:not(.emoji) { width: 9rem; height: 9rem; object-fit: contain; }
+/* popup streak (hilang sendiri) tetap terlihat di atas layar selamat */
+.pencapaian-popup { z-index: 100001 !important; }

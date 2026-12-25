@@ -1636,16 +1636,19 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     const KUNCI_POIN_SESI_BASE = 'sobatSehatPoinSesi';
     const KUNCI_POSISI_SESI_BASE = 'sobatSehatPosisiSesi';
     const KUNCI_LAP_SESI_BASE = 'sobatSehatLapSesi';
+    const KUNCI_STREAK_KUIS_BASE = 'sobatSehatStreakKuis';
     function simpanStateSesi() {
         localStorage.setItem(kunciAkunAktif(KUNCI_POIN_SESI_BASE), String(poinSehat));
         localStorage.setItem(kunciAkunAktif(KUNCI_POSISI_SESI_BASE), String(posisiPemain));
         localStorage.setItem(kunciAkunAktif(KUNCI_LAP_SESI_BASE), String(jumlahLap));
+        localStorage.setItem(kunciAkunAktif(KUNCI_STREAK_KUIS_BASE), String(streakKuisBenar));
         jadwalkanSinkronProgresGame();
     }
     function muatStateSesi() {
         posisiPemain = Number(localStorage.getItem(kunciAkunAktif(KUNCI_POSISI_SESI_BASE))) || 0;
         poinSehat = Number(localStorage.getItem(kunciAkunAktif(KUNCI_POIN_SESI_BASE))) || 0;
         jumlahLap = Number(localStorage.getItem(kunciAkunAktif(KUNCI_LAP_SESI_BASE))) || 0;
+        streakKuisBenar = Number(localStorage.getItem(kunciAkunAktif(KUNCI_STREAK_KUIS_BASE))) || 0;
         perbaruiTampilanSkor();
         perbaruiTampilanStreakKuis();
         pindahkanTokenKeTile(posisiPemain, true);
@@ -1749,14 +1752,14 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
     }
     function tampilkanLevelUpPet(stage, idx) {
         const namaStageIni = stage.pola(ambilNamaPetDasar());
-        tampilkanPencapaian({
+        const pop = tampilkanSelamat({
             ikonHtml: markupIkonPet(stage, namaStageIni),
-            aura: stage.aura,
-            badge: '🎉 Pet Naik Level!',
-            judul: `Level ${idx + 1}: ${namaStageIni}`,
-            subjudul: stage.desc,
-            adaGambarImg: true
+            teks: `Pet-mu naik ke <b>Level ${idx + 1}: ${namaStageIni}</b>!`,
+            kecil: stage.desc,
+            tutup: 'Lanjut'
         });
+        pasangFallbackGambarPet(pop.querySelector('.selamat-stiker'));
+        mainkanSfxPencapaian();
     }
     function renderPetEvolusiList() {
         if (!petEvolusiList) return;
@@ -2975,6 +2978,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             poinSehat: Number(localStorage.getItem(kunciAkunAktif(KUNCI_POIN_SESI_BASE))) || 0,
             posisiPemain: Number(localStorage.getItem(kunciAkunAktif(KUNCI_POSISI_SESI_BASE))) || 0,
             jumlahLap: Number(localStorage.getItem(kunciAkunAktif(KUNCI_LAP_SESI_BASE))) || 0,
+            streakKuisBenar: Number(localStorage.getItem(kunciAkunAktif(KUNCI_STREAK_KUIS_BASE))) || 0,
             skorTertinggi: Number(localStorage.getItem(kunciAkunAktif(KUNCI_SKOR_TERTINGGI))) || 0,
             absenTerakhir: localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_TERAKHIR)),
             absenStreak: ambilStreakSaatIni(),
@@ -3038,6 +3042,7 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
             if (d.poinSehat !== undefined) localStorage.setItem(kunciUntuk(KUNCI_POIN_SESI_BASE), String(d.poinSehat));
             if (d.posisiPemain !== undefined) localStorage.setItem(kunciUntuk(KUNCI_POSISI_SESI_BASE), String(d.posisiPemain));
             if (d.jumlahLap !== undefined) localStorage.setItem(kunciUntuk(KUNCI_LAP_SESI_BASE), String(d.jumlahLap));
+            if (d.streakKuisBenar !== undefined) localStorage.setItem(kunciUntuk(KUNCI_STREAK_KUIS_BASE), String(d.streakKuisBenar));
             if (d.skorTertinggi !== undefined) localStorage.setItem(kunciUntuk(KUNCI_SKOR_TERTINGGI), String(d.skorTertinggi));
             if (d.absenTerakhir) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_TERAKHIR), d.absenTerakhir);
             if (d.absenStreak !== undefined) localStorage.setItem(kunciUntuk(KUNCI_ABSEN_STREAK), String(d.absenStreak));
@@ -3148,6 +3153,10 @@ window.addEventListener('pagehide', akhiriSesiPengunjung);
         if (elAbsenStreakRekor) elAbsenStreakRekor.textContent = ambilRekorStreak();
         perbaruiTabungBonus(streakSaatIni);
     }
+    // Dipakai telur & rapor: baca tanggal absen yang tersimpan, bukan teks tombol
+    // (teks tombol bisa masih "Sudah Absen" sesaat setelah ganti hari)
+    window.sobatSehatSudahAbsen = () =>
+        localStorage.getItem(kunciAkunAktif(KUNCI_ABSEN_TERAKHIR)) === formatTanggal(new Date());
     function absenHariIni() {
         const hariIni = new Date();
         const strHariIni = formatTanggal(hariIni);
@@ -4203,6 +4212,17 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
         window.twemoji?.parse(layar, { folder: 'svg', ext: '.svg', className: 'emoji' });
         layar.classList.remove('hidden');
     }
+    // Ucapan selamat saat stiker baru menetas
+    function selamat(st) {
+        tampilkanSelamat({
+            ikonHtml: st,
+            teks: LANGKA.includes(st) ? 'Kamu dapat stiker <b>LANGKA</b>!' : 'Kamu dapat stiker baru!',
+            kecil: 'Pakai lewat menu Koleksi.',
+            tombol: 'Buka Koleksi',
+            tutup: 'Nanti',
+            aksi: () => { pilih = st; buka('🧸 Koleksi Stiker'); }
+        });
+    }
     // Stiker yang dipilih menggantikan pion bawaan di papan
     function pasangPion() {
         const token = document.getElementById('papanToken');
@@ -4260,8 +4280,7 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
 
     function periksa() {
         const d = muat(), hari = new Date().toLocaleDateString('sv');
-        const tombolAbsen = document.querySelector('.absen-card .btn-absen');
-        if (tombolAbsen && tombolAbsen.textContent.includes('Sudah Absen') && d.tgl !== hari) {
+        if (window.sobatSehatSudahAbsen?.() && d.tgl !== hari) {
             d.tgl = hari;
             d.n += 1;
             if (d.n >= 3) {
@@ -4273,7 +4292,7 @@ document.querySelectorAll('.panel-event-overlay').forEach(overlay => {
                 d.n = 0;
                 if (baru) d.koleksi.push(baru);
                 simpan(d);
-                if (baru) buka(`🎉 Menetas! ${baru} ${LANGKA.includes(baru) ? 'Stiker LANGKA!' : 'Stiker baru'}`);
+                if (baru) selamat(baru);
             }
             simpan(d);
         }
@@ -4488,8 +4507,7 @@ document.addEventListener('click', e => {
             r = { minggu, absen: [], peti: [], stikerAwal: punya, lalu: r.minggu ? kemarin : null };
         }
         const tambah = k => { if (!r[k].includes(hari)) r[k].push(hari); };
-        const absen = document.querySelector('.absen-card .btn-absen');
-        if (absen && absen.textContent.includes('Sudah Absen')) tambah('absen');
+        if (window.sobatSehatSudahAbsen?.()) tambah('absen');
         const misi = baca('misiHarian');
         if (misi.tgl === hari && misi.klaim) tambah('peti');
         const p = baca('peringkatSaya');
@@ -4553,3 +4571,25 @@ document.querySelectorAll('.gbr-sensor').forEach((btn) => {
         btn.querySelector('.gbr-tutup').textContent = 'Gambar belum bisa dimuat';
     });
 });
+
+// ===== Layar ucapan selamat (dipakai stiker baru & pet naik level) =====
+function tampilkanSelamat({ ikonHtml, teks, kecil, tombol, tutup, aksi }) {
+    const pop = document.createElement('div');
+    pop.className = 'selamat-layar';
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-modal', 'true');
+    pop.innerHTML = `<div class="selamat-isi"><h3>Selamat! 🎉</h3>` +
+        `<div class="selamat-panggung"><div class="selamat-sinar"></div><span class="selamat-stiker">${ikonHtml}</span></div>` +
+        `<p>${teks}</p><small>${kecil}</small>` +
+        (tombol ? `<button type="button" data-selamat="aksi">${tombol}</button>` : '') +
+        `<button type="button" data-selamat="tutup">${tutup}</button></div>`;
+    pop.addEventListener('click', e => {
+        const pilihan = e.target.closest('[data-selamat]')?.dataset.selamat;
+        if (!pilihan) return;
+        pop.remove();
+        if (pilihan === 'aksi') aksi?.();
+    });
+    document.body.appendChild(pop);
+    window.twemoji?.parse(pop, { folder: 'svg', ext: '.svg', className: 'emoji' });
+    return pop;
+}
